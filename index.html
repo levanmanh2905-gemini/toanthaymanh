@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mathematics — TOÁN THẦY MẠNH | Kho Tài Liệu & Phòng Thi Trực Tuyến</title>
-  <meta name="description" content="Hệ thống lưu trữ tài liệu và thi thử trực tuyến Toán 10, 11, 12, Luyện thi THPT, V-SAT và V-ACT — Toán Thầy Mạnh." />
+  <title>Toán Thầy Mạnh — Hệ Thống Tài Liệu &amp; Thi Trực Tuyến</title>
+  <meta name="description" content="Hệ thống lưu trữ tài liệu và phòng thi trực tuyến Toán 10, 11, 12, Luyện thi THPT, V-SAT và V-ACT — Toán Thầy Mạnh." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -13,8 +13,8 @@
     :root {
       --brand-dark: #0f2342;
       --brand-green: #2e7d5b;
-      --brand-green-light: #4caf82;
-      --brand-bg: #f4f9f6;
+      --brand-green-hover: #246649;
+      --brand-bg: #f3f7f5;
     }
     body {
       background-color: var(--brand-bg);
@@ -22,189 +22,278 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
     .katex-display { margin: 0.5rem 0; overflow-x: auto; overflow-y: hidden; }
-    .tab-active {
-      background-color: #2e7d5b;
-      color: #ffffff;
+    .sidebar-item-active {
+      background-color: #e6f4ee;
+      color: #2e7d5b;
+      font-weight: 600;
     }
     .btn-primary {
       background-color: #2e7d5b;
       color: #ffffff;
-      transition: background-color 0.15s ease;
+      transition: all 0.15s ease;
     }
     .btn-primary:hover { background-color: #246649; }
-    .q-pill-active { background-color: #0f2342; color: #fff; border-color: #0f2342; }
-    .q-pill-done { background-color: #d1fae5; color: #065f46; border-color: #6ee7b7; }
-    .q-pill-flag { background-color: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .q-btn-active {
+      background-color: #ffffff;
+      color: #0f2342;
+      border: 2px solid #0f2342;
+      box-shadow: 0 0 0 2px #2e7d5b33;
+    }
+    .q-btn-done {
+      background-color: #2e7d5b;
+      color: #ffffff;
+      border: 1px solid #2e7d5b;
+    }
+    .q-btn-flag {
+      background-color: #f59e0b;
+      color: #ffffff;
+      border: 1px solid #d97706;
+    }
+    .q-btn-empty {
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .q-btn-empty:hover { background-color: #e2e8f0; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen">
 
-  <!-- LOGIN SCREEN -->
+  <!-- ==================== MÀN HÌNH ĐĂNG NHẬP ==================== -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50 via-white to-teal-50">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-emerald-100 p-8">
-      <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 border-2 border-emerald-300 mb-3">
-          <span class="text-2xl font-bold text-[#0f2342]">II</span>
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-emerald-100 p-8">
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#2e7d5b] text-white font-extrabold text-2xl shadow-md mb-3">
+          TM
         </div>
-        <h1 class="text-2xl font-bold text-[#0f2342] tracking-tight">Mathematics</h1>
-        <p class="text-sm font-semibold tracking-widest text-[#2e7d5b] uppercase mt-0.5">TOÁN THẦY MẠNH</p>
+        <h1 class="text-2xl font-extrabold text-[#0f2342] tracking-tight">TOÁN THẦY MẠNH</h1>
+        <p class="text-sm font-medium text-[#2e7d5b] mt-0.5">Hệ thống học &amp; thi trực tuyến</p>
         <p class="text-xs text-slate-500 mt-2">Toán 10 • Toán 11 • Toán 12 • Luyện thi THPT • V-SAT • V-ACT</p>
       </div>
 
       <form id="login-form" onsubmit="return handleLoginSubmit(event)" class="space-y-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Email đăng nhập</label>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Email đăng nhập</label>
           <input id="login-email" type="email" required placeholder="Nhập email được cấp..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Mật khẩu</label>
           <input id="login-password" type="password" required placeholder="Nhập mật khẩu..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
         </div>
-        <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5"></div>
-        <button type="submit" class="w-full btn-primary font-semibold py-2.5 rounded-xl text-sm shadow-sm">
+        <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl p-3"></div>
+        <button type="submit" class="w-full btn-primary font-semibold py-3 rounded-xl text-sm shadow-sm">
           Đăng nhập
         </button>
       </form>
 
-      <div class="mt-5 pt-5 border-t border-slate-200 text-center space-y-3">
+      <div class="mt-5 pt-5 border-t border-slate-100 text-center space-y-3">
         <button type="button" onclick="enterGuestExamMode()"
           class="w-full bg-emerald-50 hover:bg-emerald-100 text-[#2e7d5b] font-semibold py-2.5 rounded-xl text-sm border border-emerald-200 transition">
           Vào thi thử ngay (Không cần đăng nhập)
         </button>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 leading-relaxed">
           Học sinh vui lòng liên hệ trực tiếp <strong>Thầy Mạnh</strong> để được cấp tài khoản Email &amp; Mật khẩu làm bài.
         </p>
       </div>
     </div>
   </div>
 
-  <!-- MAIN APP -->
-  <div id="main-app" class="hidden min-h-screen flex flex-col">
-    <!-- Top Header -->
-    <header class="bg-white border-b border-emerald-100 sticky top-0 z-30 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center font-bold text-[#0f2342]">II</div>
+  <!-- ==================== GIAO DIỆN CHÍNH (CÓ SIDEBAR DỌC) ==================== -->
+  <div id="main-app" class="hidden min-h-screen flex">
+
+    <!-- SIDEBAR BÊN TRÁI -->
+    <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 sticky top-0 h-screen overflow-y-auto hidden lg:flex">
+      <div class="p-4 space-y-6">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-xl bg-[#2e7d5b] text-white font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0">TM</div>
           <div>
-            <div class="font-bold text-[#0f2342] leading-tight">Mathematics — TOÁN THẦY MẠNH</div>
-            <div class="text-[11px] text-[#2e7d5b] font-medium" id="user-badge">Khách thi thử</div>
+            <div class="font-extrabold text-[#0f2342] text-sm leading-tight">TOÁN THẦY MẠNH</div>
+            <div class="text-[11px] text-slate-500">Hệ thống học &amp; thi</div>
           </div>
         </div>
-        <nav class="hidden md:flex items-center gap-1" id="top-nav">
-          <button type="button" onclick="switchTab('exams')" data-tab="exams" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium tab-active">Phòng thi trực tuyến</button>
-          <button type="button" onclick="switchTab('docs')" data-tab="docs" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50">Kho tài liệu</button>
-          <button type="button" onclick="switchTab('students')" data-tab="students" class="nav-btn admin-only hidden px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50">Tài khoản học sinh</button>
-          <button type="button" onclick="switchTab('scores')" data-tab="scores" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50">Bảng điểm</button>
-        </nav>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 text-slate-600 hover:bg-slate-100">
-            Đăng xuất
+
+        <!-- Menu Chính -->
+        <div class="space-y-1">
+          <div class="px-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-2">Chính</div>
+          <button type="button" onclick="switchTab('exams')" data-nav="exams" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition sidebar-item-active">
+            <span>🖥</span> <span>Phòng thi trực tuyến</span>
+          </button>
+          <button type="button" onclick="switchTab('docs')" data-nav="docs" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+            <span>📚</span> <span>Kho tài liệu</span>
+          </button>
+          <button type="button" onclick="switchTab('scores')" data-nav="scores" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+            <span>📊</span> <span>Lịch sử &amp; Bảng điểm</span>
+          </button>
+          <button type="button" onclick="switchTab('students')" data-nav="students" class="side-nav admin-only hidden w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+            <span>👥</span> <span>Tài khoản học sinh</span>
           </button>
         </div>
+
+        <!-- Bộ lọc Khối lớp / Kỳ thi -->
+        <div class="space-y-1">
+          <div class="px-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-2">Khối lớp / Kỳ thi</div>
+          <button type="button" onclick="filterByCategory('ALL')" data-cat="ALL" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-emerald-700 bg-emerald-50 font-medium">Tất cả</button>
+          <button type="button" onclick="filterByCategory('V-SAT')" data-cat="V-SAT" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50">VSAT</button>
+          <button type="button" onclick="filterByCategory('V-ACT')" data-cat="V-ACT" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50">V-ACT</button>
+          <button type="button" onclick="filterByCategory('THPT')" data-cat="THPT" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50">THPT</button>
+          <button type="button" onclick="filterByCategory('Toán 12')" data-cat="Toán 12" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50">Toán 12</button>
+          <button type="button" onclick="filterByCategory('Toán 11')" data-cat="Toán 11" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50">Toán 11</button>
+          <button type="button" onclick="filterByCategory('Toán 10')" data-cat="Toán 10" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50">Toán 10</button>
+        </div>
       </div>
-      <!-- Mobile nav -->
-      <div class="md:hidden flex overflow-x-auto gap-1 px-4 pb-2 border-t border-slate-100 pt-2">
-        <button type="button" onclick="switchTab('exams')" data-tab="exams" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium tab-active">Phòng thi</button>
-        <button type="button" onclick="switchTab('docs')" data-tab="docs" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-100">Tài liệu</button>
-        <button type="button" onclick="switchTab('students')" data-tab="students" class="nav-btn admin-only hidden shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-100">Học sinh</button>
-        <button type="button" onclick="switchTab('scores')" data-tab="scores" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-100">Bảng điểm</button>
+
+      <!-- Thông tin người dùng ở đáy Sidebar -->
+      <div class="p-4 border-t border-slate-100 space-y-3 bg-slate-50/60">
+        <div class="flex items-center gap-3">
+          <div id="user-avatar" class="w-9 h-9 rounded-full bg-[#2e7d5b] text-white font-bold text-xs flex items-center justify-center shrink-0">HS</div>
+          <div class="min-w-0">
+            <div id="user-name-display" class="text-sm font-bold text-[#0f2342] truncate">Khách (Thi thử)</div>
+            <div id="user-role-display" class="text-xs text-slate-500 truncate">Khách thi thử</div>
+          </div>
+        </div>
+        <button type="button" onclick="logout()" class="w-full py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-600 transition">
+          ↪ Đăng xuất
+        </button>
       </div>
-    </header>
+    </aside>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <!-- KHU VỰC NỘI DUNG BÊN PHẢI -->
+    <div class="flex-1 flex flex-col min-w-0">
 
-      <!-- SECTION: EXAMS LIST -->
-      <section id="tab-exams" class="space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- Mobile Header (chỉ hiện trên màn hình nhỏ) -->
+      <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#2e7d5b] text-white font-extrabold text-xs flex items-center justify-center">TM</div>
+          <span class="font-bold text-sm text-[#0f2342]">TOÁN THẦY MẠNH</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="switchTab('exams')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-[#2e7d5b]">Phòng thi</button>
+          <button type="button" onclick="switchTab('docs')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">Tài liệu</button>
+          <button type="button" onclick="logout()" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 text-slate-600">Thoát</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-6 max-w-[1400px] w-full mx-auto">
+
+        <!-- ===== TAB: DANH SÁCH ĐỀ THI ===== -->
+        <section id="tab-exams" class="space-y-5">
           <div>
-            <h2 class="text-xl font-bold text-[#0f2342]">Phòng thi trực tuyến</h2>
-            <p class="text-sm text-slate-600">Chọn đề thi để làm bài trực tiếp với đồng hồ đếm ngược, tự động chấm điểm và xem lời giải chi tiết.</p>
+            <h2 class="text-2xl font-extrabold text-[#0f2342]">Phòng thi trực tuyến</h2>
+            <p class="text-sm text-slate-600 mt-1">Chọn đề thi để làm bài trực tiếp với đồng hồ đếm ngược, tự động chấm điểm và xem lời giải chi tiết.</p>
           </div>
-        </div>
-        <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </section>
+          <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        </section>
 
-      <!-- SECTION: EXAM ROOM -->
-      <section id="tab-exam-room" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="room-exam-title" class="font-bold text-[#0f2342] text-lg">Đề thi</h2>
-            <p id="room-exam-part" class="text-xs font-medium text-[#2e7d5b]"></p>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-sm" id="room-timer">90:00</div>
-            <button type="button" id="btn-submit-exam" onclick="confirmAndSubmitExam()" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Nộp bài</button>
-            <button type="button" onclick="exitExamRoom()" class="px-3 py-2 rounded-xl text-sm font-medium border border-slate-300 hover:bg-slate-50">Thoát</button>
-          </div>
-        </div>
-
-        <!-- Question Card -->
-        <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 md:p-6 space-y-4">
-          <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <span id="q-number-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-[#2e7d5b]">Câu 1</span>
-            <button type="button" id="btn-flag-q" onclick="toggleFlagCurrent()" class="text-xs px-3 py-1 rounded-lg border border-amber-300 text-amber-700 hover:bg-amber-50 font-medium">
-              Đánh dấu xem lại
-            </button>
-          </div>
-
-          <!-- Shared context box for grouped questions -->
-          <div id="q-context-box" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed"></div>
-
-          <!-- Question content -->
-          <div id="q-content" class="text-base text-[#0f2342] leading-relaxed font-medium"></div>
-
-          <!-- Interactive options -->
-          <div id="q-options" class="space-y-3 pt-2"></div>
-
-          <!-- Solution review (shown after submit) -->
-          <div id="q-solution-box" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800"></div>
-
-          <!-- Prev / Next controls -->
-          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-            <button type="button" onclick="prevQuestion()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium hover:bg-slate-50">← Câu trước</button>
-            <span id="q-progress-text" class="text-xs text-slate-500 font-medium">1 / 25</span>
-            <button type="button" onclick="nextQuestion()" class="btn-primary px-4 py-2 rounded-xl text-sm font-medium">Câu tiếp →</button>
-          </div>
-        </div>
-
-        <!-- Result Summary (shown after submit) -->
-        <div id="exam-result-banner" class="hidden bg-white rounded-2xl border-2 border-emerald-400 shadow-md p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <h3 class="font-bold text-lg text-[#0f2342]">Kết quả bài làm</h3>
-            <p id="exam-result-detail" class="text-sm text-slate-600 mt-1"></p>
-          </div>
-          <div class="text-center px-5 py-2 rounded-xl bg-emerald-50 border border-emerald-200">
-            <div class="text-xs text-[#2e7d5b] font-semibold uppercase">Điểm số</div>
-            <div id="exam-result-score" class="text-3xl font-extrabold text-[#2e7d5b]">0.00</div>
-          </div>
-        </div>
-
-        <!-- Horizontal Question Progress Bar at BOTTOM -->
-        <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-4 space-y-2">
-          <div class="flex items-center justify-between text-xs text-slate-600">
-            <span class="font-semibold text-[#0f2342]">Thanh tiến độ &amp; Danh sách câu hỏi</span>
+        <!-- ===== TAB: PHÒNG LÀM BÀI THI (2 CỘT NHƯ ẢNH MẪU) ===== -->
+        <section id="tab-exam-room" class="hidden space-y-4">
+          <!-- Thanh tiêu đề đề thi -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-200 border border-emerald-400 inline-block"></span> Đã làm</span>
-              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-200 border border-amber-400 inline-block"></span> Xem lại</span>
-              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+              <button type="button" onclick="exitExamRoom()" title="Quay lại danh sách đề"
+                class="w-9 h-9 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">←</button>
+              <div>
+                <h2 id="room-exam-title" class="font-bold text-[#0f2342] text-base md:text-lg leading-tight">Đề thi</h2>
+                <p id="room-exam-meta" class="text-xs text-slate-500 mt-0.5">90 phút • 25 câu hỏi</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-[#0f2342] font-mono font-bold text-sm" id="room-timer">
+                ⏱ 90:00
+              </div>
+              <button type="button" id="btn-submit-exam" onclick="confirmAndSubmitExam()"
+                class="btn-primary px-5 py-2 rounded-full text-sm font-semibold shadow-sm">
+                Nộp bài
+              </button>
             </div>
           </div>
-          <div id="q-matrix" class="flex flex-wrap gap-2 pt-1"></div>
-        </div>
-      </section>
 
-      <!-- SECTION: DOCUMENTS LIBRARY -->
-      <section id="tab-docs" class="hidden space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-bold text-[#0f2342]">Kho tài liệu học tập</h2>
-            <p class="text-sm text-slate-600">Toán 10, Toán 11, Toán 12, Luyện thi THPT, V-SAT và V-ACT.</p>
+          <!-- Bố cục 2 cột: Trái là câu hỏi, Phải là Danh sách câu hỏi -->
+          <div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5 items-start">
+
+            <!-- Cột Trái: Thẻ câu hỏi -->
+            <div class="space-y-4">
+              <!-- Banner kết quả (hiện sau khi nộp bài) -->
+              <div id="exam-result-banner" class="hidden bg-white rounded-2xl border-2 border-emerald-400 shadow-sm p-5 flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="font-bold text-lg text-[#0f2342]">Kết quả bài làm</h3>
+                  <p id="exam-result-detail" class="text-sm text-slate-600 mt-0.5"></p>
+                </div>
+                <div class="text-center px-5 py-2 rounded-xl bg-emerald-50 border border-emerald-200">
+                  <div class="text-[11px] text-[#2e7d5b] font-bold uppercase">Điểm số</div>
+                  <div id="exam-result-score" class="text-3xl font-extrabold text-[#2e7d5b]">0.00</div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-7 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div class="flex items-center gap-2.5">
+                    <span id="room-exam-part" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-[#2e7d5b] border border-emerald-200">Phần I</span>
+                    <span id="q-number-badge" class="text-base font-extrabold text-[#0f2342]">Câu 1</span>
+                  </div>
+                  <button type="button" id="btn-flag-q" onclick="toggleFlagCurrent()"
+                    class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 font-medium transition">
+                    🏳 Đánh dấu xem lại
+                  </button>
+                </div>
+
+                <!-- Khung ngữ cảnh chung cho nhóm câu -->
+                <div id="q-context-box" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed"></div>
+
+                <!-- Đề bài câu hỏi -->
+                <div id="q-content" class="text-[15px] text-[#0f2342] leading-relaxed font-medium"></div>
+
+                <!-- Khu vực chọn đáp án -->
+                <div id="q-options" class="space-y-3"></div>
+
+                <!-- Lời giải chi tiết (sau khi nộp bài) -->
+                <div id="q-solution-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 leading-relaxed"></div>
+              </div>
+
+              <!-- Nút Câu trước / Câu tiếp ở dưới thẻ câu hỏi -->
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" onclick="prevQuestion()" class="px-5 py-2.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-sm">
+                  ‹ Câu trước
+                </button>
+                <button type="button" onclick="nextQuestion()" class="px-6 py-2.5 rounded-full bg-[#0f2342] hover:bg-[#19355f] text-white text-sm font-semibold shadow-sm transition">
+                  Câu tiếp ›
+                </button>
+              </div>
+            </div>
+
+            <!-- Cột Phải: Danh sách câu hỏi (lưới 5 cột như ảnh mẫu) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-6">
+              <h3 class="font-bold text-[#0f2342] text-sm mb-4">Danh sách câu hỏi</h3>
+              <div id="q-matrix" class="grid grid-cols-5 gap-2.5"></div>
+              <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-y-2.5 text-xs text-slate-600">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#2e7d5b] inline-block"></span> Đã làm</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Đánh dấu</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200 inline-block"></span> Chưa làm</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-white border-2 border-[#0f2342] inline-block"></span> Đang chọn</div>
+              </div>
+            </div>
+
           </div>
-          <div class="flex flex-wrap gap-2">
-            <select id="doc-filter-cat" onchange="renderDocs()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
-              <option value="ALL">Tất cả danh mục</option>
+        </section>
+
+        <!-- ===== TAB: KHO TÀI LIỆU ===== -->
+        <section id="tab-docs" class="hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-[#0f2342]">Kho tài liệu học tập</h2>
+              <p class="text-sm text-slate-600 mt-1">Lưu trữ tài liệu Toán 10, Toán 11, Toán 12, Luyện thi THPT, V-SAT và V-ACT.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="doc-search" oninput="renderDocs()" type="text" placeholder="Tìm tên tài liệu..." class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+              <button type="button" onclick="toggleAddDocForm()" class="admin-only hidden btn-primary px-4 py-2 rounded-xl text-sm font-semibold">+ Thêm tài liệu</button>
+            </div>
+          </div>
+
+          <form id="add-doc-form" onsubmit="return addDocument(event)" class="hidden bg-white rounded-2xl border border-emerald-200 p-5 grid grid-cols-1 md:grid-cols-2 gap-4 shadow-sm">
+            <input id="doc-title" required placeholder="Tên tài liệu (VD: Chuyên đề Xác suất có điều kiện)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <select id="doc-cat" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
               <option value="Toán 10">Toán 10</option>
               <option value="Toán 11">Toán 11</option>
               <option value="Toán 12">Toán 12</option>
@@ -212,92 +301,76 @@
               <option value="V-SAT">V-SAT</option>
               <option value="V-ACT">V-ACT</option>
             </select>
-            <input id="doc-search" oninput="renderDocs()" type="text" placeholder="Tìm tài liệu..." class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
-            <button type="button" onclick="toggleAddDocForm()" class="admin-only hidden btn-primary px-4 py-2 rounded-xl text-sm font-semibold">+ Thêm tài liệu</button>
-          </div>
-        </div>
+            <input id="doc-format" placeholder="Định dạng (PDF / DOCX / TEX)" value="PDF" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="doc-link" placeholder="Link Google Drive (https://...)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <div class="md:col-span-2 flex justify-end gap-2">
+              <button type="button" onclick="toggleAddDocForm()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm">Hủy</button>
+              <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Lưu tài liệu</button>
+            </div>
+          </form>
 
-        <form id="add-doc-form" onsubmit="return addDocument(event)" class="hidden bg-white rounded-2xl border border-emerald-200 p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input id="doc-title" required placeholder="Tên tài liệu (VD: Chuyên đề Xác suất có điều kiện)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          <select id="doc-cat" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
-            <option value="Toán 10">Toán 10</option>
-            <option value="Toán 11">Toán 11</option>
-            <option value="Toán 12">Toán 12</option>
-            <option value="THPT">Luyện thi THPT</option>
-            <option value="V-SAT">V-SAT</option>
-            <option value="V-ACT">V-ACT</option>
-          </select>
-          <input id="doc-format" placeholder="Định dạng (PDF / DOCX / TEX / Drive)" value="PDF" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input id="doc-link" placeholder="Link Google Drive (https://...)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          <div class="md:col-span-2 flex justify-end gap-2">
-            <button type="button" onclick="toggleAddDocForm()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm">Hủy</button>
-            <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Lưu tài liệu</button>
-          </div>
-        </form>
+          <div id="docs-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
 
-        <div id="docs-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </section>
-
-      <!-- SECTION: STUDENT ACCOUNTS (ADMIN ONLY) -->
-      <section id="tab-students" class="hidden space-y-5">
-        <div>
-          <h2 class="text-xl font-bold text-[#0f2342]">Quản lý tài khoản học sinh</h2>
-          <p class="text-sm text-slate-600">Thầy cấp Email &amp; Mật khẩu trực tiếp cho học sinh tại đây.</p>
-        </div>
-
-        <form onsubmit="return addStudent(event)" class="bg-white rounded-2xl border border-emerald-100 p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+        <!-- ===== TAB: TÀI KHOẢN HỌC SINH (ADMIN) ===== -->
+        <section id="tab-students" class="hidden space-y-5">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Họ tên học sinh</label>
-            <input id="stu-name" required placeholder="Nguyễn Văn A" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <h2 class="text-2xl font-extrabold text-[#0f2342]">Quản lý tài khoản học sinh</h2>
+            <p class="text-sm text-slate-600 mt-1">Thầy cấp Email &amp; Mật khẩu trực tiếp cho học sinh tại đây.</p>
           </div>
+          <form onsubmit="return addStudent(event)" class="bg-white rounded-2xl border border-slate-200 p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end shadow-sm">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Họ tên học sinh</label>
+              <input id="stu-name" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Email đăng nhập</label>
+              <input id="stu-email" type="email" required placeholder="hocsinh@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu cấp</label>
+              <input id="stu-pass" required placeholder="123456" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">+ Cấp tài khoản</button>
+          </form>
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-emerald-50 text-[#0f2342] text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Họ tên</th>
+                  <th class="px-4 py-3">Email</th>
+                  <th class="px-4 py-3">Mật khẩu</th>
+                  <th class="px-4 py-3 text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== TAB: LỊCH SỬ & BẢNG ĐIỂM ===== -->
+        <section id="tab-scores" class="hidden space-y-5">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Email đăng nhập</label>
-            <input id="stu-email" type="email" required placeholder="hocsinh@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <h2 class="text-2xl font-extrabold text-[#0f2342]">Lịch sử &amp; Bảng điểm</h2>
+            <p class="text-sm text-slate-600 mt-1">Kết quả các lần làm bài được lưu trên trình duyệt hiện tại.</p>
           </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Mật khẩu cấp</label>
-            <input id="stu-pass" required placeholder="123456" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-emerald-50 text-[#0f2342] text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Học sinh</th>
+                  <th class="px-4 py-3">Đề thi</th>
+                  <th class="px-4 py-3">Điểm</th>
+                  <th class="px-4 py-3">Thời gian nộp</th>
+                </tr>
+              </thead>
+              <tbody id="scores-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
           </div>
-          <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">+ Cấp tài khoản</button>
-        </form>
+        </section>
 
-        <div class="bg-white rounded-2xl border border-emerald-100 overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-emerald-50 text-[#0f2342] text-xs uppercase">
-              <tr>
-                <th class="px-4 py-3">Họ tên</th>
-                <th class="px-4 py-3">Email</th>
-                <th class="px-4 py-3">Mật khẩu</th>
-                <th class="px-4 py-3 text-right">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody id="students-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION: SCORES -->
-      <section id="tab-scores" class="hidden space-y-4">
-        <div>
-          <h2 class="text-xl font-bold text-[#0f2342]">Lịch sử &amp; Bảng điểm</h2>
-          <p class="text-sm text-slate-600">Lưu kết quả các lần làm bài trên trình duyệt hiện tại.</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-emerald-100 overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-emerald-50 text-[#0f2342] text-xs uppercase">
-              <tr>
-                <th class="px-4 py-3">Học sinh</th>
-                <th class="px-4 py-3">Đề thi</th>
-                <th class="px-4 py-3">Điểm</th>
-                <th class="px-4 py-3">Thời gian nộp</th>
-              </tr>
-            </thead>
-            <tbody id="scores-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </section>
-
-    </main>
+      </main>
+    </div>
   </div>
 
 <script>
@@ -314,232 +387,75 @@
   const DEFAULT_EXAMS = [
     {
       id: 'exam-vsat-2025-ctu',
-      title: 'V-SAT 2025 — Môn Toán (ĐH Cần Thơ)',
+      title: 'Đề minh họa V-SAT 2025 — Môn Toán (ĐH Cần Thơ)',
       category: 'V-SAT',
       duration: 90,
       description: 'Đề minh họa bài thi đánh giá đầu vào Đại học trên máy tính năm 2025: 25 câu (Đúng/Sai, Trắc nghiệm, Ghép nối, Trả lời ngắn).',
       questions: [
-        {
-          num: 1, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          content: 'Cho dãy số $(u_n)$ biết $u_n = 2n + 3, \\forall n \\in \\mathbb{N}^*$.',
-          statements: ['1. Dãy số $(u_n)$ là cấp số cộng.', '2. Dãy số $(u_n)$ là dãy tăng.', '3. Dãy số $(u_n)$ bị chặn dưới.', '4. Dãy số $(u_n)$ bị chặn trên.'],
-          answer: [true, true, true, false],
-          solution: 'Công sai $d = u_{n+1}-u_n = 2 > 0$ nên là cấp số cộng tăng, bị chặn dưới bởi $u_1 = 5$, không bị chặn trên.'
-        },
-        {
-          num: 2, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          content: 'Cho hàm số $y = \\frac{2x-1}{x+1}$ có đồ thị là $(C)$.',
-          statements: ['1. Đường thẳng $x = 1$ là tiệm cận đứng của $(C)$.', '2. Đường thẳng $y = 2$ là tiệm cận ngang của $(C)$.', '3. $(C)$ chứa ít nhất một điểm có tung độ bằng $-1$.', '4. $(C)$ không chứa điểm nào có tung độ bằng $0$.'],
-          answer: [false, true, true, false],
-          solution: 'TCĐ $x = -1$, TCN $y = 2$. Khi $y = -1 \\Rightarrow 2x-1=-x-1 \\Rightarrow x=0$. Khi $y = 0 \\Rightarrow x = 1/2$.'
-        },
-        {
-          num: 3, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          content: 'Trong không gian $Oxyz$ cho đường thẳng $(d): \\begin{cases} x=1-2t \\\\ y=3+t \\\\ z=2 \\end{cases}$.',
-          statements: ['1. Một vectơ chỉ phương của $(d)$ là $\\vec{u}(-2;1;2)$.', '2. Điểm $M(1;3;2)$ nằm trên đường thẳng $(d)$.', '3. Đường thẳng $(d)$ vuông góc với trục $Oz$.', '4. Gọi $\\alpha$ là góc giữa $(d)$ và trục $Oy$, khi đó $\\cos\\alpha = \\frac{1}{\\sqrt{5}}$.'],
-          answer: [false, true, true, true],
-          solution: 'VTCP đúng là $(-2;1;0)$. $\\vec{u}\\cdot\\vec{k}=0$ nên $(d)\\perp Oz$. $\\cos\\alpha = \\frac{|1|}{\\sqrt{5}}$.'
-        },
-        {
-          num: 4, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          context: 'Bảng thống kê 100 con bọ cánh cứng: Thối rữa cao (Tự phân hủy cao: 14, thấp: 59); Thối rữa thấp (Tự phân hủy cao: 18, thấp: 9).',
-          content: 'Chọn ngẫu nhiên một con bọ cánh cứng trong mẫu phân tích trên:',
-          statements: ['1. Xác suất để mẫu chọn ra có quá trình tự phân hủy cao là $\\frac{7}{50}$.', '2. Xác suất để mẫu chọn ra có tự phân hủy cao và thối rữa thấp là $\\frac{9}{50}$.', '3. Nếu tự phân hủy cao thì xác suất để thối rữa thấp là $\\frac{9}{16}$.', '4. Nếu thối rữa cao thì xác suất để tự phân hủy cao là $\\frac{14}{73}$.'],
-          answer: [false, true, true, true],
-          solution: 'Tổng tự phân hủy cao là $14+18=32 \\Rightarrow P=32/100=8/25$. Các ý 2, 3, 4 đúng.'
-        },
-        {
-          num: 5, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          content: 'Cho các mệnh đề nguyên hàm sau:',
-          statements: ['1. $\\int 2x\\,dx = x^2 + C$.', '2. $\\int \\cos x\\,dx = \\sin x + C$.', '3. $\\int x\\sqrt{x}\\,dx = \\frac{2x^2\\sqrt{x}}{5} + C$.', '4. $\\int \\cot^2 x\\,dx = \\cot x - x + C$.'],
-          answer: [true, true, true, false],
-          solution: '$\\int \\cot^2 x\\,dx = \\int (\\frac{1}{\\sin^2 x}-1)\\,dx = -\\cot x - x + C$.'
-        },
-        {
-          num: 6, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          content: 'Trong $Oxyz$ cho mặt cầu $(S): x^2+y^2+z^2-4x+10y-2z+14=0$ và $A(3;-4;4), B(5;-2;4)$.',
-          statements: ['1. Mặt cầu $(S)$ có tâm $I(2;-5;1)$ và bán kính $R=4$.', '2. Điểm $A$ nằm ngoài mặt cầu $(S)$.', '3. Mặt cầu tâm $A$ đi qua $B$ là $(x-3)^2+(y+4)^2+(z-4)^2=4$.', '4. Mặt cầu đường kính $AB$ là $(x-4)^2+(y+3)^2+(z-4)^2=2$.'],
-          answer: [true, false, false, true],
-          solution: '$R = \\sqrt{4+25+1-14}=4$. $IA = \\sqrt{1+1+9}=\\sqrt{11}<4$ nên $A$ nằm trong $(S)$. $AB^2 = 8$.'
-        },
-        {
-          num: 7, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          content: 'Nhiệt độ nước trong ấm khi đun: $T = 95 - 75e^{-t}$ ($t\\ge 0$). Khi đạt $85^\\circ C$ tắt bếp, nhiệt độ là $T = 15 + Ae^{-t/20}$.',
-          statements: ['1. Nhiệt độ ban đầu của nước trong ấm là $20^\\circ C$.', '2. Ta có $A = 85$.', '3. Sau khoảng 2 phút kể từ lúc bật bếp nước đạt $85^\\circ C$.', '4. Sau khoảng 21 phút kể từ lúc bật bếp nhiệt độ nước giảm xuống $40^\\circ C$.'],
-          answer: [true, false, true, true],
-          solution: 'Tại $t=0$ khi tắt bếp: $15+A=85 \\Rightarrow A=70$.'
-        },
-        {
-          num: 8, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          content: 'Cho hình chóp $S.ABCD$ đáy là hình thang vuông tại $A, B$, $SA\\perp (ABCD)$, $SA=AB=BC=a, AD=2a$.',
-          statements: ['1. Thể tích khối chóp $S.ABCD$ bằng $\\frac{3a^3}{2}$.', '2. Đường thẳng $SC$ tạo với $(ABCD)$ góc $45^\\circ$.', '3. Khoảng cách từ $A$ đến $CD$ bằng $\\sqrt{2}a$.', '4. Khoảng cách từ $B$ đến $(SCD)$ bằng $\\frac{\\sqrt{5}a}{5}$.'],
-          answer: [false, false, true, false],
-          solution: '$V = \\frac{1}{3}a \\cdot \\frac{(a+2a)a}{2} = \\frac{a^3}{2}$.'
-        },
-        {
-          num: 9, type: 'tf', part: 'Phần I • Đúng/Sai (Câu 1–9)',
-          content: 'Xét nghiệm RT-PCR có tỉ lệ dương tính giả là $5\\%$, âm tính giả là $13\\%$, tỉ lệ mắc bệnh của vùng dân cư là $5\\%$.',
-          statements: ['1. Tỉ lệ dương tính thật bằng $95\\%$.', '2. Tỉ lệ xét nghiệm có kết quả dương tính là $9{,}1\\%$.', '3. Tỉ lệ người nhiễm trong số dương tính khoảng $47{,}8\\%$.', '4. Tỉ lệ không nhiễm trong số âm tính khoảng $90{,}9\\%$.'],
-          answer: [false, true, true, false],
-          solution: 'Dương tính thật là $1 - 13\\% = 87\\%$. $P(+) = 0{,}05\\cdot 0{,}87 + 0{,}95\\cdot 0{,}05 = 0{,}091$.'
-        },
-        {
-          num: 10, type: 'mcq', part: 'Phần II • Trắc nghiệm (Câu 10–15)',
-          context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 10 đến 12:</strong><br/>Một vật di chuyển trên một đường thẳng. Tại thời điểm $t$ giây sau khi bắt đầu di chuyển từ điểm $O$ trên đường thẳng, vật có gia tốc $a(t) = -0{,}8t + 4\\,(ms^{-2})$.',
-          content: 'Tìm gia tốc cực đại (đơn vị: $ms^{-2}$) của vật trong khoảng thời gian từ $1$ tới $3$ giây.',
-          options: ['A. 3,2.', 'B. 2,6.', 'C. 4,8.', 'D. 6,4.'],
-          answer: 0,
-          solution: '$a(t)$ nghịch biến nên đạt cực đại tại $t=1$: $a(1) = 3{,}2\\,ms^{-2}$.'
-        },
-        {
-          num: 11, type: 'mcq', part: 'Phần II • Trắc nghiệm (Câu 10–15)',
-          context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 10 đến 12:</strong><br/>Một vật di chuyển trên một đường thẳng. Tại thời điểm $t$ giây sau khi bắt đầu di chuyển từ điểm $O$ trên đường thẳng, vật có gia tốc $a(t) = -0{,}8t + 4\\,(ms^{-2})$.',
-          content: 'Tốc độ của vật giảm trong khoảng thời gian nào dưới đây?',
-          options: ['A. [5; 6].', 'B. [2; 4].', 'C. [4; 5].', 'D. [1; 3].'],
-          answer: 0,
-          solution: '$a(t) < 0 \\Leftrightarrow t > 5$, nên tốc độ giảm trên $[5;6]$.'
-        },
-        {
-          num: 12, type: 'mcq', part: 'Phần II • Trắc nghiệm (Câu 10–15)',
-          context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 10 đến 12:</strong><br/>Một vật di chuyển trên một đường thẳng. Tại thời điểm $t$ giây sau khi bắt đầu di chuyển từ điểm $O$ trên đường thẳng, vật có gia tốc $a(t) = -0{,}8t + 4\\,(ms^{-2})$.',
-          content: 'Tính độ dài quãng đường (m) vật di chuyển trong khoảng thời gian từ $5$ giây tới $11$ giây (làm tròn đến hàng phần chục).',
-          options: ['A. 35,5.', 'B. 31,2.', 'C. 33,3.', 'D. 37,4.'],
-          answer: 1,
-          solution: 'Tích phân $|v(t)|$ từ $5$ đến $11$ cho kết quả xấp xỉ $31{,}2\\,m$.'
-        },
-        {
-          num: 13, type: 'mcq', part: 'Phần II • Trắc nghiệm (Câu 10–15)',
-          context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 13 đến 15:</strong><br/>Thời gian trung bình sử dụng ChatGPT trên một ngày của 40 học sinh:<br/><table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr class="bg-slate-100"><th class="border p-1">Thời gian (phút)</th><th class="border p-1">[0; 5)</th><th class="border p-1">[5; 15)</th><th class="border p-1">[15; 25)</th><th class="border p-1">[25; 30)</th><th class="border p-1">[30; 35)</th></tr><tr><th class="border p-1">Tần số</th><td class="border p-1">3</td><td class="border p-1">11</td><td class="border p-1">6</td><td class="border p-1">15</td><td class="border p-1">5</td></tr></table>',
-          content: 'Tính tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần chục, đơn vị: phút).',
-          options: ['A. 11,4.', 'B. 11,3.', 'C. 11,2.', 'D. 11,1.'],
-          answer: 0,
-          solution: '$Q_1 = 5 + \\frac{10 - 3}{11}\\cdot 10 \\approx 11{,}4$.'
-        },
-        {
-          num: 14, type: 'mcq', part: 'Phần II • Trắc nghiệm (Câu 10–15)',
-          context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 13 đến 15:</strong><br/>Thời gian trung bình sử dụng ChatGPT trên một ngày của 40 học sinh:<br/><table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr class="bg-slate-100"><th class="border p-1">Thời gian (phút)</th><th class="border p-1">[0; 5)</th><th class="border p-1">[5; 15)</th><th class="border p-1">[15; 25)</th><th class="border p-1">[25; 30)</th><th class="border p-1">[30; 35)</th></tr><tr><th class="border p-1">Tần số</th><td class="border p-1">3</td><td class="border p-1">11</td><td class="border p-1">6</td><td class="border p-1">15</td><td class="border p-1">5</td></tr></table>',
-          content: 'Xác suất để bạn học sinh được chọn ngẫu nhiên sử dụng ChatGPT từ $25$ phút/ngày trở lên là:',
-          options: ['A. 0,50.', 'B. 0,38.', 'C. 0,37.', 'D. 0,51.'],
-          answer: 0,
-          solution: '$P = \\frac{15+5}{40} = 0{,}50$.'
-        },
-        {
-          num: 15, type: 'mcq', part: 'Phần II • Trắc nghiệm (Câu 10–15)',
-          context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 13 đến 15:</strong><br/>Thời gian trung bình sử dụng ChatGPT trên một ngày của 40 học sinh:<br/><table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr class="bg-slate-100"><th class="border p-1">Thời gian (phút)</th><th class="border p-1">[0; 5)</th><th class="border p-1">[5; 15)</th><th class="border p-1">[15; 25)</th><th class="border p-1">[25; 30)</th><th class="border p-1">[30; 35)</th></tr><tr><th class="border p-1">Tần số</th><td class="border p-1">3</td><td class="border p-1">11</td><td class="border p-1">6</td><td class="border p-1">15</td><td class="border p-1">5</td></tr></table>',
-          content: 'Tất cả mốc thời gian bị ghi lùi 5 phút. Gọi $s_1, s_2$ là độ lệch chuẩn trước và sau khi sửa. Khẳng định đúng:',
-          options: ['A. $s_1 = s_2$.', 'B. $s_1 > s_2$.', 'C. $s_1 < s_2$.', 'D. $s_1 = s_2 - 5$.'],
-          answer: 0,
-          solution: 'Tịnh tiến toàn bộ số liệu không làm thay đổi độ lệch chuẩn nên $s_1 = s_2$.'
-        },
-        {
-          num: 16, type: 'match', part: 'Phần III • Ghép nối (Câu 16–20)',
-          content: 'Cho hàm số $y = f(x)$ trên $[-2;4]$ đạt cực đại bằng $6$ tại $x=-1$ và cực tiểu bằng $-26$ tại $x=3$. Ghép cột I với cột II:',
-          leftItems: ['1. Điểm cực đại $x_{cđ} =$', '2. Điểm cực tiểu $x_{ct} =$', '3. Giá trị cực đại $y_{cđ} =$', '4. Giá trị cực tiểu $y_{ct} =$'],
-          rightItems: ['A. 3', 'B. -26', 'C. -1', 'D. -2', 'E. 6', 'F. -19'],
-          answer: ['C', 'A', 'E', 'B'],
-          solution: '1-C ($-1$), 2-A ($3$), 3-E ($6$), 4-B ($-26$).'
-        },
-        {
-          num: 17, type: 'match', part: 'Phần III • Ghép nối (Câu 16–20)',
-          content: 'Cho hình chóp $S.ABCD$ đáy chữ nhật $AB=a, AD=\\sqrt{3}a, SA\\perp (ABCD), SA=2\\sqrt{3}a$.',
-          leftItems: ['1. $\\tan(CD, SB)$', '2. $\\tan(SC, (ABCD))$', '3. $\\tan[S, CD, A]$', '4. $\\tan[C, SA, D]$'],
-          rightItems: ['A. 1/2', 'B. √3/3', 'C. 1', 'D. √3', 'E. 2√3', 'F. 2'],
-          answer: ['E', 'D', 'F', 'B'],
-          solution: '1-E ($2\\sqrt{3}$), 2-D ($\\sqrt{3}$), 3-F ($2$), 4-B ($\\frac{\\sqrt{3}}{3}$).'
-        },
-        {
-          num: 18, type: 'match', part: 'Phần III • Ghép nối (Câu 16–20)',
-          content: 'Trong $Oxyz$ cho $(P): 2x-y+z-2=0$ và $A(1;-1;0), B(2;0;1), C(1;2;-1)$.',
-          leftItems: ['1. Mp qua $A$ vuông góc $BC$', '2. Mp qua $A$ song song $(P)$', '3. Mp qua $A, B, C$', '4. Mp qua $A, B$ vuông góc $(P)$'],
-          rightItems: ['A. 2x-y+z-3=0', 'B. x-2y+2z-3=0', 'C. 4x-y-3z-5=0', 'D. 2x-y+3z-3=0', 'E. x+y+z=0', 'F. x+y-3z-1=0'],
-          answer: ['B', 'A', 'C', 'F'],
-          solution: '1-B, 2-A, 3-C, 4-F.'
-        },
-        {
-          num: 19, type: 'match', part: 'Phần III • Ghép nối (Câu 16–20)',
-          content: "Trong $Oxyz$ cho $M(0;0;4)$, $d_1: x=2-t, y=3, z=-1+t$ và $d_2: x=3+t', y=2-t', z=-1$ cắt nhau tại $A$. Đường thẳng $d_3$ qua $M$ cắt $d_1, d_2$ tại $B, C$ sao cho $\\triangle ABC$ đều.",
-          leftItems: ['1. Tọa độ điểm $A$', '2. VTCP của đường thẳng $d_3$', '3. Tọa độ điểm $B$', '4. Tọa độ điểm $C$'],
-          rightItems: ['A. (2;3;-1)', 'B. (0;1;-1)', 'C. (0;3;1)', 'D. (0;5;-1)', 'E. (2;-1;-1)', 'F. (4;3;-3)'],
-          answer: ['A', 'B', 'C', 'D'],
-          solution: 'Giao điểm $A(2;3;-1)$ (1-A), VTCP $(0;1;-1)$ (2-B), $B(0;3;1)$ (3-C), $C(0;5;-1)$ (4-D).'
-        },
-        {
-          num: 20, type: 'match', part: 'Phần III • Ghép nối (Câu 16–20)',
-          content: "Cho hàm đa thức bậc bốn $y=f(x)$ có đồ thị $y=f'(x)$ cắt trục hoành tại $-1, 1, 4$. Đặt $g(x)=f(-x^2+3x-m)$.",
-          leftItems: ['1. Khi $m=1$, số điểm cực trị của $g(x)$', '2. Số giá trị nguyên của $m$ để $g(x)$ có đúng 3 cực trị', '3. Số giá trị nguyên của $m$ để $g(x)$ có đúng 5 cực trị', '4. Số giá trị nguyên của $m\\in(-2;5)$ để $g(x)$ có đúng 7 cực trị'],
-          rightItems: ['A. 2', 'B. 3', 'C. 5', 'D. 7', 'E. 12', 'F. 13'],
-          answer: ['C', 'B', 'D', 'A'],
-          solution: 'Đặt $u=-x^2+3x-m$, $\\max u = 9/4 - m$. Biện luận giao điểm với $-1, 1, 4$.'
-        },
-        {
-          num: 21, type: 'short', part: 'Phần IV • Trả lời ngắn (Câu 21–25)',
-          content: 'Cho $\\int_0^1 f(x)\\,dx = -3$ và $\\int_0^1 g(x)\\,dx = 2$. Tính $\\int_0^1 [f(x) + 2g(x)]\\,dx$.',
-          answer: '1',
-          solution: '$-3 + 2(2) = 1$.'
-        },
-        {
-          num: 22, type: 'short', part: 'Phần IV • Trả lời ngắn (Câu 21–25)',
-          content: 'Cho $a,b,c > 0$ thỏa $\\log_a b = 3$ và $\\log_c a = -\\frac{1}{2}$. Tính $P = \\log_{ac}(a^2 bc)$.',
-          answer: '-3',
-          solution: 'Đưa về cơ số $a$: $\\log_a c = -2$, $P = \\frac{2+3-2}{1-2} = -3$.'
-        },
-        {
-          num: 23, type: 'short', part: 'Phần IV • Trả lời ngắn (Câu 21–25)',
-          content: 'Sông rộng $300\\,m$, $B$ cách chân đường vuông góc $C$ là $2\\,km$. Chèo thuyền $6\\,km/h$, chạy bộ $8\\,km/h$. Tính thời gian nhanh nhất từ $A$ đến $B$ (phút, làm tròn 1 chữ số thập phân).',
-          answer: '16,5',
-          solution: 'Đạo hàm hàm thời gian $t(x) = \\frac{\\sqrt{0{,}09+x^2}}{6} + \\frac{2-x}{8}$ cho $\\min t \\approx 16{,}5$ phút.'
-        },
-        {
-          num: 24, type: 'short', part: 'Phần IV • Trả lời ngắn (Câu 21–25)',
-          content: 'Xác suất chạy bộ sáng thứ nhất là $90\\%$. Hôm sau chạy bộ là $70\\%$ nếu hôm trước có chạy, $80\\%$ nếu hôm trước không chạy. Tính xác suất (%) chạy bộ sáng thứ hai.',
-          answer: '71',
-          solution: '$0{,}9\\cdot 0{,}7 + 0{,}1\\cdot 0{,}8 = 0{,}71 = 71\\%$.'
-        },
-        {
-          num: 25, type: 'short', part: 'Phần IV • Trả lời ngắn (Câu 21–25)',
-          content: 'Tính thể tích khối đa diện $(H)$ gồm các điểm $M(x;y;z)$ thỏa $|x|+|y|+|z|\\le 6$ và $|x|+|y|+|z-2|\\le 6$.',
-          answer: '166,67',
-          solution: 'Giao của 2 bát diện đều có tâm $(0;0;0)$ và $(0;0;2)$, cạnh cắt nhau tại mặt phẳng $z=1$.'
-        }
+        { num: 1, type: 'tf', part: 'Phần I • Đúng/Sai', content: 'Cho dãy số $(u_n)$ biết $u_n = 2n + 3, \\forall n \\in \\mathbb{N}^*$.', statements: ['1. Dãy số $(u_n)$ là cấp số cộng.', '2. Dãy số $(u_n)$ là dãy tăng.', '3. Dãy số $(u_n)$ bị chặn dưới.', '4. Dãy số $(u_n)$ bị chặn trên.'], answer: [true, true, true, false], solution: 'Công sai $d = 2 > 0$ nên là cấp số cộng tăng, bị chặn dưới bởi $u_1 = 5$, không bị chặn trên.' },
+        { num: 2, type: 'tf', part: 'Phần I • Đúng/Sai', content: 'Cho hàm số $y = \\frac{2x-1}{x+1}$ có đồ thị là $(C)$.', statements: ['1. Đường thẳng $x = 1$ là tiệm cận đứng của $(C)$.', '2. Đường thẳng $y = 2$ là tiệm cận ngang của $(C)$.', '3. $(C)$ chứa ít nhất một điểm có tung độ bằng $-1$.', '4. $(C)$ không chứa điểm nào có tung độ bằng $0$.'], answer: [false, true, true, false], solution: 'TCĐ $x = -1$, TCN $y = 2$. Khi $y = -1 \\Rightarrow x=0$. Khi $y = 0 \\Rightarrow x = 1/2$.' },
+        { num: 3, type: 'tf', part: 'Phần I • Đúng/Sai', content: 'Trong không gian $Oxyz$ cho đường thẳng $(d): \\begin{cases} x=1-2t \\\\ y=3+t \\\\ z=2 \\end{cases}$.', statements: ['1. Một vectơ chỉ phương của $(d)$ là $\\vec{u}(-2;1;2)$.', '2. Điểm $M(1;3;2)$ nằm trên đường thẳng $(d)$.', '3. Đường thẳng $(d)$ vuông góc với trục $Oz$.', '4. Gọi $\\alpha$ là góc giữa $(d)$ và trục $Oy$, khi đó $\\cos\\alpha = \\frac{1}{\\sqrt{5}}$.'], answer: [false, true, true, true], solution: 'VTCP đúng là $(-2;1;0)$. $\\vec{u}\\cdot\\vec{k}=0$ nên $(d)\\perp Oz$.' },
+        { num: 4, type: 'tf', part: 'Phần I • Đúng/Sai', context: 'Bảng thống kê 100 con bọ cánh cứng: Thối rữa cao (Tự phân hủy cao: 14, thấp: 59); Thối rữa thấp (Tự phân hủy cao: 18, thấp: 9).', content: 'Chọn ngẫu nhiên một con bọ cánh cứng trong mẫu phân tích trên:', statements: ['1. Xác suất để mẫu chọn ra có quá trình tự phân hủy cao là $\\frac{7}{50}$.', '2. Xác suất để mẫu chọn ra có tự phân hủy cao và thối rữa thấp là $\\frac{9}{50}$.', '3. Nếu tự phân hủy cao thì xác suất để thối rữa thấp là $\\frac{9}{16}$.', '4. Nếu thối rữa cao thì xác suất để tự phân hủy cao là $\\frac{14}{73}$.'], answer: [false, true, true, true], solution: 'Tổng tự phân hủy cao là $14+18=32 \\Rightarrow P=32/100=8/25$.' },
+        { num: 5, type: 'tf', part: 'Phần I • Đúng/Sai', content: 'Cho các mệnh đề nguyên hàm sau:', statements: ['1. $\\int 2x\\,dx = x^2 + C$.', '2. $\\int \\cos x\\,dx = \\sin x + C$.', '3. $\\int x\\sqrt{x}\\,dx = \\frac{2x^2\\sqrt{x}}{5} + C$.', '4. $\\int \\cot^2 x\\,dx = \\cot x - x + C$.'], answer: [true, true, true, false], solution: '$\\int \\cot^2 x\\,dx = -\\cot x - x + C$.' },
+        { num: 6, type: 'tf', part: 'Phần I • Đúng/Sai', content: 'Trong $Oxyz$ cho mặt cầu $(S): x^2+y^2+z^2-4x+10y-2z+14=0$ và $A(3;-4;4), B(5;-2;4)$.', statements: ['1. Mặt cầu $(S)$ có tâm $I(2;-5;1)$ và bán kính $R=4$.', '2. Điểm $A$ nằm ngoài mặt cầu $(S)$.', '3. Mặt cầu tâm $A$ đi qua $B$ là $(x-3)^2+(y+4)^2+(z-4)^2=4$.', '4. Mặt cầu đường kính $AB$ là $(x-4)^2+(y+3)^2+(z-4)^2=2$.'], answer: [true, false, false, true], solution: '$R=4$, $IA=\\sqrt{11}<4$ nên $A$ nằm trong $(S)$.' },
+        { num: 7, type: 'tf', part: 'Phần I • Đúng/Sai', content: 'Nhiệt độ nước trong ấm khi đun: $T = 95 - 75e^{-t}$ ($t\\ge 0$). Khi đạt $85^\\circ C$ tắt bếp, nhiệt độ là $T = 15 + Ae^{-t/20}$.', statements: ['1. Nhiệt độ ban đầu của nước trong ấm là $20^\\circ C$.', '2. Ta có $A = 85$.', '3. Sau khoảng 2 phút kể từ lúc bật bếp nước đạt $85^\\circ C$.', '4. Sau khoảng 21 phút kể từ lúc bật bếp nhiệt độ nước giảm xuống $40^\\circ C$.'], answer: [true, false, true, true], solution: 'Tại $t=0$ khi tắt bếp: $15+A=85 \\Rightarrow A=70$.' },
+        { num: 8, type: 'tf', part: 'Phần I • Đúng/Sai', content: 'Cho hình chóp $S.ABCD$ đáy là hình thang vuông tại $A, B$, $SA\\perp (ABCD)$, $SA=AB=BC=a, AD=2a$.', statements: ['1. Thể tích khối chóp $S.ABCD$ bằng $\\frac{3a^3}{2}$.', '2. Đường thẳng $SC$ tạo với $(ABCD)$ góc $45^\\circ$.', '3. Khoảng cách từ $A$ đến $CD$ bằng $\\sqrt{2}a$.', '4. Khoảng cách từ $B$ đến $(SCD)$ bằng $\\frac{\\sqrt{5}a}{5}$.'], answer: [false, false, true, false], solution: '$V = \\frac{1}{3}a \\cdot \\frac{(a+2a)a}{2} = \\frac{a^3}{2}$.' },
+        { num: 9, type: 'tf', part: 'Phần I • Đúng/Sai', content: 'Xét nghiệm RT-PCR có tỉ lệ dương tính giả là $5\\%$, âm tính giả là $13\\%$, tỉ lệ mắc bệnh của vùng dân cư là $5\\%$.', statements: ['1. Tỉ lệ dương tính thật bằng $95\\%$.', '2. Tỉ lệ xét nghiệm có kết quả dương tính là $9{,}1\\%$.', '3. Tỉ lệ người nhiễm trong số dương tính khoảng $47{,}8\\%$.', '4. Tỉ lệ không nhiễm trong số âm tính khoảng $90{,}9\\%$.'], answer: [false, true, true, false], solution: 'Dương tính thật là $1 - 13\\% = 87\\%$.' },
+        { num: 10, type: 'mcq', part: 'Phần II • Trắc nghiệm', context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 10 đến 12:</strong><br/>Một vật di chuyển trên một đường thẳng. Tại thời điểm $t$ giây sau khi bắt đầu di chuyển từ điểm $O$ trên đường thẳng, vật có gia tốc $a(t) = -0{,}8t + 4\\,(ms^{-2})$.', content: 'Tìm gia tốc cực đại (đơn vị: $ms^{-2}$) của vật trong khoảng thời gian từ $1$ tới $3$ giây.', options: ['A. 3,2.', 'B. 2,6.', 'C. 4,8.', 'D. 6,4.'], answer: 0, solution: '$a(t)$ nghịch biến nên đạt cực đại tại $t=1$: $a(1) = 3{,}2$.' },
+        { num: 11, type: 'mcq', part: 'Phần II • Trắc nghiệm', context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 10 đến 12:</strong><br/>Một vật di chuyển trên một đường thẳng. Tại thời điểm $t$ giây sau khi bắt đầu di chuyển từ điểm $O$ trên đường thẳng, vật có gia tốc $a(t) = -0{,}8t + 4\\,(ms^{-2})$.', content: 'Tốc độ của vật giảm trong khoảng thời gian nào dưới đây?', options: ['A. [5; 6].', 'B. [2; 4].', 'C. [4; 5].', 'D. [1; 3].'], answer: 0, solution: '$a(t) < 0 \\Leftrightarrow t > 5$.' },
+        { num: 12, type: 'mcq', part: 'Phần II • Trắc nghiệm', context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 10 đến 12:</strong><br/>Một vật di chuyển trên một đường thẳng. Tại thời điểm $t$ giây sau khi bắt đầu di chuyển từ điểm $O$ trên đường thẳng, vật có gia tốc $a(t) = -0{,}8t + 4\\,(ms^{-2})$.', content: 'Tính độ dài quãng đường (m) vật di chuyển trong khoảng thời gian từ $5$ giây tới $11$ giây (làm tròn đến hàng phần chục).', options: ['A. 35,5.', 'B. 31,2.', 'C. 33,3.', 'D. 37,4.'], answer: 1, solution: 'Tích phân $|v(t)|$ từ $5$ đến $11$ cho kết quả xấp xỉ $31{,}2\\,m$.' },
+        { num: 13, type: 'mcq', part: 'Phần II • Trắc nghiệm', context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 13 đến 15:</strong><br/>Thời gian trung bình sử dụng ChatGPT trên một ngày của 40 học sinh:<br/><table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr class="bg-slate-100"><th class="border p-1">Thời gian (phút)</th><th class="border p-1">[0; 5)</th><th class="border p-1">[5; 15)</th><th class="border p-1">[15; 25)</th><th class="border p-1">[25; 30)</th><th class="border p-1">[30; 35)</th></tr><tr><th class="border p-1">Tần số</th><td class="border p-1">3</td><td class="border p-1">11</td><td class="border p-1">6</td><td class="border p-1">15</td><td class="border p-1">5</td></tr></table>', content: 'Tính tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần chục, đơn vị: phút).', options: ['A. 11,4.', 'B. 11,3.', 'C. 11,2.', 'D. 11,1.'], answer: 0, solution: '$Q_1 = 5 + \\frac{10 - 3}{11}\\cdot 10 \\approx 11{,}4$.' },
+        { num: 14, type: 'mcq', part: 'Phần II • Trắc nghiệm', context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 13 đến 15:</strong><br/>Thời gian trung bình sử dụng ChatGPT trên một ngày của 40 học sinh:<br/><table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr class="bg-slate-100"><th class="border p-1">Thời gian (phút)</th><th class="border p-1">[0; 5)</th><th class="border p-1">[5; 15)</th><th class="border p-1">[15; 25)</th><th class="border p-1">[25; 30)</th><th class="border p-1">[30; 35)</th></tr><tr><th class="border p-1">Tần số</th><td class="border p-1">3</td><td class="border p-1">11</td><td class="border p-1">6</td><td class="border p-1">15</td><td class="border p-1">5</td></tr></table>', content: 'Xác suất để bạn học sinh được chọn ngẫu nhiên sử dụng ChatGPT từ $25$ phút/ngày trở lên là:', options: ['A. 0,50.', 'B. 0,38.', 'C. 0,37.', 'D. 0,51.'], answer: 0, solution: '$P = \\frac{15+5}{40} = 0{,}50$.' },
+        { num: 15, type: 'mcq', part: 'Phần II • Trắc nghiệm', context: '<strong>Đọc nội dung sau và trả lời các câu hỏi từ 13 đến 15:</strong><br/>Thời gian trung bình sử dụng ChatGPT trên một ngày của 40 học sinh:<br/><table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr class="bg-slate-100"><th class="border p-1">Thời gian (phút)</th><th class="border p-1">[0; 5)</th><th class="border p-1">[5; 15)</th><th class="border p-1">[15; 25)</th><th class="border p-1">[25; 30)</th><th class="border p-1">[30; 35)</th></tr><tr><th class="border p-1">Tần số</th><td class="border p-1">3</td><td class="border p-1">11</td><td class="border p-1">6</td><td class="border p-1">15</td><td class="border p-1">5</td></tr></table>', content: 'Tất cả mốc thời gian bị ghi lùi 5 phút. Gọi $s_1, s_2$ là độ lệch chuẩn trước và sau khi sửa. Khẳng định đúng:', options: ['A. $s_1 = s_2$.', 'B. $s_1 > s_2$.', 'C. $s_1 < s_2$.', 'D. $s_1 = s_2 - 5$.'], answer: 0, solution: 'Tịnh tiến toàn bộ số liệu không làm thay đổi độ lệch chuẩn.' },
+        { num: 16, type: 'match', part: 'Phần III • Ghép nối', content: 'Cho hàm số $y = f(x)$ xác định trên $[-2;4]$, đạt cực đại tại $x=-1$ ($y=6$) và đạt cực tiểu tại $x=3$ ($y=-26$).', leftItems: ['1. Điểm cực đại $x_{cđ} =$', '2. Điểm cực tiểu $x_{ct} =$', '3. Giá trị cực đại $y_{cđ} =$', '4. Giá trị cực tiểu $y_{ct} =$'], rightItems: ['A. 3', 'B. -26', 'C. -1', 'D. -2', 'E. 6', 'F. -19'], answer: ['C', 'A', 'E', 'B'], solution: '1-C ($-1$), 2-A ($3$), 3-E ($6$), 4-B ($-26$).' },
+        { num: 17, type: 'match', part: 'Phần III • Ghép nối', content: 'Cho hình chóp $S.ABCD$ đáy chữ nhật $AB=a, AD=\\sqrt{3}a, SA\\perp (ABCD), SA=2\\sqrt{3}a$.', leftItems: ['1. $\\tan(CD, SB)$', '2. $\\tan(SC, (ABCD))$', '3. $\\tan[S, CD, A]$', '4. $\\tan[C, SA, D]$'], rightItems: ['A. 1/2', 'B. √3/3', 'C. 1', 'D. √3', 'E. 2√3', 'F. 2'], answer: ['E', 'D', 'F', 'B'], solution: '1-E, 2-D, 3-F, 4-B.' },
+        { num: 18, type: 'match', part: 'Phần III • Ghép nối', content: 'Trong $Oxyz$ cho $(P): 2x-y+z-2=0$ và $A(1;-1;0), B(2;0;1), C(1;2;-1)$.', leftItems: ['1. Mp qua $A$ vuông góc $BC$', '2. Mp qua $A$ song song $(P)$', '3. Mp qua $A, B, C$', '4. Mp qua $A, B$ vuông góc $(P)$'], rightItems: ['A. 2x-y+z-3=0', 'B. x-2y+2z-3=0', 'C. 4x-y-3z-5=0', 'D. 2x-y+3z-3=0', 'E. x+y+z=0', 'F. x+y-3z-1=0'], answer: ['B', 'A', 'C', 'F'], solution: '1-B, 2-A, 3-C, 4-F.' },
+        { num: 19, type: 'match', part: 'Phần III • Ghép nối', content: "Trong $Oxyz$ cho $M(0;0;4)$, $d_1: x=2-t, y=3, z=-1+t$ và $d_2: x=3+t', y=2-t', z=-1$ cắt nhau tại $A$. Đường thẳng $d_3$ qua $M$ cắt $d_1, d_2$ tại $B, C$ sao cho $\\triangle ABC$ đều.", leftItems: ['1. Tọa độ điểm $A$', '2. VTCP của đường thẳng $d_3$', '3. Tọa độ điểm $B$', '4. Tọa độ điểm $C$'], rightItems: ['A. (2;3;-1)', 'B. (0;1;-1)', 'C. (0;3;1)', 'D. (0;5;-1)', 'E. (2;-1;-1)', 'F. (4;3;-3)'], answer: ['A', 'B', 'C', 'D'], solution: '1-A, 2-B, 3-C, 4-D.' },
+        { num: 20, type: 'match', part: 'Phần III • Ghép nối', content: "Cho hàm đa thức bậc bốn $y=f(x)$ có đồ thị $y=f'(x)$ cắt trục hoành tại $-1, 1, 4$. Đặt $g(x)=f(-x^2+3x-m)$.", leftItems: ['1. Khi $m=1$, số điểm cực trị của $g(x)$', '2. Số giá trị nguyên của $m$ để $g(x)$ có đúng 3 cực trị', '3. Số giá trị nguyên của $m$ để $g(x)$ có đúng 5 cực trị', '4. Số giá trị nguyên của $m\\in(-2;5)$ để $g(x)$ có đúng 7 cực trị'], rightItems: ['A. 2', 'B. 3', 'C. 5', 'D. 7', 'E. 12', 'F. 13'], answer: ['C', 'B', 'D', 'A'], solution: '1-C, 2-B, 3-D, 4-A.' },
+        { num: 21, type: 'short', part: 'Phần IV • Trả lời ngắn', content: 'Cho $\\int_0^1 f(x)\\,dx = -3$ và $\\int_0^1 g(x)\\,dx = 2$. Tính $\\int_0^1 [f(x) + 2g(x)]\\,dx$.', answer: '1', solution: '$-3 + 2(2) = 1$.' },
+        { num: 22, type: 'short', part: 'Phần IV • Trả lời ngắn', content: 'Cho $a,b,c > 0$ thỏa $\\log_a b = 3$ và $\\log_c a = -\\frac{1}{2}$. Tính $P = \\log_{ac}(a^2 bc)$.', answer: '-3', solution: 'Đưa về cơ số $a$: $P = \\frac{2+3-2}{1-2} = -3$.' },
+        { num: 23, type: 'short', part: 'Phần IV • Trả lời ngắn', content: 'Sông rộng $300\\,m$, $B$ cách chân đường vuông góc $C$ là $2\\,km$. Chèo thuyền $6\\,km/h$, chạy bộ $8\\,km/h$. Tính thời gian nhanh nhất từ $A$ đến $B$ (phút, làm tròn 1 chữ số thập phân).', answer: '16,5', solution: '$\\min t \\approx 16{,}5$ phút.' },
+        { num: 24, type: 'short', part: 'Phần IV • Trả lời ngắn', content: 'Xác suất chạy bộ sáng thứ nhất là $90\\%$. Hôm sau chạy bộ là $70\\%$ nếu hôm trước có chạy, $80\\%$ nếu hôm trước không chạy. Tính xác suất (%) chạy bộ sáng thứ hai.', answer: '71', solution: '$0{,}9\\cdot 0{,}7 + 0{,}1\\cdot 0{,}8 = 0{,}71 = 71\\%$.' },
+        { num: 25, type: 'short', part: 'Phần IV • Trả lời ngắn', content: 'Tính thể tích khối đa diện $(H)$ gồm các điểm $M(x;y;z)$ thỏa $|x|+|y|+|z|\\le 6$ và $|x|+|y|+|z-2|\\le 6$.', answer: '166,67', solution: 'Giao của 2 bát diện đều có tâm $(0;0;0)$ và $(0;0;2)$.' }
       ]
     },
     {
       id: 'exam-vact-2026-math',
-      title: 'V-ACT 2026 — Chỉ phần Toán học (Câu 61–90)',
+      title: 'Đề thi mẫu V-ACT 2026 — Phần Toán học (Câu 61–90)',
       category: 'V-ACT',
       duration: 45,
       description: 'Đề thi mẫu Đánh giá năng lực ĐHQG-HCM năm 2026 — Trích đúng 30 câu Toán học đánh số 61–90.',
       questions: [
-        { num: 61, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Hình chữ nhật và hình vuông có cùng chu vi $24$. Diện tích hình vuông lớn hơn diện tích hình chữ nhật là $4$. Hiệu giữa chiều dài và chiều rộng hình chữ nhật là:', options: ['A. 2.', 'B. 4.', 'C. 6.', 'D. 8.'], answer: 1, solution: 'Cạnh hình vuông $=6$, $S_v=36$. $S_{hcn}=32, a+b=12 \\Rightarrow a=8, b=4 \\Rightarrow a-b=4$.' },
-        { num: 62, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Tập hợp tất cả giá trị của $m$ để $\\sqrt{-x^2+mx} = 2x-1$ vô nghiệm là:', options: ['A. $(1/2; +\\infty)$.', 'B. $(1/2; 2)$.', 'C. $(-\\infty; 1/2)$.', 'D. $(-\\infty; 2)$.'], answer: 2, solution: 'Khi $m < 1/2$ hàm không cắt nhau.' },
-        { num: 63, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Gửi tiết kiệm đều hàng tháng lãi suất $0{,}6\\%$/tháng để sau 3 năm có $800$ triệu đồng. Số tiền gửi mỗi tháng gần nhất là:', options: ['A. 19.785.000 đồng.', 'B. 19.895.000 đồng.', 'C. 19.975.000 đồng.', 'D. 19.665.000 đồng.'], answer: 0, solution: 'Áp dụng công thức gửi góp 36 tháng.' },
-        { num: 64, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Cho $a=\\log_2 5, b=\\log_5 3$. Biết $\\log_{24} 15 = \\frac{ma+ab}{n+ab}$ ($m,n\\in\\mathbb{Z}$). Giá trị $S=m^2+n^2$ là:', options: ['A. 2.', 'B. 6.', 'C. 10.', 'D. 13.'], answer: 2, solution: '$\\log_{24} 15 = \\frac{a+ab}{3+ab} \\Rightarrow m=1, n=3 \\Rightarrow S=10$.' },
-        { num: 65, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Từ bảng khoảng cách 6 thị trấn A, B, C, D, E, F (các cặp nối nhau: A-B, A-D, A-E, A-F, B-C, C-D, D-E, E-F). Tổng số tuyến đường là:', options: ['A. 8.', 'B. 6.', 'C. 10.', 'D. 9.'], answer: 0, solution: 'Đếm số cạnh phân biệt trong ma trận đối xứng: 8 tuyến.' },
-        { num: 66, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Tìm chi phí tối thiểu (nghìn đô la) nối cáp quang cả 6 thị trấn (cây khung nhỏ nhất):', options: ['A. 780.', 'B. 820.', 'C. 760.', 'D. 800.'], answer: 2, solution: 'Áp dụng thuật toán Kruskal/Prim.' },
-        { num: 67, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Tập nghiệm phương trình $\\cos 2x + 3\\sin x - 2 = 0$ là:', options: ['A. $\\{\\frac{\\pi}{2}+k2\\pi; \\frac{\\pi}{6}+k2\\pi; \\frac{5\\pi}{6}+k2\\pi\\}$.', 'B. $\\{\\frac{\\pi}{6}+k2\\pi; \\frac{5\\pi}{6}+k2\\pi\\}$.', 'C. $\\{\\frac{\\pi}{3}+k2\\pi; \\frac{2\\pi}{3}+k2\\pi\\}$.', 'D. $\\{\\frac{\\pi}{2}+k2\\pi; \\frac{\\pi}{3}+k2\\pi; \\frac{2\\pi}{3}+k2\\pi\\}$.'], answer: 0, solution: '$-2\\sin^2 x + 3\\sin x - 1 = 0 \\Rightarrow \\sin x = 1$ hoặc $\\sin x = 1/2$.' },
-        { num: 68, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Tam giác $ABC$ thỏa $b(b^2-a^2) = c(a^2-c^2)$. Số đo góc $A$ bằng:', options: ['A. $30^\\circ$.', 'B. $45^\\circ$.', 'C. $60^\\circ$.', 'D. $120^\\circ$.'], answer: 2, solution: 'Rút gọn ra $b^2+c^2-a^2 = bc \\Rightarrow \\cos A = 1/2 \\Rightarrow A=60^\\circ$.' },
-        { num: 69, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Giá trị $m$ để $f(x) = \\begin{cases}\\frac{x^2-4}{x-2} & x\\ne 2 \\\\ m+1 & x=2\\end{cases}$ liên tục tại $x=2$ là:', options: ['A. m=3.', 'B. m=2.', 'C. m=4.', 'D. m=1.'], answer: 0, solution: '$\\lim_{x\\to 2}(x+2)=4 \\Rightarrow m+1=4 \\Rightarrow m=3$.' },
-        { num: 70, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: "Cho $y = x e^x$. Tập nghiệm của bất phương trình $y'' - y' - y > 0$ là:", options: ['A. $(-1;+\\infty)$.', 'B. $(-\\infty;1)$.', 'C. $(1;+\\infty)$.', 'D. $(-\\infty;-1)$.'], answer: 2, solution: "$(x+2-x-1-x)e^x > 0 \\Rightarrow 1-x>0$ (kiểm tra lại dấu)." },
-        { num: 71, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Cho $\\int_0^2 f(x)\\,dx = 7$. Tính $\\int_2^0 (f(x)-x)\\,dx$.', options: ['A. 5.', 'B. -5.', 'C. -3.', 'D. 3.'], answer: 1, solution: '$-(\\int_0^2 f(x)dx - \\int_0^2 x dx) = -(7 - 2) = -5$.' },
-        { num: 72, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: "Hàm số $f(x)$ có $f'(x)=3x(x-2)$ và đồ thị qua gốc tọa độ. Diện tích hình phẳng giới hạn bởi $(C)$ và trục hoành là:", options: ['A. 0.', 'B. -27/4.', 'C. 4.', 'D. 27/4.'], answer: 3, solution: '$f(x)=x^3-3x^2$, $S = \\int_0^3 |x^3-3x^2|\\,dx = \\frac{27}{4}$.' },
-        { num: 73, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Bánh A cần 200g bột, 25g thịt; bánh B cần 100g bột, 50g thịt. Có 5kg bột, 1kg thịt. Hệ bất phương trình ràng buộc:', options: ['A. $200x+100y\\le 5000; 25x+50y\\le 1000; x,y\\ge 0$.', 'B. $200x+100y\\le 1000; 25x+50y\\le 5000; x,y\\ge 0$.', 'C. $200x+25y\\le 5000; 100x+50y\\le 1000; x,y\\ge 0$.', 'D. $200x+25y\\le 1000; 100x+50y\\le 5000; x,y\\ge 0$.'], answer: 0, solution: 'Đổi 5kg = 5000g, 1kg = 1000g.' },
-        { num: 74, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Lợi nhuận mỗi bánh A là 10 nghìn, bánh B là 15 nghìn. Lợi nhuận tối đa (nghìn đồng):', options: ['A. 250.', 'B. 300.', 'C. 350.', 'D. 400.'], answer: 2, solution: 'Tại đỉnh $(20; 10)$: $F = 200 + 150 = 350$.' },
-        { num: 75, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Cấp số cộng $(u_n)$ có $u_1+u_5=12$ và $u_2+u_6=16$. Công sai $d$ là:', options: ['A. d=1.', 'B. d=2.', 'C. d=3.', 'D. d=4.'], answer: 1, solution: 'Trừ vế theo vế: $2d = 4 \\Rightarrow d = 2$.' },
-        { num: 76, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Tính $\\lim_{n\\to\\infty} \\frac{5u_n - 3}{n+2}$ với cấp số cộng trên ($u_n = 2n$):', options: ['A. 0.', 'B. 5.', 'C. 10.', 'D. +∞.'], answer: 2, solution: '$\\lim \\frac{10n-3}{n+2} = 10$.' },
-        { num: 77, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Trong $Oxyz$ cho $A(2;2;-3)$ và $(P): 2x+y-2z=0$. Khoảng cách từ $A$ đến $(P)$:', options: ['A. 3.', 'B. 4.', 'C. 2.', 'D. 5.'], answer: 1, solution: '$\\frac{|4+2+6|}{3} = 4$.' },
-        { num: 78, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Mặt phẳng qua $A(2;2;-3)$ vuông góc $(P):2x+y-2z=0$ và $(Q):2x-y+z=0$:', options: ['A. $x+6y+4z-2=0$.', 'B. $x-6y-4z-2=0$.', 'C. $x-6y+4z+22=0$.', 'D. $x+6y-4z-26=0$.'], answer: 0, solution: 'VTPT $\\vec{n} = [\\vec{n}_P, \\vec{n}_Q] = (-1;-6;-4)$.' },
-        { num: 79, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Cho $y=x^3-3x+m$. Với $m=1$, giá trị lớn nhất trên $[-2;2]$ là:', options: ['A. 4.', 'B. 3.', 'C. 2.', 'D. 1.'], answer: 1, solution: 'Tại $x=-1$ và $x=2$ đều cho $y=3$.' },
-        { num: 80, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Tất cả giá trị $m$ để $y=x^3-3x+m$ nghịch biến trên $\\mathbb{R}$ là:', options: ['A. $[-1;3]$.', 'B. $m=1$.', 'C. $[-1/2;4]$.', 'D. $\\emptyset$.'], answer: 3, solution: "$y'=3x^2-3$ luôn đổi dấu nên không có $m$." },
-        { num: 81, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Tổng tất cả giá trị nguyên của $m$ để $-x^3+3x=m$ có 3 nghiệm thực phân biệt:', options: ['A. -1.', 'B. 2.', 'C. 1.', 'D. 0.'], answer: 3, solution: '$m \\in (-2;2) \\Rightarrow m \\in \\{-1;0;1\\}$, tổng $=0$.' },
-        { num: 82, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Lô A có 10 sp (7 tốt, 3 lỗi). Lấy ngẫu nhiên 2 sp từ lô A. Xác suất cả 2 tốt:', options: ['A. 7/15.', 'B. 23/94.', 'C. 7/30.', 'D. 11/90.'], answer: 0, solution: '$C_7^2 / C_{10}^2 = 21/45 = 7/15$.' },
-        { num: 83, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Lô A (7/10 tốt), lô B (10/15 tốt). Chọn ngẫu nhiên 1 lô rồi lấy 2 sp. Xác suất cả 2 tốt:', options: ['A. 94/105.', 'B. 23/94.', 'C. 47/105.', 'D. 49/94.'], answer: 2, solution: '$\\frac{1}{2}(\\frac{7}{15}+\\frac{45}{105}) = \\frac{47}{105}$.' },
-        { num: 84, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Chọn ngẫu nhiên 1 lô rồi lấy 1 sp. Biết sp lỗi, xác suất thuộc lô B:', options: ['A. 9/19.', 'B. 10/19.', 'C. 1/2.', 'D. 3/5.'], answer: 1, solution: 'Bayes: $\\frac{1/3}{3/10 + 1/3} = \\frac{10}{19}$.' },
-        { num: 85, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Trong $Oxy$ cho $A(-5;1), B(1;5), C(7;-3)$. Khoảng cách $OG$ ($G$ trọng tâm $\\triangle ABC$) là:', options: ['A. $\\sqrt{2}$.', 'B. $\\sqrt{3}$.', 'C. 1.', 'D. 2.'], answer: 0, solution: '$G(1;1) \\Rightarrow OG = \\sqrt{2}$.' },
-        { num: 86, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: '$M$ là trung điểm $AC$, $BMCN$ là hình bình hành. Tổng hoành độ và tung độ của $N$:', options: ['A. 7.', 'B. 8.', 'C. 9.', 'D. 10.'], answer: 0, solution: '$M(1;-1) \\Rightarrow N = M+C-B = (7;-9)$.' },
-        { num: 87, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: '$D$ trên cạnh $BC$ sao cho đường tròn đường kính $DB$ tiếp xúc trục tung. Hiệu hoành độ và tung độ của $D$:', options: ['A. 2.', 'B. 2,5.', 'C. 3.', 'D. 3,5.'], answer: 1, solution: 'Giải điều kiện $x_I = R = DB/2$.' },
-        { num: 88, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Hình chóp $S.ABCD$ đáy vuông cạnh $a$, $H$ trung điểm $AB$, $SH\\perp(ABCD), SH=a$. Thể tích $S.BHD$:', options: ['A. $a^3/6$.', 'B. $a^3/12$.', 'C. $a^3\\sqrt{2}/12$.', 'D. $a^3\\sqrt{3}/12$.'], answer: 1, solution: '$S_{BHD} = \\frac{1}{2}\\cdot\\frac{a}{2}\\cdot a = \\frac{a^2}{4} \\Rightarrow V = \\frac{a^3}{12}$.' },
-        { num: 89, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Chu vi tam giác $SBD$ trong hình chóp trên là:', options: ['A. $\\frac{2\\sqrt{2}+3+\\sqrt{5}}{2}a$.', 'B. $\\frac{2\\sqrt{2}+2\\sqrt{5}}{2}a$.', 'C. $\\frac{2\\sqrt{2}+\\sqrt{3}+\\sqrt{5}}{2}a$.', 'D. $\\frac{2\\sqrt{2}+\\sqrt{3}+5}{2}a$.'], answer: 0, solution: '$BD = a\\sqrt{2}, SB = \\frac{a\\sqrt{5}}{2}, SD = \\frac{3a}{2}$.' },
-        { num: 90, type: 'mcq', part: 'Phần 2 • Toán học (61–90)', content: 'Khoảng cách từ $H$ đến mặt phẳng $(SBD)$ xấp xỉ:', options: ['A. 0,5a.', 'B. 0,66a.', 'C. 0,33a.', 'D. 0,25a.'], answer: 2, solution: '$d = \\frac{3V_{S.BHD}}{S_{SBD}} \\approx 0{,}33a$.' }
+        { num: 61, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Hình chữ nhật và hình vuông có cùng chu vi $24$. Diện tích hình vuông lớn hơn diện tích hình chữ nhật là $4$. Hiệu giữa chiều dài và chiều rộng hình chữ nhật là:', options: ['A. 2.', 'B. 4.', 'C. 6.', 'D. 8.'], answer: 1, solution: '$a=8, b=4 \\Rightarrow a-b=4$.' },
+        { num: 62, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Tập hợp tất cả giá trị của $m$ để $\\sqrt{-x^2+mx} = 2x-1$ vô nghiệm là:', options: ['A. $(1/2; +\\infty)$.', 'B. $(1/2; 2)$.', 'C. $(-\\infty; 1/2)$.', 'D. $(-\\infty; 2)$.'], answer: 2, solution: '$m < 1/2$.' },
+        { num: 63, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Gửi tiết kiệm đều hàng tháng lãi suất $0{,}6\\%$/tháng để sau 3 năm có $800$ triệu đồng. Số tiền gửi mỗi tháng gần nhất là:', options: ['A. 19.785.000 đồng.', 'B. 19.895.000 đồng.', 'C. 19.975.000 đồng.', 'D. 19.665.000 đồng.'], answer: 0, solution: 'Áp dụng công thức gửi góp 36 tháng.' },
+        { num: 64, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Cho $a=\\log_2 5, b=\\log_5 3$. Biết $\\log_{24} 15 = \\frac{ma+ab}{n+ab}$ ($m,n\\in\\mathbb{Z}$). Giá trị $S=m^2+n^2$ là:', options: ['A. 2.', 'B. 6.', 'C. 10.', 'D. 13.'], answer: 2, solution: '$m=1, n=3 \\Rightarrow S=10$.' },
+        { num: 65, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Từ bảng khoảng cách 6 thị trấn A, B, C, D, E, F (các cặp nối nhau: A-B, A-D, A-E, A-F, B-C, C-D, D-E, E-F). Tổng số tuyến đường là:', options: ['A. 8.', 'B. 6.', 'C. 10.', 'D. 9.'], answer: 0, solution: 'Có 8 tuyến đường.' },
+        { num: 66, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Tìm chi phí tối thiểu (nghìn đô la) nối cáp quang cả 6 thị trấn (cây khung nhỏ nhất):', options: ['A. 780.', 'B. 820.', 'C. 760.', 'D. 800.'], answer: 2, solution: 'Thuật toán Kruskal/Prim.' },
+        { num: 67, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Tập nghiệm phương trình $\\cos 2x + 3\\sin x - 2 = 0$ là:', options: ['A. $\\{\\frac{\\pi}{2}+k2\\pi; \\frac{\\pi}{6}+k2\\pi; \\frac{5\\pi}{6}+k2\\pi\\}$.', 'B. $\\{\\frac{\\pi}{6}+k2\\pi; \\frac{5\\pi}{6}+k2\\pi\\}$.', 'C. $\\{\\frac{\\pi}{3}+k2\\pi; \\frac{2\\pi}{3}+k2\\pi\\}$.', 'D. $\\{\\frac{\\pi}{2}+k2\\pi; \\frac{\\pi}{3}+k2\\pi; \\frac{2\\pi}{3}+k2\\pi\\}$.'], answer: 0, solution: '$\\sin x = 1$ hoặc $\\sin x = 1/2$.' },
+        { num: 68, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Tam giác $ABC$ thỏa $b(b^2-a^2) = c(a^2-c^2)$. Số đo góc $A$ bằng:', options: ['A. $30^\\circ$.', 'B. $45^\\circ$.', 'C. $60^\\circ$.', 'D. $120^\\circ$.'], answer: 2, solution: '$\\cos A = 1/2 \\Rightarrow A=60^\\circ$.' },
+        { num: 69, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Giá trị $m$ để $f(x) = \\begin{cases}\\frac{x^2-4}{x-2} & x\\ne 2 \\\\ m+1 & x=2\\end{cases}$ liên tục tại $x=2$ là:', options: ['A. m=3.', 'B. m=2.', 'C. m=4.', 'D. m=1.'], answer: 0, solution: '$m+1=4 \\Rightarrow m=3$.' },
+        { num: 70, type: 'mcq', part: 'Phần 2 • Toán học', content: "Cho $y = x e^x$. Tập nghiệm của bất phương trình $y'' - y' - y > 0$ là:", options: ['A. $(-1;+\\infty)$.', 'B. $(-\\infty;1)$.', 'C. $(1;+\\infty)$.', 'D. $(-\\infty;-1)$.'], answer: 2, solution: 'Giải bất phương trình.' },
+        { num: 71, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Cho $\\int_0^2 f(x)\\,dx = 7$. Tính $\\int_2^0 (f(x)-x)\\,dx$.', options: ['A. 5.', 'B. -5.', 'C. -3.', 'D. 3.'], answer: 1, solution: '$-(7 - 2) = -5$.' },
+        { num: 72, type: 'mcq', part: 'Phần 2 • Toán học', content: "Hàm số $f(x)$ có $f'(x)=3x(x-2)$ và đồ thị qua gốc tọa độ. Diện tích hình phẳng giới hạn bởi $(C)$ và trục hoành là:", options: ['A. 0.', 'B. -27/4.', 'C. 4.', 'D. 27/4.'], answer: 3, solution: '$S = \\frac{27}{4}$.' },
+        { num: 73, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Bánh A cần 200g bột, 25g thịt; bánh B cần 100g bột, 50g thịt. Có 5kg bột, 1kg thịt. Hệ bất phương trình ràng buộc:', options: ['A. $200x+100y\\le 5000; 25x+50y\\le 1000; x,y\\ge 0$.', 'B. $200x+100y\\le 1000; 25x+50y\\le 5000; x,y\\ge 0$.', 'C. $200x+25y\\le 5000; 100x+50y\\le 1000; x,y\\ge 0$.', 'D. $200x+25y\\le 1000; 100x+50y\\le 5000; x,y\\ge 0$.'], answer: 0, solution: 'Đổi 5kg = 5000g, 1kg = 1000g.' },
+        { num: 74, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Lợi nhuận mỗi bánh A là 10 nghìn, bánh B là 15 nghìn. Lợi nhuận tối đa (nghìn đồng):', options: ['A. 250.', 'B. 300.', 'C. 350.', 'D. 400.'], answer: 2, solution: 'Tại đỉnh $(20; 10)$: $F = 350$.' },
+        { num: 75, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Cấp số cộng $(u_n)$ có $u_1+u_5=12$ và $u_2+u_6=16$. Công sai $d$ là:', options: ['A. d=1.', 'B. d=2.', 'C. d=3.', 'D. d=4.'], answer: 1, solution: '$2d = 4 \\Rightarrow d = 2$.' },
+        { num: 76, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Tính $\\lim_{n\\to\\infty} \\frac{5u_n - 3}{n+2}$ với cấp số cộng trên ($u_n = 2n$):', options: ['A. 0.', 'B. 5.', 'C. 10.', 'D. +∞.'], answer: 2, solution: '$\\lim \\frac{10n-3}{n+2} = 10$.' },
+        { num: 77, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Trong $Oxyz$ cho $A(2;2;-3)$ và $(P): 2x+y-2z=0$. Khoảng cách từ $A$ đến $(P)$:', options: ['A. 3.', 'B. 4.', 'C. 2.', 'D. 5.'], answer: 1, solution: '$\\frac{12}{3} = 4$.' },
+        { num: 78, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Mặt phẳng qua $A(2;2;-3)$ vuông góc $(P):2x+y-2z=0$ và $(Q):2x-y+z=0$:', options: ['A. $x+6y+4z-2=0$.', 'B. $x-6y-4z-2=0$.', 'C. $x-6y+4z+22=0$.', 'D. $x+6y-4z-26=0$.'], answer: 0, solution: 'VTPT $(-1;-6;-4)$.' },
+        { num: 79, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Cho $y=x^3-3x+m$. Với $m=1$, giá trị lớn nhất trên $[-2;2]$ là:', options: ['A. 4.', 'B. 3.', 'C. 2.', 'D. 1.'], answer: 1, solution: 'Max $= 3$.' },
+        { num: 80, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Tất cả giá trị $m$ để $y=x^3-3x+m$ nghịch biến trên $\\mathbb{R}$ là:', options: ['A. $[-1;3]$.', 'B. $m=1$.', 'C. $[-1/2;4]$.', 'D. $\\emptyset$.'], answer: 3, solution: 'Không có $m$ thỏa mãn.' },
+        { num: 81, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Tổng tất cả giá trị nguyên của $m$ để $-x^3+3x=m$ có 3 nghiệm thực phân biệt:', options: ['A. -1.', 'B. 2.', 'C. 1.', 'D. 0.'], answer: 3, solution: 'Tổng $= 0$.' },
+        { num: 82, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Lô A có 10 sp (7 tốt, 3 lỗi). Lấy ngẫu nhiên 2 sp từ lô A. Xác suất cả 2 tốt:', options: ['A. 7/15.', 'B. 23/94.', 'C. 7/30.', 'D. 11/90.'], answer: 0, solution: '$21/45 = 7/15$.' },
+        { num: 83, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Lô A (7/10 tốt), lô B (10/15 tốt). Chọn ngẫu nhiên 1 lô rồi lấy 2 sp. Xác suất cả 2 tốt:', options: ['A. 94/105.', 'B. 23/94.', 'C. 47/105.', 'D. 49/94.'], answer: 2, solution: '$47/105$.' },
+        { num: 84, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Chọn ngẫu nhiên 1 lô rồi lấy 1 sp. Biết sp lỗi, xác suất thuộc lô B:', options: ['A. 9/19.', 'B. 10/19.', 'C. 1/2.', 'D. 3/5.'], answer: 1, solution: '$10/19$.' },
+        { num: 85, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Trong $Oxy$ cho $A(-5;1), B(1;5), C(7;-3)$. Khoảng cách $OG$ ($G$ trọng tâm $\\triangle ABC$) là:', options: ['A. $\\sqrt{2}$.', 'B. $\\sqrt{3}$.', 'C. 1.', 'D. 2.'], answer: 0, solution: '$OG = \\sqrt{2}$.' },
+        { num: 86, type: 'mcq', part: 'Phần 2 • Toán học', content: '$M$ là trung điểm $AC$, $BMCN$ là hình bình hành. Tổng hoành độ và tung độ của $N$:', options: ['A. 7.', 'B. 8.', 'C. 9.', 'D. 10.'], answer: 0, solution: 'Tổng bằng 7.' },
+        { num: 87, type: 'mcq', part: 'Phần 2 • Toán học', content: '$D$ trên cạnh $BC$ sao cho đường tròn đường kính $DB$ tiếp xúc trục tung. Hiệu hoành độ và tung độ của $D$:', options: ['A. 2.', 'B. 2,5.', 'C. 3.', 'D. 3,5.'], answer: 1, solution: 'Hiệu bằng 2,5.' },
+        { num: 88, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Hình chóp $S.ABCD$ đáy vuông cạnh $a$, $H$ trung điểm $AB$, $SH\\perp(ABCD), SH=a$. Thể tích $S.BHD$:', options: ['A. $a^3/6$.', 'B. $a^3/12$.', 'C. $a^3\\sqrt{2}/12$.', 'D. $a^3\\sqrt{3}/12$.'], answer: 1, solution: '$V = \\frac{a^3}{12}$.' },
+        { num: 89, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Chu vi tam giác $SBD$ trong hình chóp trên là:', options: ['A. $\\frac{2\\sqrt{2}+3+\\sqrt{5}}{2}a$.', 'B. $\\frac{2\\sqrt{2}+2\\sqrt{5}}{2}a$.', 'C. $\\frac{2\\sqrt{2}+\\sqrt{3}+\\sqrt{5}}{2}a$.', 'D. $\\frac{2\\sqrt{2}+\\sqrt{3}+5}{2}a$.'], answer: 0, solution: 'Cộng độ dài 3 cạnh.' },
+        { num: 90, type: 'mcq', part: 'Phần 2 • Toán học', content: 'Khoảng cách từ $H$ đến mặt phẳng $(SBD)$ xấp xỉ:', options: ['A. 0,5a.', 'B. 0,66a.', 'C. 0,33a.', 'D. 0,25a.'], answer: 2, solution: '$d \\approx 0{,}33a$.' }
       ]
     }
   ];
@@ -547,6 +463,7 @@
   let currentUser = null;
   let activeExam = null;
   let currentQIndex = 0;
+  let currentCatFilter = 'ALL';
   let userAnswers = [];
   let flaggedQs = {};
   let timerInterval = null;
@@ -554,12 +471,7 @@
   let examSubmitted = false;
 
   function loadJson(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) {
-      return fallback;
-    }
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
   }
   function saveJson(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
@@ -569,10 +481,7 @@
     if (window.renderMathInElement && el) {
       try {
         window.renderMathInElement(el, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
           throwOnError: false
         });
       } catch (e) {}
@@ -587,14 +496,16 @@
     err.classList.add('hidden');
 
     if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-      currentUser = { name: 'Thầy Lê Văn Mạnh (Admin)', email, role: 'admin' };
+      currentUser = { name: 'Thầy Lê Văn Mạnh', email, role: 'admin', roleLabel: 'Giáo viên (Admin)', initials: 'TM' };
       enterApp();
       return false;
     }
     const students = loadJson('ttm_students', []);
     const found = students.find(s => s.email.toLowerCase() === email && s.pass === pass);
     if (found) {
-      currentUser = { name: found.name, email: found.email, role: 'student' };
+      const parts = found.name.trim().split(' ');
+      const init = parts[parts.length - 1].slice(0, 2).toUpperCase();
+      currentUser = { name: found.name, email: found.email, role: 'student', roleLabel: 'Học sinh', initials: init };
       enterApp();
       return false;
     }
@@ -604,14 +515,16 @@
   }
 
   function enterGuestExamMode() {
-    currentUser = { name: 'Khách thi thử', email: 'guest@toanthaymanh.vn', role: 'guest' };
+    currentUser = { name: 'Khách (Thi thử)', email: 'guest@toanthaymanh.vn', role: 'guest', roleLabel: 'Khách thi thử', initials: 'HS' };
     enterApp();
   }
 
   function enterApp() {
     document.getElementById('login-screen').classList.add('hidden');
     document.getElementById('main-app').classList.remove('hidden');
-    document.getElementById('user-badge').textContent = currentUser.name;
+    document.getElementById('user-avatar').textContent = currentUser.initials;
+    document.getElementById('user-name-display').textContent = currentUser.name;
+    document.getElementById('user-role-display').textContent = currentUser.roleLabel;
     document.querySelectorAll('.admin-only').forEach(el => {
       if (currentUser.role === 'admin') el.classList.remove('hidden');
       else el.classList.add('hidden');
@@ -638,35 +551,44 @@
     });
     const target = document.getElementById('tab-' + tab);
     if (target) target.classList.remove('hidden');
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      if (btn.getAttribute('data-tab') === tab) {
-        btn.classList.add('tab-active');
-        btn.classList.remove('text-slate-600', 'bg-slate-100');
-      } else {
-        btn.classList.remove('tab-active');
-        btn.classList.add('text-slate-600');
-      }
+    document.querySelectorAll('.side-nav').forEach(btn => {
+      if (btn.getAttribute('data-nav') === tab) btn.classList.add('sidebar-item-active');
+      else btn.classList.remove('sidebar-item-active');
     });
   }
 
+  function filterByCategory(cat) {
+    currentCatFilter = cat;
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      if (btn.getAttribute('data-cat') === cat) {
+        btn.className = 'cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-emerald-700 bg-emerald-50 font-medium';
+      } else {
+        btn.className = 'cat-btn w-full text-left px-3 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-50';
+      }
+    });
+    renderExams();
+    renderDocs();
+  }
+
   function renderExams() {
+    const list = DEFAULT_EXAMS.filter(e => currentCatFilter === 'ALL' || e.category === currentCatFilter);
     const grid = document.getElementById('exams-grid');
-    grid.innerHTML = DEFAULT_EXAMS.map(ex => `
-      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+    grid.innerHTML = list.map(ex => `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between gap-4 hover:border-emerald-300 hover:shadow-md transition">
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#2e7d5b] mb-2">${ex.category}</span>
-          <h3 class="font-bold text-[#0f2342] text-base">${ex.title}</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${ex.description}</p>
-          <div class="flex items-center gap-3 text-xs text-slate-500 mt-3 font-medium">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#2e7d5b] border border-emerald-200 mb-3">${ex.category}</span>
+          <h3 class="font-bold text-[#0f2342] text-base leading-snug">${ex.title}</h3>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">${ex.description}</p>
+          <div class="flex items-center gap-4 text-xs text-slate-600 mt-4 font-medium">
             <span>⏱ ${ex.duration} phút</span>
             <span>📝 ${ex.questions.length} câu</span>
           </div>
         </div>
-        <button type="button" onclick="startExam('${ex.id}')" class="w-full btn-primary py-2.5 rounded-xl text-sm font-semibold">
+        <button type="button" onclick="startExam('${ex.id}')" class="w-full btn-primary py-2.5 rounded-xl text-sm font-semibold shadow-sm">
           Bắt đầu làm bài
         </button>
       </div>
-    `).join('');
+    `).join('') || '<p class="text-sm text-slate-500 col-span-full bg-white p-6 rounded-2xl border border-slate-200">Chưa có đề thi trong mục này.</p>';
   }
 
   function startExam(id) {
@@ -682,6 +604,7 @@
     });
     remainingSeconds = activeExam.duration * 60;
     document.getElementById('room-exam-title').textContent = activeExam.title;
+    document.getElementById('room-exam-meta').textContent = `${activeExam.duration} phút • ${activeExam.questions.length} câu hỏi`;
     document.getElementById('exam-result-banner').classList.add('hidden');
     document.getElementById('btn-submit-exam').classList.remove('hidden');
     switchTab('exam-room');
@@ -703,13 +626,10 @@
   function updateTimerDisplay() {
     const m = Math.floor(remainingSeconds / 60);
     const s = remainingSeconds % 60;
-    document.getElementById('room-timer').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    document.getElementById('room-timer').textContent = '⏱ ' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
   }
 
-  function exitExamRoom() {
-    clearInterval(timerInterval);
-    switchTab('exams');
-  }
+  function exitExamRoom() { clearInterval(timerInterval); switchTab('exams'); }
 
   function isAnswered(idx) {
     if (!activeExam) return false;
@@ -726,11 +646,11 @@
     if (!activeExam) return;
     const box = document.getElementById('q-matrix');
     box.innerHTML = activeExam.questions.map((q, i) => {
-      let cls = 'bg-slate-100 text-slate-700 border-slate-300';
-      if (i === currentQIndex) cls = 'q-pill-active';
-      else if (flaggedQs[i]) cls = 'q-pill-flag';
-      else if (isAnswered(i)) cls = 'q-pill-done';
-      return `<button type="button" onclick="jumpToQuestion(${i})" class="w-9 h-9 rounded-lg border text-xs font-bold transition ${cls}">${q.num}</button>`;
+      let cls = 'q-btn-empty';
+      if (i === currentQIndex) cls = 'q-btn-active';
+      else if (flaggedQs[i]) cls = 'q-btn-flag';
+      else if (isAnswered(i)) cls = 'q-btn-done';
+      return `<button type="button" onclick="jumpToQuestion(${i})" class="h-10 rounded-xl text-xs font-bold transition ${cls}">${q.num}</button>`;
     }).join('');
   }
 
@@ -740,79 +660,65 @@
     const ua = userAnswers[currentQIndex];
     document.getElementById('room-exam-part').textContent = q.part || '';
     document.getElementById('q-number-badge').textContent = 'Câu ' + q.num;
-    document.getElementById('q-progress-text').textContent = (currentQIndex + 1) + ' / ' + activeExam.questions.length;
 
     const ctxBox = document.getElementById('q-context-box');
-    if (ctxBox) {
-      if (q.context) {
-        ctxBox.innerHTML = q.context;
-        ctxBox.classList.remove('hidden');
-      } else {
-        ctxBox.innerHTML = '';
-        ctxBox.classList.add('hidden');
-      }
-    }
+    if (q.context) { ctxBox.innerHTML = q.context; ctxBox.classList.remove('hidden'); }
+    else { ctxBox.innerHTML = ''; ctxBox.classList.add('hidden'); }
 
-    const contentEl = document.getElementById('q-content');
-    contentEl.innerHTML = q.content;
-
+    document.getElementById('q-content').innerHTML = q.content;
     const optBox = document.getElementById('q-options');
     const dis = examSubmitted ? 'disabled' : '';
 
     if (q.type === 'mcq') {
       optBox.innerHTML = q.options.map((opt, oi) => {
-        const selected = ua === oi;
-        const ring = selected ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 hover:bg-slate-50';
-        return `<button type="button" ${dis} onclick="selectMcq(${oi})" class="w-full text-left p-3.5 rounded-xl border-2 text-sm transition ${ring}">${opt}</button>`;
+        const ring = ua === oi ? 'border-[#2e7d5b] bg-emerald-50 font-semibold' : 'border-slate-200 hover:bg-slate-50';
+        return `<button type="button" ${dis} onclick="selectMcq(${oi})" class="w-full text-left p-4 rounded-xl border-2 text-sm transition ${ring}">${opt}</button>`;
       }).join('');
     } else if (q.type === 'tf') {
       optBox.innerHTML = `
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm border border-slate-200 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-sm">
             <thead class="bg-slate-50 text-xs text-slate-600">
-              <tr><th class="p-3 text-left">Mệnh đề</th><th class="p-3 w-20 text-center">Đúng</th><th class="p-3 w-20 text-center">Sai</th></tr>
+              <tr><th class="p-3.5 text-left">Mệnh đề</th><th class="p-3.5 w-20 text-center">Đúng</th><th class="p-3.5 w-20 text-center">Sai</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-200">
               ${q.statements.map((st, si) => `
                 <tr>
-                  <td class="p-3">${st}</td>
-                  <td class="p-3 text-center"><input type="radio" ${dis} name="tf_${currentQIndex}_${si}" ${ua[si] === true ? 'checked' : ''} onchange="selectTf(${si}, true)" class="w-4 h-4 accent-emerald-600" /></td>
-                  <td class="p-3 text-center"><input type="radio" ${dis} name="tf_${currentQIndex}_${si}" ${ua[si] === false ? 'checked' : ''} onchange="selectTf(${si}, false)" class="w-4 h-4 accent-red-600" /></td>
+                  <td class="p-3.5">${st}</td>
+                  <td class="p-3.5 text-center"><input type="radio" ${dis} name="tf_${currentQIndex}_${si}" ${ua[si] === true ? 'checked' : ''} onchange="selectTf(${si}, true)" class="w-4 h-4 accent-[#2e7d5b]" /></td>
+                  <td class="p-3.5 text-center"><input type="radio" ${dis} name="tf_${currentQIndex}_${si}" ${ua[si] === false ? 'checked' : ''} onchange="selectTf(${si}, false)" class="w-4 h-4 accent-red-600" /></td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
-        </div>
-      `;
+        </div>`;
     } else if (q.type === 'match') {
       const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
       optBox.innerHTML = `
-        <div class="space-y-2.5">
+        <div class="space-y-3">
           ${q.leftItems.map((left, li) => `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl border border-slate-200 bg-white">
               <span class="text-sm font-medium text-[#0f2342]">${left}</span>
-              <select ${dis} onchange="selectMatch(${li}, this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-slate-50">
-                <option value="">— Chọn —</option>
-                ${letters.map(l => `<option value="${l}" ${ua[li] === l ? 'selected' : ''}>${l}</option>`).join('')}
+              <select ${dis} onchange="selectMatch(${li}, this.value)" class="px-3.5 py-2 rounded-lg border border-slate-200 text-sm bg-slate-50 font-medium min-w-[140px]">
+                <option value="">-- Chọn --</option>
+                ${letters.map(l => `<option value="${l}" ${ua[li] === l ? 'selected' : ''}>Phương án ${l}</option>`).join('')}
               </select>
             </div>
           `).join('')}
         </div>
-        <div class="mt-4 p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
-          <div class="text-xs font-bold text-[#2e7d5b] uppercase mb-2">Các phương án ghép nối (A – F)</div>
+        <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold text-slate-500 uppercase mb-2.5">Các đáp án để ghép (A–F):</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm text-[#0f2342]">
-            ${q.rightItems.map(r => `<div class="p-2 rounded-lg bg-white border border-emerald-100">${r}</div>`).join('')}
+            ${q.rightItems.map(r => `<div class="px-3 py-2 rounded-lg bg-white border border-slate-200">${r}</div>`).join('')}
           </div>
-        </div>
-      `;
+        </div>`;
     } else if (q.type === 'short') {
       optBox.innerHTML = `
         <div class="max-w-sm">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Nhập câu trả lời (số, dùng dấu phẩy cho thập phân nếu cần):</label>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Nhập câu trả lời (dùng dấu phẩy cho số thập phân):</label>
           <input type="text" ${dis} value="${ua === null ? '' : ua}" oninput="setShortAnswer(this.value)" placeholder="Nhập đáp số..."
-            class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:outline-none text-sm font-semibold" />
-        </div>
-      `;
+            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-[#2e7d5b] focus:outline-none text-sm font-semibold" />
+        </div>`;
     }
 
     const solBox = document.getElementById('q-solution-box');
@@ -828,9 +734,7 @@
       solBox.classList.add('hidden');
     }
 
-    const flagBtn = document.getElementById('btn-flag-q');
-    flagBtn.textContent = flaggedQs[currentQIndex] ? 'Bỏ đánh dấu' : 'Đánh dấu xem lại';
-
+    document.getElementById('btn-flag-q').textContent = flaggedQs[currentQIndex] ? '🏳 Bỏ đánh dấu' : '🏳 Đánh dấu xem lại';
     renderMath(document.getElementById('tab-exam-room'));
   }
 
@@ -838,63 +742,40 @@
   function selectTf(si, val) { userAnswers[currentQIndex][si] = val; renderMatrix(); }
   function selectMatch(li, val) { userAnswers[currentQIndex][li] = val; renderMatrix(); }
   function setShortAnswer(val) { userAnswers[currentQIndex] = val; renderMatrix(); }
-  function toggleFlagCurrent() {
-    if (!activeExam) return;
-    flaggedQs[currentQIndex] = !flaggedQs[currentQIndex];
-    renderCurrentQuestion();
-    renderMatrix();
-  }
-  function jumpToQuestion(i) { if (!activeExam) return; currentQIndex = i; renderCurrentQuestion(); renderMatrix(); }
-  function prevQuestion() { if (!activeExam) return; if (currentQIndex > 0) { currentQIndex--; renderCurrentQuestion(); renderMatrix(); } }
-  function nextQuestion() { if (!activeExam) return; if (currentQIndex < activeExam.questions.length - 1) { currentQIndex++; renderCurrentQuestion(); renderMatrix(); } }
+  function toggleFlagCurrent() { flaggedQs[currentQIndex] = !flaggedQs[currentQIndex]; renderCurrentQuestion(); renderMatrix(); }
+  function jumpToQuestion(i) { currentQIndex = i; renderCurrentQuestion(); renderMatrix(); }
+  function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderCurrentQuestion(); renderMatrix(); } }
+  function nextQuestion() { if (activeExam && currentQIndex < activeExam.questions.length - 1) { currentQIndex++; renderCurrentQuestion(); renderMatrix(); } }
 
   function confirmAndSubmitExam() {
     if (!activeExam || examSubmitted) return;
-    if (confirm('Thầy/em có chắc chắn muốn nộp bài và chấm điểm ngay?')) {
-      submitExam(false);
-    }
+    if (confirm('Bạn có chắc chắn muốn nộp bài và chấm điểm ngay?')) submitExam(false);
   }
 
   function submitExam(auto) {
     clearInterval(timerInterval);
     examSubmitted = true;
     document.getElementById('btn-submit-exam').classList.add('hidden');
-
     let earned = 0;
     const total = activeExam.questions.length;
     activeExam.questions.forEach((q, idx) => {
       const ua = userAnswers[idx];
-      if (q.type === 'mcq') {
-        if (ua === q.answer) earned += 1;
-      } else if (q.type === 'tf') {
-        let right = 0;
-        for (let i = 0; i < 4; i++) if (ua[i] === q.answer[i]) right++;
-        earned += right / 4;
-      } else if (q.type === 'match') {
+      if (q.type === 'mcq' && ua === q.answer) earned += 1;
+      else if (q.type === 'tf' || q.type === 'match') {
         let right = 0;
         for (let i = 0; i < 4; i++) if (ua[i] === q.answer[i]) right++;
         earned += right / 4;
       } else if (q.type === 'short') {
-        const cleanUser = String(ua || '').trim().replace(',', '.');
-        const cleanAns = String(q.answer).trim().replace(',', '.');
-        if (cleanUser === cleanAns) earned += 1;
+        if (String(ua || '').trim().replace(',', '.') === String(q.answer).trim().replace(',', '.')) earned += 1;
       }
     });
-
     const score10 = ((earned / total) * 10).toFixed(2);
     document.getElementById('exam-result-score').textContent = score10;
-    document.getElementById('exam-result-detail').textContent =
-      (auto ? 'Hết giờ! Đã tự động nộp bài. ' : '') +
-      `Đạt ${earned.toFixed(2)} / ${total} điểm quy đổi câu.`;
+    document.getElementById('exam-result-detail').textContent = (auto ? 'Hết giờ! Đã tự động nộp bài. ' : '') + `Đạt ${earned.toFixed(2)} / ${total} điểm quy đổi câu.`;
     document.getElementById('exam-result-banner').classList.remove('hidden');
 
     const scores = loadJson('ttm_scores', []);
-    scores.unshift({
-      name: currentUser ? currentUser.name : 'Khách',
-      exam: activeExam.title,
-      score: score10,
-      time: new Date().toLocaleString('vi-VN')
-    });
+    scores.unshift({ name: currentUser ? currentUser.name : 'Khách', exam: activeExam.title, score: score10, time: new Date().toLocaleString('vi-VN') });
     saveJson('ttm_scores', scores);
     renderScores();
     renderCurrentQuestion();
@@ -902,26 +783,21 @@
 
   function renderDocs() {
     const docs = loadJson('ttm_docs', DEFAULT_DOCS);
-    const cat = document.getElementById('doc-filter-cat').value;
-    const kw = document.getElementById('doc-search').value.trim().toLowerCase();
-    const list = docs.filter(d => (cat === 'ALL' || d.cat === cat) && (!kw || d.title.toLowerCase().includes(kw)));
-    const box = document.getElementById('docs-list');
-    box.innerHTML = list.map(d => `
-      <div class="bg-white rounded-2xl border border-emerald-100 p-4 flex flex-col justify-between gap-3">
+    const kw = (document.getElementById('doc-search')?.value || '').trim().toLowerCase();
+    const list = docs.filter(d => (currentCatFilter === 'ALL' || d.cat === currentCatFilter) && (!kw || d.title.toLowerCase().includes(kw)));
+    document.getElementById('docs-list').innerHTML = list.map(d => `
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-3 shadow-sm">
         <div>
-          <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-[#2e7d5b]">${d.cat}</span>
-          <span class="inline-block ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${d.format || 'PDF'}</span>
-          <h4 class="font-bold text-sm text-[#0f2342] mt-2">${d.title}</h4>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#2e7d5b] border border-emerald-200">${d.cat}</span>
+          <span class="inline-block ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${d.format || 'PDF'}</span>
+          <h4 class="font-bold text-sm text-[#0f2342] mt-2.5 leading-snug">${d.title}</h4>
         </div>
         ${d.link ? `<a href="${d.link}" target="_blank" class="text-xs font-semibold text-[#2e7d5b] hover:underline">Mở tài liệu →</a>` : `<span class="text-xs text-slate-400">Chưa gắn link Drive</span>`}
       </div>
     `).join('') || '<p class="text-sm text-slate-500">Không tìm thấy tài liệu phù hợp.</p>';
   }
 
-  function toggleAddDocForm() {
-    document.getElementById('add-doc-form').classList.toggle('hidden');
-  }
-
+  function toggleAddDocForm() { document.getElementById('add-doc-form').classList.toggle('hidden'); }
   function addDocument(ev) {
     ev.preventDefault();
     const docs = loadJson('ttm_docs', DEFAULT_DOCS);
@@ -946,13 +822,10 @@
         <td class="px-4 py-3 font-medium text-[#0f2342]">${s.name}</td>
         <td class="px-4 py-3">${s.email}</td>
         <td class="px-4 py-3 font-mono text-xs">${s.pass}</td>
-        <td class="px-4 py-3 text-right">
-          <button type="button" onclick="deleteStudent(${idx})" class="text-xs text-red-600 hover:underline font-medium">Xóa</button>
-        </td>
+        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteStudent(${idx})" class="text-xs text-red-600 hover:underline font-medium">Xóa</button></td>
       </tr>
-    `).join('') || '<tr><td colspan="4" class="px-4 py-4 text-center text-slate-400 text-xs">Chưa có tài khoản học sinh nào được cấp.</td></tr>';
+    `).join('') || '<tr><td colspan="4" class="px-4 py-5 text-center text-slate-400 text-xs">Chưa có tài khoản học sinh nào được cấp.</td></tr>';
   }
-
   function addStudent(ev) {
     ev.preventDefault();
     const list = loadJson('ttm_students', []);
@@ -966,7 +839,6 @@
     renderStudents();
     return false;
   }
-
   function deleteStudent(idx) {
     const list = loadJson('ttm_students', []);
     list.splice(idx, 1);
@@ -983,7 +855,7 @@
         <td class="px-4 py-3 font-bold text-[#2e7d5b]">${s.score}</td>
         <td class="px-4 py-3 text-xs text-slate-500">${s.time}</td>
       </tr>
-    `).join('') || '<tr><td colspan="4" class="px-4 py-4 text-center text-slate-400 text-xs">Chưa có lịch sử làm bài.</td></tr>';
+    `).join('') || '<tr><td colspan="4" class="px-4 py-5 text-center text-slate-400 text-xs">Chưa có lịch sử làm bài.</td></tr>';
   }
 </script>
 </body>
