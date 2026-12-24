@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán Thầy Mạnh — Hệ Thống Tài Liệu &amp; Thi Trực Tuyến</title>
+  <title>Toán Thầy Mạnh</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
   <meta name="description" content="Hệ thống lưu trữ tài liệu và phòng thi trực tuyến Toán 10, 11, 12, Luyện thi THPT, V-SAT (150 điểm) và V-ACT — Toán Thầy Mạnh." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -63,9 +64,7 @@
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50 via-white to-teal-50">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-emerald-100 p-8">
       <div class="text-center mb-7">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#2e7d5b] text-white font-extrabold text-2xl shadow-md mb-3">
-          TM
-        </div>
+        <img src="assets/logo.jpg" alt="Logo Toán Thầy Mạnh" class="w-24 h-24 rounded-2xl object-cover shadow-md mx-auto mb-3 border border-emerald-100" />
         <h1 class="text-2xl font-extrabold text-[#0f2342] tracking-tight">TOÁN THẦY MẠNH</h1>
         <p class="text-sm font-medium text-[#2e7d5b] mt-0.5">Hệ thống học &amp; thi trực tuyến</p>
         <p class="text-xs text-slate-500 mt-2">Toán 10 • Toán 11 • Toán 12 • Luyện thi THPT • V-SAT • V-ACT</p>
@@ -88,13 +87,9 @@
         </button>
       </form>
 
-      <div class="mt-5 pt-5 border-t border-slate-100 text-center space-y-3">
-        <button type="button" onclick="enterGuestExamMode()"
-          class="w-full bg-emerald-50 hover:bg-emerald-100 text-[#2e7d5b] font-semibold py-2.5 rounded-xl text-sm border border-emerald-200 transition">
-          Vào thi thử ngay (Không cần đăng nhập)
-        </button>
+      <div class="mt-5 pt-5 border-t border-slate-100 text-center">
         <p class="text-xs text-slate-500 leading-relaxed">
-          Học sinh vui lòng liên hệ trực tiếp <strong>Thầy Mạnh</strong> để được cấp tài khoản Email &amp; Mật khẩu làm bài.
+          Học sinh vui lòng liên hệ trực tiếp <strong>Thầy Mạnh</strong> để được cấp tài khoản Email &amp; Mật khẩu vào học và làm bài.
         </p>
       </div>
     </div>
@@ -103,22 +98,35 @@
   <!-- ==================== GIAO DIỆN CHÍNH (CÓ SIDEBAR DỌC) ==================== -->
   <div id="main-app" class="hidden min-h-screen flex">
 
-    <!-- SIDEBAR BÊN TRÁI -->
-    <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 sticky top-0 h-screen overflow-y-auto hidden lg:flex">
+    <!-- SIDEBAR BÊN TRÁI (Hỗ trợ Drawer trên Mobile) -->
+    <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
+    <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 fixed lg:sticky top-0 left-0 z-40 h-screen overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200">
       <div class="p-4 space-y-6">
         <!-- Logo -->
-        <div class="flex items-center gap-3 px-2 pt-1">
-          <div class="w-10 h-10 rounded-xl bg-[#2e7d5b] text-white font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0">TM</div>
-          <div>
-            <div class="font-extrabold text-[#0f2342] text-sm leading-tight">TOÁN THẦY MẠNH</div>
-            <div class="text-[11px] text-slate-500">Hệ thống học &amp; thi</div>
+        <div class="flex items-center justify-between gap-2 px-2 pt-1">
+          <div class="flex items-center gap-3">
+            <img src="assets/logo.jpg" alt="Toán Thầy Mạnh" class="w-10 h-10 rounded-xl object-cover shadow-sm shrink-0 border border-emerald-100" />
+            <div>
+              <div class="font-extrabold text-[#0f2342] text-sm leading-tight">TOÁN THẦY MẠNH</div>
+              <div class="text-[11px] text-slate-500">Hệ thống học &amp; thi</div>
+            </div>
           </div>
+          <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden text-slate-400 hover:text-slate-700 text-lg px-1">✕</button>
         </div>
 
         <!-- Menu Chính -->
         <div class="space-y-1">
           <div class="px-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-2">Chính</div>
-          <button type="button" onclick="switchTab('exams')" data-nav="exams" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition sidebar-item-active">
+          <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition sidebar-item-active">
+            <span>🏠</span> <span>Tổng quan</span>
+          </button>
+          <button type="button" onclick="switchTab('courses')" data-nav="courses" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+            <span>🎓</span> <span>Khóa học &amp; Bài giảng</span>
+          </button>
+          <button type="button" onclick="switchTab('schedule')" data-nav="schedule" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+            <span>📅</span> <span>Lịch học trực tuyến</span>
+          </button>
+          <button type="button" onclick="switchTab('exams')" data-nav="exams" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
             <span>🖥</span> <span>Phòng thi trực tuyến</span>
           </button>
           <button type="button" onclick="switchTab('docs')" data-nav="docs" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
@@ -127,12 +135,21 @@
           <button type="button" onclick="switchTab('scores')" data-nav="scores" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
             <span>📊</span> <span>Lịch sử &amp; Bảng điểm</span>
           </button>
-          <button type="button" onclick="switchTab('manage-exams')" data-nav="manage-exams" class="side-nav admin-only hidden w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
-            <span>⚙️</span> <span>Quản lý đề &amp; Thang điểm</span>
-          </button>
-          <button type="button" onclick="switchTab('students')" data-nav="students" class="side-nav admin-only hidden w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
-            <span>👥</span> <span>Tài khoản học sinh</span>
-          </button>
+          <div class="admin-only hidden pt-2">
+            <div class="px-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-1.5">Quản trị</div>
+            <button type="button" onclick="switchTab('manage-teaching')" data-nav="manage-teaching" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+              <span>🎬</span> <span>Khóa học &amp; Lịch dạy</span>
+            </button>
+            <button type="button" onclick="switchTab('manage-exams')" data-nav="manage-exams" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+              <span>⚙️</span> <span>Đề thi &amp; Thang điểm</span>
+            </button>
+            <button type="button" onclick="switchTab('docs'); toggleAddDocForm(true);" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+              <span>📝</span> <span>Cập nhật tài liệu</span>
+            </button>
+            <button type="button" onclick="switchTab('students')" data-nav="students" class="side-nav w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+              <span>👥</span> <span>Tài khoản học sinh</span>
+            </button>
+          </div>
         </div>
 
         <!-- Bộ lọc Khối lớp / Kỳ thi -->
@@ -169,23 +186,139 @@
       <!-- Mobile Header (chỉ hiện trên màn hình nhỏ) -->
       <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-20">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-[#2e7d5b] text-white font-extrabold text-xs flex items-center justify-center">TM</div>
+          <button type="button" onclick="toggleMobileSidebar(true)" class="p-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Mở menu">☰</button>
+          <img src="assets/logo.jpg" alt="Toán Thầy Mạnh" class="w-8 h-8 rounded-lg object-cover border border-emerald-100" />
           <span class="font-bold text-sm text-[#0f2342]">TOÁN THẦY MẠNH</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="switchTab('exams')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-[#2e7d5b]">Phòng thi</button>
-          <button type="button" onclick="switchTab('docs')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">Tài liệu</button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="switchTab('courses')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-[#2e7d5b]">Học</button>
+          <button type="button" onclick="switchTab('exams')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">Thi</button>
           <button type="button" onclick="logout()" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 text-slate-600">Thoát</button>
         </div>
       </header>
 
       <main class="flex-1 p-4 md:p-6 max-w-[1400px] w-full mx-auto">
 
-        <!-- ===== TAB: DANH SÁCH ĐỀ THI ===== -->
-        <section id="tab-exams" class="space-y-5">
+        <!-- ===== TAB: TỔNG QUAN (DASHBOARD) ===== -->
+        <section id="tab-dashboard" class="space-y-6">
+          <div class="bg-gradient-to-r from-[#0f2342] to-[#1e463a] rounded-3xl p-6 md:p-8 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-emerald-200">Nền tảng Học &amp; Luyện thi Toán Online</span>
+              <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">Chào mừng đến với Toán Thầy Mạnh!</h2>
+              <p class="text-sm text-slate-200 leading-relaxed">Học qua video bài giảng chuẩn chương trình mới, tham gia lớp học trực tuyến hàng tuần, tải tài liệu chuyên đề và luyện đề thi thử THPT, V-SAT, V-ACT.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button type="button" onclick="switchTab('courses')" class="px-4 py-2.5 rounded-xl bg-[#2e7d5b] hover:bg-[#246649] text-white text-sm font-semibold shadow-sm transition">🎓 Vào khóa học</button>
+              <button type="button" onclick="switchTab('exams')" class="px-4 py-2.5 rounded-xl bg-white text-[#0f2342] hover:bg-slate-100 text-sm font-semibold shadow-sm transition">🖥 Làm đề thi ngay</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div onclick="switchTab('courses')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-300 transition">
+              <div class="text-xs font-semibold text-slate-500">Khóa học online</div>
+              <div id="stat-courses" class="text-2xl font-extrabold text-[#0f2342] mt-1">0</div>
+              <div class="text-[11px] text-[#2e7d5b] font-medium mt-1">Xem lộ trình →</div>
+            </div>
+            <div onclick="switchTab('courses')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-300 transition">
+              <div class="text-xs font-semibold text-slate-500">Bài giảng đã học</div>
+              <div id="stat-lessons" class="text-2xl font-extrabold text-[#2e7d5b] mt-1">0/0</div>
+              <div class="text-[11px] text-slate-400 font-medium mt-1">Tiến độ cá nhân</div>
+            </div>
+            <div onclick="switchTab('exams')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-300 transition">
+              <div class="text-xs font-semibold text-slate-500">Đề thi trực tuyến</div>
+              <div id="stat-exams" class="text-2xl font-extrabold text-[#0f2342] mt-1">0</div>
+              <div class="text-[11px] text-[#2e7d5b] font-medium mt-1">Vào phòng thi →</div>
+            </div>
+            <div onclick="switchTab('docs')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-300 transition">
+              <div class="text-xs font-semibold text-slate-500">Tài liệu chuyên đề</div>
+              <div id="stat-docs" class="text-2xl font-extrabold text-[#0f2342] mt-1">0</div>
+              <div class="text-[11px] text-[#2e7d5b] font-medium mt-1">Mở kho tài liệu →</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-[#0f2342] text-base">📅 Lịch học trực tuyến sắp tới</h3>
+                <button type="button" onclick="switchTab('schedule')" class="text-xs font-semibold text-[#2e7d5b] hover:underline">Xem tất cả</button>
+              </div>
+              <div id="dash-upcoming-schedule" class="space-y-2.5"></div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-[#0f2342] text-base">📊 Kết quả thi gần đây</h3>
+                <button type="button" onclick="switchTab('scores')" class="text-xs font-semibold text-[#2e7d5b] hover:underline">Bảng điểm</button>
+              </div>
+              <div id="dash-recent-scores"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TAB: KHÓA HỌC & BÀI GIẢNG ONLINE ===== -->
+        <section id="tab-courses" class="hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-[#0f2342]">Khóa học &amp; Bài giảng Online</h2>
+              <p class="text-sm text-slate-600 mt-1">Học theo lộ trình từng lớp và kỳ thi, kèm video bài giảng, tóm tắt công thức LaTeX và đề luyện tập.</p>
+            </div>
+            <input id="course-search" oninput="renderCourses()" type="text" placeholder="Tìm khóa học..." class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+          </div>
+          <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ===== TAB: PHÒNG HỌC VIDEO BÀI GIẢNG ===== -->
+        <section id="tab-course-player" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="switchTab('courses')" title="Quay lại khóa học"
+                class="w-9 h-9 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">←</button>
+              <div>
+                <h2 id="cp-course-title" class="font-bold text-[#0f2342] text-base md:text-lg leading-tight">Khóa học</h2>
+                <p id="cp-course-meta" class="text-xs text-slate-500 mt-0.5"></p>
+              </div>
+            </div>
+            <button type="button" id="cp-btn-complete" onclick="toggleLessonComplete()">○ Đánh dấu đã học xong</button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-5 items-start">
+            <div class="space-y-4">
+              <div id="cp-video-box" class="w-full aspect-video bg-slate-900 rounded-2xl overflow-hidden shadow-sm"></div>
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 id="cp-lesson-title" class="font-bold text-lg text-[#0f2342]">Bài giảng</h3>
+                  <span id="cp-lesson-duration" class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full"></span>
+                </div>
+                <div id="cp-lesson-summary" class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100"></div>
+                <div class="pt-2">
+                  <div class="text-xs font-bold uppercase text-slate-400 mb-2">Tài liệu &amp; Bài tập đi kèm</div>
+                  <div id="cp-lesson-resources" class="flex flex-wrap gap-2"></div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3 sticky top-6">
+              <h3 class="font-bold text-[#0f2342] text-sm">Nội dung khóa học</h3>
+              <div id="cp-lesson-list" class="space-y-2 max-h-[70vh] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TAB: LỊCH HỌC TRỰC TUYẾN ===== -->
+        <section id="tab-schedule" class="hidden space-y-5">
           <div>
-            <h2 class="text-2xl font-extrabold text-[#0f2342]">Phòng thi trực tuyến</h2>
-            <p class="text-sm text-slate-600 mt-1">Chọn đề thi để làm bài trực tiếp với đồng hồ đếm ngược, tự động chấm điểm theo cấu hình từng phần và xem lời giải chuẩn LaTeX.</p>
+            <h2 class="text-2xl font-extrabold text-[#0f2342]">Lịch học trực tuyến (Live Zoom / Meet)</h2>
+            <p class="text-sm text-slate-600 mt-1">Theo dõi lịch dạy trực tiếp hàng tuần của Thầy Mạnh và bấm vào phòng học đúng giờ.</p>
+          </div>
+          <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ===== TAB: DANH SÁCH ĐỀ THI ===== -->
+        <section id="tab-exams" class="hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-[#0f2342]">Phòng thi trực tuyến</h2>
+              <p class="text-sm text-slate-600 mt-1">Chọn đề thi để làm bài trực tiếp với đồng hồ đếm ngược, tự động chấm điểm và xem lời giải chuẩn LaTeX.</p>
+            </div>
+            <input id="exam-search" oninput="renderExams()" type="text" placeholder="Tìm tên đề thi..." class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
           </div>
           <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
         </section>
@@ -270,7 +403,13 @@
 
             <!-- Cột Phải: Danh sách câu hỏi (lưới 5 cột như ảnh mẫu) -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-6">
-              <h3 class="font-bold text-[#0f2342] text-sm mb-4">Danh sách câu hỏi</h3>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-[#0f2342] text-sm">Danh sách câu hỏi</h3>
+                <span id="room-progress-text" class="text-xs font-bold text-[#2e7d5b]">0/0</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden mb-4">
+                <div id="room-progress-bar" class="h-full bg-[#2e7d5b] rounded-full transition-all" style="width:0%"></div>
+              </div>
               <div id="q-matrix" class="grid grid-cols-5 gap-2.5"></div>
               <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-y-2.5 text-xs text-slate-600">
                 <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#2e7d5b] inline-block"></span> Đã làm</div>
@@ -280,6 +419,90 @@
               </div>
             </div>
 
+          </div>
+        </section>
+
+        <!-- ===== TAB: QUẢN LÝ KHÓA HỌC & LỊCH DẠY (ADMIN) ===== -->
+        <section id="tab-manage-teaching" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-[#0f2342]">Quản lý Khóa học, Lịch dạy &amp; Dữ liệu</h2>
+              <p class="text-sm text-slate-600 mt-1">Thêm khóa học, gắn video bài giảng YouTube, cập nhật lịch học Live và sao lưu dữ liệu.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportAllData()" class="px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-[#2e7d5b] text-xs font-bold hover:bg-emerald-100">⬇ Sao lưu JSON</button>
+              <label class="cursor-pointer px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50">
+                ⬆ Khôi phục JSON
+                <input type="file" accept=".json" onchange="importAllData(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Form tạo khóa học mới -->
+            <form onsubmit="return createCourse(event)" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-[#0f2342] text-base">+ Thêm khóa học mới</h3>
+              <input id="new-course-title" required placeholder="Tên khóa học (VD: Chuyên đề Tích phân 12)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              <div class="grid grid-cols-2 gap-3">
+                <select id="new-course-cat" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                  <option value="V-SAT">V-SAT</option>
+                  <option value="V-ACT">V-ACT</option>
+                  <option value="THPT">THPT</option>
+                  <option value="Toán 12">Toán 12</option>
+                  <option value="Toán 11">Toán 11</option>
+                  <option value="Toán 10">Toán 10</option>
+                </select>
+                <input id="new-course-level" placeholder="Mục tiêu (VD: 8+ đến 9+)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <textarea id="new-course-desc" rows="2" placeholder="Mô tả ngắn khóa học..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+              <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Lưu khóa học</button>
+            </form>
+
+            <!-- Form thêm bài giảng vào khóa học -->
+            <form onsubmit="return addLessonToCourse(event)" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-[#0f2342] text-base">+ Thêm bài giảng vào khóa học</h3>
+              <select id="new-lesson-course" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></select>
+              <div class="grid grid-cols-3 gap-3">
+                <input id="new-lesson-title" required placeholder="Tên bài giảng..." class="col-span-2 px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                <input id="new-lesson-duration" placeholder="40 phút" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <input id="new-lesson-video" placeholder="Link YouTube (https://youtube.com/watch?v=...)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              <textarea id="new-lesson-summary" rows="2" placeholder="Tóm tắt kiến thức (hỗ trợ $LaTeX$)..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+              <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Thêm bài giảng</button>
+            </form>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-bold text-[#0f2342] text-base">Danh sách Khóa học &amp; Bài giảng hiện có</h3>
+            <div id="manage-courses-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- Quản lý Lịch học trực tuyến -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <h3 class="font-bold text-[#0f2342] text-base">+ Thêm lịch học trực tuyến (Live)</h3>
+            <form onsubmit="return addScheduleItem(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input id="new-sch-title" required placeholder="Tên buổi học live..." class="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              <select id="new-sch-cat" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                <option value="V-SAT">V-SAT</option>
+                <option value="V-ACT">V-ACT</option>
+                <option value="THPT">THPT</option>
+                <option value="Toán 12">Toán 12</option>
+                <option value="Toán 11">Toán 11</option>
+                <option value="Toán 10">Toán 10</option>
+              </select>
+              <input id="new-sch-day" required placeholder="Thứ (VD: Thứ 3 & Thứ 5)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              <input id="new-sch-time" required placeholder="Giờ (VD: 19:30 - 21:00)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              <select id="new-sch-platform" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                <option value="Zoom">Zoom</option>
+                <option value="Google Meet">Google Meet</option>
+              </select>
+              <input id="new-sch-link" placeholder="Link phòng học (https://...)" class="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              <input id="new-sch-note" placeholder="Ghi chú nhắc học sinh..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              <div class="md:col-span-3">
+                <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-sm font-semibold">Lưu lịch học</button>
+              </div>
+            </form>
+            <div id="manage-schedule-list" class="space-y-2 pt-2"></div>
           </div>
         </section>
 
@@ -347,11 +570,19 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <input id="doc-search" oninput="renderDocs()" type="text" placeholder="Tìm tên tài liệu..." class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
-              <button type="button" onclick="toggleAddDocForm()" class="admin-only hidden btn-primary px-4 py-2 rounded-xl text-sm font-semibold">+ Thêm tài liệu</button>
+              <button type="button" onclick="toggleAddDocForm()" class="admin-only hidden btn-primary px-4 py-2 rounded-xl text-sm font-semibold">+ Thêm / Cập nhật tài liệu</button>
             </div>
           </div>
 
+          <div id="doc-guest-hint" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-2xl px-4 py-3 text-xs text-slate-600">
+            Tài liệu học tập do <strong>Thầy Mạnh</strong> biên soạn và cập nhật. Học sinh có thể tìm kiếm, lọc theo lớp và mở link để tải về.
+          </div>
+
           <form id="add-doc-form" onsubmit="return addDocument(event)" class="hidden bg-white rounded-2xl border border-emerald-200 p-5 grid grid-cols-1 md:grid-cols-2 gap-4 shadow-sm">
+            <input type="hidden" id="doc-edit-id" value="" />
+            <div class="md:col-span-2 flex items-center justify-between">
+              <h3 id="doc-form-heading" class="font-bold text-sm text-[#0f2342]">+ Thêm tài liệu mới</h3>
+            </div>
             <input id="doc-title" required placeholder="Tên tài liệu (VD: Chuyên đề Xác suất có điều kiện)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             <select id="doc-cat" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
               <option value="Toán 10">Toán 10</option>
@@ -364,8 +595,8 @@
             <input id="doc-format" placeholder="Định dạng (PDF / DOCX / TEX)" value="PDF" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             <input id="doc-link" placeholder="Link Google Drive (https://...)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             <div class="md:col-span-2 flex justify-end gap-2">
-              <button type="button" onclick="toggleAddDocForm()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm">Hủy</button>
-              <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Lưu tài liệu</button>
+              <button type="button" onclick="toggleAddDocForm(false)" class="px-4 py-2 rounded-xl border border-slate-200 text-sm">Hủy</button>
+              <button type="submit" id="doc-form-submit-btn" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Lưu tài liệu</button>
             </div>
           </form>
 
@@ -433,6 +664,8 @@
     </div>
   </div>
 
+<script src="js/courses-data.js"></script>
+<script src="js/teaching.js"></script>
 <script>
   const ADMIN_EMAIL = 'levanmanh2905@gmail.com';
   const ADMIN_PASS = 'moduoccut2905';
@@ -588,9 +821,17 @@
     return false;
   }
 
-  function enterGuestExamMode() {
-    currentUser = { name: 'Khách (Thi thử)', email: 'guest@toanthaymanh.vn', role: 'guest', roleLabel: 'Khách thi thử', initials: 'HS' };
-    enterApp();
+  function toggleMobileSidebar(show) {
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('mobile-backdrop');
+    if (!sb || !bd) return;
+    if (show) {
+      sb.classList.remove('-translate-x-full');
+      bd.classList.remove('hidden');
+    } else {
+      sb.classList.add('-translate-x-full');
+      bd.classList.add('hidden');
+    }
   }
 
   function enterApp() {
@@ -608,7 +849,11 @@
     renderStudents();
     renderScores();
     renderScoringConfigList();
-    switchTab('exams');
+    renderCourses();
+    renderSchedule();
+    renderManageTeaching();
+    renderDashboard();
+    switchTab('dashboard');
   }
 
   function logout() {
@@ -620,7 +865,7 @@
   }
 
   function switchTab(tab) {
-    ['exams', 'exam-room', 'docs', 'manage-exams', 'students', 'scores'].forEach(t => {
+    ['dashboard', 'courses', 'course-player', 'schedule', 'exams', 'exam-room', 'docs', 'manage-exams', 'manage-teaching', 'students', 'scores'].forEach(t => {
       const sec = document.getElementById('tab-' + t);
       if (sec) sec.classList.add('hidden');
     });
@@ -630,6 +875,8 @@
       if (btn.getAttribute('data-nav') === tab) btn.classList.add('sidebar-item-active');
       else btn.classList.remove('sidebar-item-active');
     });
+    toggleMobileSidebar(false);
+    if (tab === 'dashboard') renderDashboard();
   }
 
   function filterByCategory(cat) {
@@ -643,10 +890,17 @@
     });
     renderExams();
     renderDocs();
+    renderCourses();
+    renderSchedule();
+    toggleMobileSidebar(false);
   }
 
   function renderExams() {
-    const list = getExams().filter(e => currentCatFilter === 'ALL' || e.category === currentCatFilter);
+    const kw = (document.getElementById('exam-search')?.value || '').trim().toLowerCase();
+    const list = getExams().filter(e =>
+      (currentCatFilter === 'ALL' || e.category === currentCatFilter) &&
+      (!kw || e.title.toLowerCase().includes(kw) || (e.description || '').toLowerCase().includes(kw))
+    );
     const grid = document.getElementById('exams-grid');
     grid.innerHTML = list.map(ex => {
       const maxPt = getMaxScore(ex);
@@ -725,14 +979,22 @@
 
   function renderMatrix() {
     if (!activeExam) return;
+    const total = activeExam.questions.length;
+    let doneCount = 0;
     const box = document.getElementById('q-matrix');
     box.innerHTML = activeExam.questions.map((q, i) => {
+      const ans = isAnswered(i);
+      if (ans) doneCount++;
       let cls = 'q-btn-empty';
       if (i === currentQIndex) cls = 'q-btn-active';
       else if (flaggedQs[i]) cls = 'q-btn-flag';
-      else if (isAnswered(i)) cls = 'q-btn-done';
+      else if (ans) cls = 'q-btn-done';
       return `<button type="button" onclick="jumpToQuestion(${i})" class="h-10 rounded-xl text-xs font-bold transition ${cls}">${q.num}</button>`;
     }).join('');
+    const pText = document.getElementById('room-progress-text');
+    const pBar = document.getElementById('room-progress-bar');
+    if (pText) pText.textContent = `${doneCount}/${total}`;
+    if (pBar) pBar.style.width = total ? `${Math.round((doneCount / total) * 100)}%` : '0%';
   }
 
   function renderCurrentQuestion() {
@@ -901,7 +1163,10 @@
               <h4 class="font-bold text-[#0f2342] text-sm">${ex.title}</h4>
               <p class="text-xs text-slate-500">${ex.category} • ${ex.questions.length} câu • Tổng thang điểm hiện tại: <strong class="text-[#2e7d5b]">${maxPt} điểm</strong></p>
             </div>
-            <button type="button" onclick="saveExamScoring(${idx})" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">Lưu điểm</button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="saveExamScoring(${idx})" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">Lưu điểm</button>
+              <button type="button" onclick="deleteExam(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-200 text-red-600 hover:bg-red-50">Xóa đề</button>
+            </div>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
             <div>
@@ -923,6 +1188,16 @@
           </div>
         </div>`;
     }).join('');
+  }
+
+  function deleteExam(idx) {
+    if (!confirm('Thầy có chắc muốn xóa đề thi này không?')) return;
+    const exams = getExams();
+    exams.splice(idx, 1);
+    saveExams(exams);
+    renderScoringConfigList();
+    renderExams();
+    renderDashboard();
   }
 
   function saveExamScoring(idx) {
@@ -979,12 +1254,23 @@
   function renderDocs() {
     const docs = loadJson('ttm_docs', DEFAULT_DOCS);
     const kw = (document.getElementById('doc-search')?.value || '').trim().toLowerCase();
+    const isAdmin = currentUser && currentUser.role === 'admin';
+    const hint = document.getElementById('doc-guest-hint');
+    if (hint) {
+      if (isAdmin) hint.classList.add('hidden');
+      else hint.classList.remove('hidden');
+    }
     const list = docs.filter(d => (currentCatFilter === 'ALL' || d.cat === currentCatFilter) && (!kw || d.title.toLowerCase().includes(kw)));
     document.getElementById('docs-list').innerHTML = list.map(d => `
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-3 shadow-sm">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-emerald-300 transition">
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#2e7d5b] border border-emerald-200">${d.cat}</span>
-          <span class="inline-block ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${d.format || 'PDF'}</span>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#2e7d5b] border border-emerald-200">${d.cat}</span>
+              <span class="inline-block ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${d.format || 'PDF'}</span>
+            </div>
+            ${isAdmin ? `<div class="flex items-center gap-2"><button type="button" onclick="editDocument('${d.id}')" class="text-xs text-[#2e7d5b] hover:underline font-semibold">Sửa</button><button type="button" onclick="deleteDocument('${d.id}')" class="text-xs text-red-500 hover:underline font-medium">Xóa</button></div>` : ''}
+          </div>
           <h4 class="font-bold text-sm text-[#0f2342] mt-2.5 leading-snug">${d.title}</h4>
         </div>
         ${d.link ? `<a href="${d.link}" target="_blank" class="text-xs font-semibold text-[#2e7d5b] hover:underline">Mở tài liệu →</a>` : `<span class="text-xs text-slate-400">Chưa gắn link Drive</span>`}
@@ -992,21 +1278,72 @@
     `).join('') || '<p class="text-sm text-slate-500">Không tìm thấy tài liệu phù hợp.</p>';
   }
 
-  function toggleAddDocForm() { document.getElementById('add-doc-form').classList.toggle('hidden'); }
+  function deleteDocument(id) {
+    if (!confirm('Xóa tài liệu này?')) return;
+    const docs = loadJson('ttm_docs', DEFAULT_DOCS).filter(d => d.id !== id);
+    saveJson('ttm_docs', docs);
+    renderDocs();
+    renderDashboard();
+  }
+
+  function toggleAddDocForm(forceOpen) {
+    const form = document.getElementById('add-doc-form');
+    if (forceOpen === true) form.classList.remove('hidden');
+    else if (forceOpen === false) {
+      form.classList.add('hidden');
+      form.reset();
+      document.getElementById('doc-edit-id').value = '';
+      document.getElementById('doc-form-heading').textContent = '+ Thêm tài liệu mới';
+      document.getElementById('doc-form-submit-btn').textContent = 'Lưu tài liệu';
+    } else {
+      const willOpen = form.classList.contains('hidden');
+      if (willOpen) {
+        form.reset();
+        document.getElementById('doc-edit-id').value = '';
+        document.getElementById('doc-form-heading').textContent = '+ Thêm tài liệu mới';
+        document.getElementById('doc-form-submit-btn').textContent = 'Lưu tài liệu';
+      }
+      form.classList.toggle('hidden');
+    }
+  }
+
+  function editDocument(id) {
+    const docs = loadJson('ttm_docs', DEFAULT_DOCS);
+    const doc = docs.find(d => d.id === id);
+    if (!doc) return;
+    document.getElementById('doc-edit-id').value = doc.id;
+    document.getElementById('doc-title').value = doc.title;
+    document.getElementById('doc-cat').value = doc.cat;
+    document.getElementById('doc-format').value = doc.format || 'PDF';
+    document.getElementById('doc-link').value = doc.link || '';
+    document.getElementById('doc-form-heading').textContent = '✏️ Cập nhật tài liệu';
+    document.getElementById('doc-form-submit-btn').textContent = 'Cập nhật tài liệu';
+    document.getElementById('add-doc-form').classList.remove('hidden');
+    document.getElementById('add-doc-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   function addDocument(ev) {
     ev.preventDefault();
     const docs = loadJson('ttm_docs', DEFAULT_DOCS);
-    docs.unshift({
-      id: 'd-' + Date.now(),
+    const editId = document.getElementById('doc-edit-id').value.trim();
+    const payload = {
+      id: editId || ('d-' + Date.now()),
       title: document.getElementById('doc-title').value.trim(),
       cat: document.getElementById('doc-cat').value,
       format: document.getElementById('doc-format').value.trim() || 'PDF',
       link: document.getElementById('doc-link').value.trim()
-    });
+    };
+    if (editId) {
+      const idx = docs.findIndex(d => d.id === editId);
+      if (idx !== -1) docs[idx] = payload;
+      else docs.unshift(payload);
+    } else {
+      docs.unshift(payload);
+    }
     saveJson('ttm_docs', docs);
-    ev.target.reset();
-    toggleAddDocForm();
+    toggleAddDocForm(false);
     renderDocs();
+    renderDashboard();
     return false;
   }
 
