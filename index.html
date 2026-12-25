@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Toán Thầy Mạnh</title>
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
   <meta name="description" content="Hệ thống lưu trữ tài liệu và phòng thi trực tuyến Toán 10, 11, 12, Luyện thi THPT, V-SAT (150 điểm) và V-ACT — Toán Thầy Mạnh." />
@@ -180,6 +183,9 @@
             <div id="login-error" class="hidden text-xs text-rose-100 bg-rose-500/40 border border-rose-300/50 rounded-xl p-3"></div>
             <button type="submit" class="w-full py-3 rounded-full bg-white hover:bg-emerald-50 text-[#0f2342] font-bold text-sm shadow-lg transition">
               Đăng nhập
+            </button>
+            <button type="button" onclick="loginAsGuest()" class="w-full py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs transition">
+              Vào xem tài liệu &amp; thi thử (Khách) →
             </button>
           </form>
           <p class="text-center text-xs text-emerald-100/85">
@@ -1111,6 +1117,7 @@
               <h3 class="font-bold text-[#0f2342] text-base">💾 Sao lưu &amp; Khôi phục dữ liệu</h3>
               <p class="text-xs text-slate-500">Xuất toàn bộ đề thi, tài liệu, tài khoản học sinh và bảng điểm ra file JSON để dự phòng.</p>
               <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="exportSiteDataJs()" class="px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-[#1f6f54] text-xs font-bold">🌐 Xuất site-data.js (cho mọi máy)</button>
                 <button type="button" onclick="exportBackupJson()" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold">📥 Tải sao lưu (.json)</button>
                 <label class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
                   📤 Khôi phục file
@@ -1128,6 +1135,7 @@
 
 <script src="js/courses-data.js"></script>
 <script src="js/teaching.js"></script>
+<script src="js/site-data.js" onerror="void 0"></script>
 <script>
   const ADMIN_EMAIL = 'levanmanh2905@gmail.com';
   const ADMIN_PASS = 'moduoccut2905';
@@ -1274,7 +1282,7 @@
   }
 
   function getExams() {
-    return loadJson('ttm_exams_v2', DEFAULT_EXAMS);
+    return loadJson('ttm_exams_v2', (window.TTM_PUBLISHED_DATA && window.TTM_PUBLISHED_DATA.exams) || DEFAULT_EXAMS);
   }
   function saveExams(list) {
     saveJson('ttm_exams_v2', list);
@@ -1426,7 +1434,7 @@
       enterApp();
       return false;
     }
-    const students = loadJson('ttm_students', []);
+    const students = loadJson('ttm_students', (window.TTM_PUBLISHED_DATA && window.TTM_PUBLISHED_DATA.students) || []);
     const found = students.find(s => s.email.toLowerCase() === email && s.pass === pass);
     if (found) {
       const parts = found.name.trim().split(' ');
@@ -1435,9 +1443,14 @@
       enterApp();
       return false;
     }
-    err.textContent = 'Email hoặc mật khẩu không đúng. Vui lòng liên hệ Thầy Mạnh để được cấp tài khoản.';
+    err.textContent = 'Email hoặc mật khẩu không đúng (hoặc tài khoản mới tạo chưa được đồng bộ lên GitHub).';
     err.classList.remove('hidden');
     return false;
+  }
+
+  function loginAsGuest() {
+    currentUser = { name: 'Học sinh (Khách)', email: 'guest-' + Date.now() + '@toanthaymanh.vn', role: 'student', roleLabel: 'Khách thi thử', initials: 'HS' };
+    enterApp();
   }
 
   function toggleMobileSidebar(show) {
@@ -3116,9 +3129,9 @@ Lưu ý quan trọng:
           return c.toDataURL('image/jpeg', 0.94);
         };
 
-        const maxPageY = Math.round(canvas.height * 0.92);
-        const sx = Math.round(canvas.width * 0.08);
-        const sw = Math.round(canvas.width * 0.84);
+        const maxPageY = Math.round(canvas.height * 0.93);
+        const sx = Math.round(canvas.width * 0.03);
+        const sw = Math.round(canvas.width * 0.94);
         for (let i = 0; i < markers.length; i++) {
           const y1 = Math.round(markers[i].y);
           const y2 = i + 1 < markers.length ? Math.round(markers[i + 1].y) : maxPageY;
@@ -3598,7 +3611,7 @@ Lưu ý quan trọng:
   }
 
   function renderDocs() {
-    const docs = loadJson('ttm_docs', DEFAULT_DOCS);
+    const docs = loadJson('ttm_docs', (window.TTM_PUBLISHED_DATA && window.TTM_PUBLISHED_DATA.docs) || DEFAULT_DOCS);
     renderCategoryPills('doc-cat-filters', docs, 'cat');
     const kw = (document.getElementById('doc-search')?.value || '').trim().toLowerCase();
     const isAdmin = currentUser && currentUser.role === 'admin';
@@ -4107,6 +4120,22 @@ Lưu ý quan trọng:
     a.download = `toanthaymanh-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+  }
+
+  function exportSiteDataJs() {
+    const payload = {
+      students: loadJson('ttm_students', []),
+      docs: loadJson('ttm_docs', DEFAULT_DOCS),
+      exams: getExams()
+    };
+    const jsContent = '// Dữ liệu đồng bộ lên GitHub Pages cho mọi học sinh trên mọi thiết bị\nwindow.TTM_PUBLISHED_DATA = ' + JSON.stringify(payload, null, 2) + ';\n';
+    const blob = new Blob([jsContent], { type: 'application/javascript' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'site-data.js';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    alert('Đã tải file site-data.js! Bạn chép file này vào thư mục js/ rồi Commit & Push lên GitHub là mọi học sinh trên điện thoại đều đăng nhập và thấy đề thi được!');
   }
 
   function importBackupJson(ev) {
