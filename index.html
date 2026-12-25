@@ -184,9 +184,6 @@
             <button type="submit" class="w-full py-3 rounded-full bg-white hover:bg-emerald-50 text-[#0f2342] font-bold text-sm shadow-lg transition">
               Đăng nhập
             </button>
-            <button type="button" onclick="loginAsGuest()" class="w-full py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs transition">
-              Vào xem tài liệu &amp; thi thử (Khách) →
-            </button>
           </form>
           <p class="text-center text-xs text-emerald-100/85">
             Chưa có tài khoản? Liên hệ Thầy Mạnh (Zalo: <strong>0916 447 978</strong>)
@@ -1434,8 +1431,12 @@
       enterApp();
       return false;
     }
-    const students = loadJson('ttm_students', (window.TTM_PUBLISHED_DATA && window.TTM_PUBLISHED_DATA.students) || []);
-    const found = students.find(s => s.email.toLowerCase() === email && s.pass === pass);
+    const publishedStudents = (window.TTM_PUBLISHED_DATA && Array.isArray(window.TTM_PUBLISHED_DATA.students))
+      ? window.TTM_PUBLISHED_DATA.students
+      : [];
+    const localStudents = loadJson('ttm_students', []);
+    const students = [...publishedStudents, ...localStudents];
+    const found = students.find(s => (s.email || '').trim().toLowerCase() === email && String(s.pass || '') === pass);
     if (found) {
       const parts = found.name.trim().split(' ');
       const init = parts[parts.length - 1].slice(0, 2).toUpperCase();
@@ -1446,11 +1447,6 @@
     err.textContent = 'Email hoặc mật khẩu không đúng (hoặc tài khoản mới tạo chưa được đồng bộ lên GitHub).';
     err.classList.remove('hidden');
     return false;
-  }
-
-  function loginAsGuest() {
-    currentUser = { name: 'Học sinh (Khách)', email: 'guest-' + Date.now() + '@toanthaymanh.vn', role: 'student', roleLabel: 'Khách thi thử', initials: 'HS' };
-    enterApp();
   }
 
   function toggleMobileSidebar(show) {
@@ -3824,8 +3820,14 @@ Lưu ý quan trọng:
     return false;
   }
 
+  function getStudents() {
+    const published = (window.TTM_PUBLISHED_DATA && Array.isArray(window.TTM_PUBLISHED_DATA.students))
+      ? window.TTM_PUBLISHED_DATA.students
+      : [];
+    return loadJson('ttm_students', published);
+  }
   function renderStudents() {
-    const list = loadJson('ttm_students', []);
+    const list = getStudents();
     document.getElementById('students-tbody').innerHTML = list.map((s, idx) => `
       <tr>
         <td class="px-4 py-3 font-medium text-[#0f2342]">${s.name}</td>
@@ -3837,7 +3839,7 @@ Lưu ý quan trọng:
   }
   function addStudent(ev) {
     ev.preventDefault();
-    const list = loadJson('ttm_students', []);
+    const list = getStudents();
     list.push({
       name: document.getElementById('stu-name').value.trim(),
       email: document.getElementById('stu-email').value.trim().toLowerCase(),
@@ -3849,7 +3851,7 @@ Lưu ý quan trọng:
     return false;
   }
   function deleteStudent(idx) {
-    const list = loadJson('ttm_students', []);
+    const list = getStudents();
     list.splice(idx, 1);
     saveJson('ttm_students', list);
     renderStudents();
@@ -4111,7 +4113,7 @@ Lưu ý quan trọng:
       exportedAt: new Date().toISOString(),
       exams: loadJson('ttm_exams', DEFAULT_EXAMS),
       docs: loadJson('ttm_docs', DEFAULT_DOCS),
-      students: loadJson('ttm_students', []),
+      students: getStudents(),
       scores: loadJson('ttm_scores', [])
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
@@ -4124,7 +4126,7 @@ Lưu ý quan trọng:
 
   function exportSiteDataJs() {
     const payload = {
-      students: loadJson('ttm_students', []),
+      students: getStudents(),
       docs: loadJson('ttm_docs', DEFAULT_DOCS),
       exams: getExams()
     };
@@ -4166,6 +4168,11 @@ Lưu ý quan trọng:
     try {
       const saved = loadJson('ttm_session', null);
       if (saved && saved.email) {
+        const isGuest = String(saved.email).startsWith('guest-') || saved.roleLabel === 'Khách thi thử';
+        if (isGuest) {
+          localStorage.removeItem('ttm_session');
+          return;
+        }
         currentUser = saved;
         enterApp();
       }
