@@ -73,15 +73,15 @@ function renderDashboard() {
   const upBox = document.getElementById('dash-upcoming-schedule');
   if (upBox) {
     upBox.innerHTML = schedule.slice(0, 3).map(s => `
-      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+      <div class="group p-4 rounded-2xl bg-slate-50/80 hover:bg-emerald-50/50 border border-slate-200/80 hover:border-emerald-200 flex items-center justify-between gap-3 transition">
         <div class="min-w-0">
-          <div class="flex items-center gap-2 mb-1">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-[#2e7d5b] border border-emerald-200">${s.category}</span>
-            <span class="text-xs font-semibold text-slate-600">${s.dayOfWeek} • ${s.time}</span>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100/80 text-[#1f6f54]">${s.category}</span>
+            <span class="text-xs font-medium text-slate-500">${s.dayOfWeek} · ${s.time}</span>
           </div>
           <div class="font-bold text-sm text-[#0f2342] truncate">${s.title}</div>
         </div>
-        ${s.meetLink ? `<a href="${s.meetLink}" target="_blank" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#2e7d5b] hover:bg-[#246649] text-white text-xs font-semibold transition">Vào lớp</a>` : ''}
+        ${s.meetLink ? `<a href="${s.meetLink}" target="_blank" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#1f6f54] hover:bg-[#175741] text-white text-xs font-semibold shadow-sm transition">Vào lớp</a>` : ''}
       </div>
     `).join('') || '<p class="text-xs text-slate-500">Chưa có lịch học trực tuyến.</p>';
   }
@@ -89,21 +89,23 @@ function renderDashboard() {
   const recentBox = document.getElementById('dash-recent-scores');
   if (recentBox) {
     recentBox.innerHTML = scores.slice(0, 4).map(sc => `
-      <div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-0 text-sm">
-        <div class="min-w-0 pr-2">
+      <div class="flex items-center justify-between py-3 border-b border-slate-100 last:border-0 text-sm">
+        <div class="min-w-0 pr-3">
           <div class="font-semibold text-[#0f2342] truncate">${sc.exam}</div>
-          <div class="text-xs text-slate-500">${sc.name} • ${sc.time}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${sc.name} · ${sc.time}</div>
         </div>
-        <span class="font-extrabold text-[#2e7d5b] shrink-0">${sc.score}</span>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-[#1f6f54] font-extrabold text-xs shrink-0 border border-emerald-200/70">${sc.score}</span>
       </div>
-    `).join('') || '<p class="text-xs text-slate-500">Bạn chưa làm bài thi nào. Hãy thử sức ngay trong Phòng thi!</p>';
+    `).join('') || '<div class="py-8 text-center text-xs text-slate-400">Chưa có bài thi nào được nộp. Hãy vào Phòng thi để bắt đầu!</div>';
   }
 }
 
 // ===== KHÓA HỌC & BÀI GIẢNG ONLINE =====
 function renderCourses() {
+  const allCourses = getCourses();
+  if (typeof renderCategoryPills === 'function') renderCategoryPills('course-cat-filters', allCourses, 'category');
   const kw = (document.getElementById('course-search')?.value || '').trim().toLowerCase();
-  const list = getCourses().filter(c =>
+  const list = allCourses.filter(c =>
     (currentCatFilter === 'ALL' || c.category === currentCatFilter) &&
     (!kw || c.title.toLowerCase().includes(kw) || (c.description || '').toLowerCase().includes(kw))
   );
@@ -113,29 +115,30 @@ function renderCourses() {
   grid.innerHTML = list.map(c => {
     const comp = getCourseCompletion(c);
     return `
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between gap-4 hover:border-emerald-300 hover:shadow-md transition">
+      <div class="card-hover bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col justify-between gap-5">
         <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#2e7d5b] border border-emerald-200">${c.category}</span>
-            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">${c.level || 'Online'}</span>
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#1f6f54] border border-emerald-200/70">${c.category}</span>
+            <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">${c.level || 'Online'}</span>
           </div>
           <h3 class="font-bold text-[#0f2342] text-base leading-snug">${c.title}</h3>
-          <p class="text-xs text-slate-500 mt-2 leading-relaxed">${c.description || ''}</p>
-          <div class="mt-4 space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed line-clamp-2">${c.description || ''}</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Tiến độ: ${comp.done}/${comp.total} bài</span>
-              <span class="text-[#2e7d5b]">${comp.pct}%</span>
+              <span class="text-[#1f6f54] font-bold">${comp.pct}%</span>
             </div>
             <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full bg-[#2e7d5b] rounded-full transition-all" style="width:${comp.pct}%"></div>
+              <div class="h-full bg-gradient-to-r from-[#2e7d5b] to-[#10b981] rounded-full transition-all duration-300" style="width:${comp.pct}%"></div>
             </div>
           </div>
         </div>
-        <button type="button" onclick="openCoursePlayer('${c.id}')" class="w-full btn-primary py-2.5 rounded-xl text-sm font-semibold shadow-sm">
-          Vào học ngay (${(c.lessons || []).length} bài)
+        <button type="button" onclick="openCoursePlayer('${c.id}')" class="w-full btn-primary py-2.5 rounded-xl text-sm font-semibold shadow-sm flex items-center justify-center gap-2">
+          <span>Vào học ngay</span>
+          <span class="text-xs opacity-80">(${(c.lessons || []).length} bài)</span>
         </button>
       </div>`;
-  }).join('') || '<p class="text-sm text-slate-500 col-span-full bg-white p-6 rounded-2xl border border-slate-200">Chưa có khóa học phù hợp trong mục này.</p>';
+  }).join('') || '<div class="text-sm text-slate-500 col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center">Chưa có khóa học phù hợp trong mục này.</div>';
 }
 
 function openCoursePlayer(courseId, lessonId) {
@@ -164,41 +167,39 @@ function renderCoursePlayer() {
   const comp = getCourseCompletion(course);
 
   document.getElementById('cp-course-title').textContent = course.title;
-  document.getElementById('cp-course-meta').textContent = `${course.category} • ${course.teacher || 'Thầy Lê Văn Mạnh'} • Hoàn thành ${comp.done}/${comp.total} bài (${comp.pct}%)`;
+  document.getElementById('cp-course-meta').textContent = `${course.category} · ${course.teacher || 'Thầy Lê Văn Mạnh'} · Hoàn thành ${comp.done}/${comp.total} bài (${comp.pct}%)`;
   document.getElementById('cp-lesson-title').textContent = lesson.title;
-  document.getElementById('cp-lesson-duration').textContent = `⏱ ${lesson.duration || '30 phút'}`;
+  document.getElementById('cp-lesson-duration').textContent = `${lesson.duration || '30 phút'}`;
 
-  // Video area
   const videoBox = document.getElementById('cp-video-box');
   if (lesson.videoUrl) {
     const embed = toYoutubeEmbed(lesson.videoUrl);
-    videoBox.innerHTML = `<iframe class="w-full h-full rounded-xl" src="${embed}" title="${lesson.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    videoBox.innerHTML = `<iframe class="w-full h-full rounded-2xl" src="${embed}" title="${lesson.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   } else {
     videoBox.innerHTML = `
-      <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-[#0f2342] to-[#1a3a6b] text-white rounded-xl">
-        <div class="text-4xl mb-3">🎬</div>
-        <div class="font-bold text-base">Bài giảng đang chờ cập nhật video</div>
-        <p class="text-xs text-slate-300 mt-1 max-w-md">Thầy Mạnh có thể gắn link YouTube trong mục Quản lý Khóa học &amp; Lịch dạy. Học sinh có thể xem tóm tắt kiến thức và làm đề luyện tập bên dưới.</p>
+      <div class="w-full h-full flex flex-col items-center justify-center text-center p-8 bg-gradient-to-br from-[#0f2342] via-[#153459] to-[#1f6f54] text-white rounded-2xl">
+        <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center mb-3">
+          <svg class="w-7 h-7 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="font-bold text-base">Video bài giảng đang được cập nhật</div>
+        <p class="text-xs text-slate-300 mt-1.5 max-w-md leading-relaxed">Học sinh có thể xem phần tóm tắt trọng tâm bên dưới và vào làm đề luyện tập trực tuyến.</p>
       </div>`;
   }
 
-  // Summary LaTeX
   const sumEl = document.getElementById('cp-lesson-summary');
   sumEl.innerHTML = lesson.summary || 'Chưa có ghi chú tóm tắt cho bài học này.';
   renderMath(sumEl);
 
-  // Mark complete button
   const isDone = !!progress[lesson.id];
   const btnDone = document.getElementById('cp-btn-complete');
   if (isDone) {
-    btnDone.textContent = '✓ Đã hoàn thành bài học';
-    btnDone.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-[#2e7d5b] border border-emerald-300 transition';
+    btnDone.textContent = '✓ Đã hoàn thành';
+    btnDone.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-[#1f6f54] border border-emerald-300 transition';
   } else {
-    btnDone.textContent = '○ Đánh dấu đã học xong';
+    btnDone.textContent = 'Đánh dấu đã học xong';
     btnDone.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 text-slate-700 border border-slate-200 transition';
   }
 
-  // Linked resources (Doc + Exam)
   const resBox = document.getElementById('cp-lesson-resources');
   const docs = loadJson('ttm_docs', DEFAULT_DOCS);
   const exams = getExams();
@@ -208,27 +209,26 @@ function renderCoursePlayer() {
   let resHtml = '';
   if (linkedDoc) {
     resHtml += linkedDoc.link
-      ? `<a href="${linkedDoc.link}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold hover:bg-blue-100">📄 Tài liệu: ${linkedDoc.title} ↗</a>`
-      : `<button type="button" onclick="switchTab('docs')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold hover:bg-blue-100">📄 Xem trong Kho tài liệu: ${linkedDoc.title}</button>`;
+      ? `<a href="${linkedDoc.link}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold hover:bg-sky-100 transition">Xem tài liệu: ${linkedDoc.title} ↗</a>`
+      : `<button type="button" onclick="switchTab('docs')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold hover:bg-sky-100 transition">Xem tài liệu: ${linkedDoc.title}</button>`;
   }
   if (linkedExam) {
-    resHtml += `<button type="button" onclick="startExam('${linkedExam.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-[#2e7d5b] border border-emerald-200 text-xs font-semibold hover:bg-emerald-100">📝 Luyện đề ngay: ${linkedExam.title}</button>`;
+    resHtml += `<button type="button" onclick="startExam('${linkedExam.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-[#1f6f54] border border-emerald-200 text-xs font-semibold hover:bg-emerald-100 transition">Làm đề luyện tập: ${linkedExam.title}</button>`;
   }
-  resBox.innerHTML = resHtml || '<span class="text-xs text-slate-400">Không có tài liệu/đề thi đính kèm cho bài này.</span>';
+  resBox.innerHTML = resHtml || '<span class="text-xs text-slate-400">Không có tài liệu hoặc đề thi đính kèm cho bài này.</span>';
 
-  // Sidebar lesson list
   document.getElementById('cp-lesson-list').innerHTML = lessons.map((l, idx) => {
     const active = l.id === lesson.id;
     const done = !!progress[l.id];
     return `
       <button type="button" onclick="openCoursePlayer('${course.id}', '${l.id}')"
-        class="w-full text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${active ? 'bg-emerald-50 border-emerald-300 text-[#0f2342]' : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'}">
-        <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${done ? 'bg-[#2e7d5b] text-white' : (active ? 'bg-[#0f2342] text-white' : 'bg-slate-100 text-slate-600')}">
+        class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${active ? 'bg-emerald-50/80 border-emerald-300 text-[#0f2342] shadow-sm' : 'bg-white border-slate-200/80 hover:bg-slate-50 text-slate-700'}">
+        <span class="w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${done ? 'bg-[#1f6f54] text-white' : (active ? 'bg-[#0f2342] text-white' : 'bg-slate-100 text-slate-600')}">
           ${done ? '✓' : idx + 1}
         </span>
         <div class="min-w-0">
           <div class="text-xs font-bold leading-snug">${l.title}</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">⏱ ${l.duration || '30 phút'}</div>
+          <div class="text-[11px] text-slate-400 mt-1">${l.duration || '30 phút'}</div>
         </div>
       </button>`;
   }).join('');
@@ -246,29 +246,31 @@ function toggleLessonComplete() {
 
 // ===== LỊCH HỌC TRỰC TUYẾN (LIVE) =====
 function renderSchedule() {
-  const list = getSchedule().filter(s => currentCatFilter === 'ALL' || s.category === currentCatFilter);
+  const allSch = getSchedule();
+  if (typeof renderCategoryPills === 'function') renderCategoryPills('schedule-cat-filters', allSch, 'category');
+  const list = allSch.filter(s => currentCatFilter === 'ALL' || s.category === currentCatFilter);
   const grid = document.getElementById('schedule-grid');
   if (!grid) return;
 
   grid.innerHTML = list.map(s => `
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between gap-4 hover:border-emerald-300 transition">
+    <div class="card-hover bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col justify-between gap-4">
       <div>
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#2e7d5b] border border-emerald-200">${s.category}</span>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">${s.platform || 'Zoom'}</span>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#1f6f54] border border-emerald-200/70">${s.category}</span>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70">${s.platform || 'Zoom'}</span>
         </div>
         <h3 class="font-bold text-[#0f2342] text-base leading-snug">${s.title}</h3>
-        <div class="mt-3 space-y-1 text-xs text-slate-600 font-medium">
-          <div>📅 <strong class="text-[#0f2342]">${s.dayOfWeek}</strong></div>
-          <div>⏰ <strong class="text-[#0f2342]">${s.time}</strong></div>
+        <div class="mt-3.5 space-y-1.5 text-xs text-slate-600">
+          <div class="flex items-center gap-2"><span class="font-semibold text-[#0f2342]">Ngày học:</span> ${s.dayOfWeek}</div>
+          <div class="flex items-center gap-2"><span class="font-semibold text-[#0f2342]">Khung giờ:</span> ${s.time}</div>
         </div>
-        ${s.note ? `<p class="text-xs text-slate-500 mt-2.5 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">${s.note}</p>` : ''}
+        ${s.note ? `<p class="text-xs text-slate-500 mt-3 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">${s.note}</p>` : ''}
       </div>
       ${s.meetLink
         ? `<a href="${s.meetLink}" target="_blank" class="w-full text-center btn-primary py-2.5 rounded-xl text-sm font-semibold shadow-sm">Vào phòng học ${s.platform || ''} ↗</a>`
         : `<span class="text-center text-xs text-slate-400 py-2">Chưa có link phòng học</span>`}
     </div>
-  `).join('') || '<p class="text-sm text-slate-500 col-span-full bg-white p-6 rounded-2xl border border-slate-200">Chưa có lịch học trực tuyến trong mục này.</p>';
+  `).join('') || '<div class="text-sm text-slate-500 col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center">Chưa có lịch học trực tuyến trong mục này.</div>';
 }
 
 // ===== ADMIN: QUẢN LÝ KHÓA HỌC, BÀI GIẢNG & LỊCH HỌC =====
@@ -283,10 +285,10 @@ function renderManageTeaching() {
 
   if (cBox) {
     cBox.innerHTML = courses.map((c, ci) => `
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#2e7d5b] border border-emerald-200">${c.category}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#1f6f54] border border-emerald-200/70">${c.category}</span>
             <h4 class="font-bold text-[#0f2342] text-sm mt-1.5">${c.title}</h4>
           </div>
           <button type="button" onclick="deleteCourse(${ci})" class="text-xs text-red-600 hover:underline font-semibold">Xóa khóa học</button>
@@ -309,9 +311,9 @@ function renderManageTeaching() {
     schBox.innerHTML = schedule.map((s, idx) => `
       <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
         <div>
-          <span class="font-bold text-[#2e7d5b]">[${s.category}]</span>
+          <span class="font-bold text-[#1f6f54]">[${s.category}]</span>
           <strong class="text-[#0f2342]">${s.title}</strong>
-          <span class="text-slate-500 ml-2">${s.dayOfWeek} • ${s.time} (${s.platform})</span>
+          <span class="text-slate-500 ml-2">${s.dayOfWeek} · ${s.time} (${s.platform})</span>
         </div>
         <button type="button" onclick="deleteScheduleItem(${idx})" class="text-red-600 hover:underline font-semibold">Xóa</button>
       </div>

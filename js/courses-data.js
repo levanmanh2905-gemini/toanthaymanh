@@ -144,7 +144,7 @@ const DEFAULT_SCHEDULE = [
     time: '19:30 – 21:15',
     platform: 'Google Meet',
     meetLink: 'https://meet.google.com',
-    note: 'Tải tài liệu chuyên đề trong Kho tài liệu trước buổi live.'
+    note: 'Xem trước tài liệu chuyên đề trong Kho tài liệu trước buổi live.'
   },
   {
     id: 'sch-3',

@@ -1,0 +1,222 @@
+% Đề Kiểm tra định kỳ Cuối học kỳ 1 - Toán 12 - Sở GD&ĐT TP.HCM (2026 - 2027)
+% Mã đề: 2601 (Đủ 22 câu: 12 Trắc nghiệm + 4 Đúng/Sai + 6 Trả lời ngắn + Đáp án chuẩn)
+
+% ==================== PHẦN I: TRẮC NGHIỆM (12 CÂU) ====================
+\begin{ex}
+Cho hàm số $y = f(x)$ có bảng biến thiên như sau:
+\begin{tikzpicture}
+\tkzTabInit[nocadre=false,lgt=1.2,espcl=2.5]{$x$/0.7,$y'$/0.7,$y$/2}{$-\infty$,$-1$,$2$,$+\infty$}
+\tkzTabLine{,+,0,-,0,+,}
+\tkzTabVar{-/$-\infty$,+/$3$,-/$-2$,+/$+\infty$}
+\end{tikzpicture}
+Hàm số đã cho đồng biến trên khoảng nào dưới đây?
+\choice
+{$(-1;2)$.}
+{\True $(2;+\infty)$.}
+{$(-\infty;3)$.}
+{$(-2;3)$.}
+\end{ex}
+
+\begin{ex}
+Cho hàm số $y = f(x)$ xác định và liên tục trên $\mathbb{R}$, có bảng biến thiên như sau:
+\begin{tikzpicture}
+\tkzTabInit[nocadre=false,lgt=1.2,espcl=2.5]{$x$/0.7,$y'$/0.7,$y$/2}{$-\infty$,$1$,$3$,$+\infty$}
+\tkzTabLine{,-,0,+,0,-,}
+\tkzTabVar{+/$+\infty$,-/$-1$,+/$4$,-/$-\infty$}
+\end{tikzpicture}
+Giá trị cực tiểu của hàm số đã cho bằng:
+\choice
+{$1$.}
+{$4$.}
+{\True $-1$.}
+{$3$.}
+\end{ex}
+
+\begin{ex}
+Hàm số $y = x^3 - 3x + 2$ đạt cực đại tại:
+\choice
+{$x = 1$.}
+{$x = 4$.}
+{\True $x = -1$.}
+{$x = 0$.}
+\end{ex}
+
+\begin{ex}
+Đường tiệm cận đứng của đồ thị hàm số $y = \dfrac{2x-1}{x+2}$ có phương trình là:
+\choice
+{$x = 2$.}
+{\True $x = -2$.}
+{$y = 2$.}
+{$y = -2$.}
+\end{ex}
+
+\begin{ex}
+Cho hàm số $y = f(x)$ xác định, liên tục trên $[-2;2]$ và có đồ thị như hình bên. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số đã cho trên $[-2;2]$. Giá trị của $M - m$ bằng:
+\begin{tikzpicture}[scale=0.65]
+\draw[->] (-2.8,0) -- (2.8,0) node[right] {$x$};
+\draw[->] (0,-2.6) -- (0,4.5) node[above] {$y$};
+\draw[dashed] (-2,0) -- (-2,-1) -- (0,-1);
+\draw[dashed] (2,0) -- (2,3) -- (0,3);
+\draw[dashed] (1,0) -- (1,-2) -- (0,-2);
+\draw[thick,blue,smooth] plot coordinates {(-2,-1) (-1.5,0) (-0.6,1.1) (0,1) (0.5,0) (1,-2) (1.6,0) (2,3)};
+\node[below left] at (0,0) {$O$};
+\node[above] at (-2,0) {$-2$};
+\node[below] at (-1,0) {$-1$};
+\node[above] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[left] at (0,3) {$3$};
+\node[left] at (0,-2) {$-2$};
+\end{tikzpicture}
+\choice
+{\True $5$.}
+{$1$.}
+{$3$.}
+{$4$.}
+\end{ex}
+
+\begin{ex}
+Trong không gian $Oxyz$, cho hai vectơ $\vec{a} = (1;-2;3)$ và $\vec{b} = (2;1;-1)$. Tọa độ của vectơ $\vec{u} = \vec{a} + 2\vec{b}$ là:
+\choice
+{\True $(5;0;1)$.}
+{$(3;-1;2)$.}
+{$(5;0;5)$.}
+{$(3;0;1)$.}
+\end{ex}
+
+\begin{ex}
+Đồ thị của hàm số nào dưới đây có dạng như đường cong trong hình sau:
+\begin{tikzpicture}[scale=0.65]
+\draw[->] (-4.2,0) -- (3.2,0) node[right] {$x$};
+\draw[->] (0,-2.5) -- (0,4.5) node[above] {$y$};
+\draw[dashed] (-1,-2.3) -- (-1,4.2);
+\draw[dashed] (-4,2) -- (3,2);
+\draw[thick,blue,domain=-3.8:-1.3,samples=40] plot (\x, {(2*\x-1)/(\x+1)});
+\draw[thick,blue,domain=-0.5:3.0,samples=40] plot (\x, {(2*\x-1)/(\x+1)});
+\node[below left] at (0,0) {$O$};
+\node[below left] at (-1,0) {$-1$};
+\node[above right] at (0,2) {$2$};
+\end{tikzpicture}
+\choice
+{$y = \dfrac{2x-1}{2x+1}$.}
+{$y = \dfrac{2x+1}{x+1}$.}
+{$y = \dfrac{x-1}{2x+1}$.}
+{\True $y = \dfrac{2x-1}{x+1}$.}
+\end{ex}
+
+\begin{ex}
+Cho hình hộp $ABCD.A'B'C'D'$ (minh họa như hình bên). Mệnh đề nào sau đây \textbf{sai}?
+\choice
+{\True $\overrightarrow{AB} = \overrightarrow{CD}$.}
+{$\left|\overrightarrow{AB}\right| = \left|\overrightarrow{CD}\right|$.}
+{$\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD}$.}
+{$\overrightarrow{AC} = \overrightarrow{B'C'} + \overrightarrow{D'C'}$.}
+\end{ex}
+
+\begin{ex}
+Trong không gian $Oxyz$, cho hai vectơ $\vec{a} = (1;-2;3)$ và $\vec{b} = (4;-5;-1)$. Tích vô hướng của $\vec{a}$ và $\vec{b}$ là:
+\choice
+{$17$.}
+{$-3$.}
+{$-9$.}
+{\True $11$.}
+\end{ex}
+
+\begin{ex}
+Thống kê thời gian tự học trong ngày (tính bằng giờ) của $40$ học sinh được cho trong bảng sau:
+<table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr><th class="border border-slate-300 p-1.5 bg-slate-50">Thời gian (giờ)</th><td class="border border-slate-300 p-1.5">$[0;1)$</td><td class="border border-slate-300 p-1.5">$[1;2)$</td><td class="border border-slate-300 p-1.5">$[2;3)$</td><td class="border border-slate-300 p-1.5">$[3;4)$</td><td class="border border-slate-300 p-1.5">$[4;5)$</td></tr><tr><th class="border border-slate-300 p-1.5 bg-slate-50">Số học sinh</th><td class="border border-slate-300 p-1.5">5</td><td class="border border-slate-300 p-1.5">12</td><td class="border border-slate-300 p-1.5">15</td><td class="border border-slate-300 p-1.5">6</td><td class="border border-slate-300 p-1.5">2</td></tr></table>
+Khoảng biến thiên của mẫu số liệu ghép nhóm trên là:
+\choice
+{\True $5$.}
+{$4$.}
+{$1$.}
+{$40$.}
+\end{ex}
+
+\begin{ex}
+Cho mẫu số liệu ghép nhóm về chiều cao của $50$ cây giống sau $1$ tháng gieo trồng có các tứ phân vị $Q_1 = 12{,}5$ và $Q_3 = 18{,}2$. Khoảng tứ phân vị $\Delta_Q$ của mẫu số liệu trên là:
+\choice
+{$5{,}5$.}
+{$30{,}7$.}
+{$15{,}35$.}
+{\True $5{,}7$.}
+\end{ex}
+
+\begin{ex}
+Khảo sát khối lượng của $30$ quả cam trong một lô hàng thu được phương sai của mẫu số liệu ghép nhóm là $s^2 = 6{,}25$. Độ lệch chuẩn của mẫu số liệu ghép nhóm đó bằng:
+\choice
+{\True $2{,}5$.}
+{$39{,}1$.}
+{$12{,}5$.}
+{$6{,}3$.}
+\end{ex}
+
+% ==================== PHẦN II: ĐÚNG / SAI (4 CÂU) ====================
+\begin{ex}
+Cho hàm số $y = f(x) = x^3 - 3x^2 + 2$ có đồ thị $(C)$. Xét tính đúng/sai của các khẳng định sau:
+\choiceTF
+{\True Đạo hàm của hàm số là $y' = 3x^2 - 6x$.}
+{\True Hàm số nghịch biến trên khoảng $(0;2)$.}
+{\True Đồ thị hàm số $(C)$ có điểm cực tiểu là $A(2;-2)$ và điểm cực đại là $B(0;2)$.}
+{Phương trình $x^3 - 3x^2 + 2 = m$ có $3$ nghiệm phân biệt khi và chỉ khi $m < 2$.}
+\end{ex}
+
+\begin{ex}
+Khảo sát điểm kiểm tra môn Toán của hai lớp 12A và 12B thu được kết quả ở bảng số liệu ghép nhóm sau:
+<table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr><th class="border border-slate-300 p-1.5 bg-slate-50">Khoảng điểm</th><td class="border border-slate-300 p-1.5">$[5;6)$</td><td class="border border-slate-300 p-1.5">$[6;7)$</td><td class="border border-slate-300 p-1.5">$[7;8)$</td><td class="border border-slate-300 p-1.5">$[8;9)$</td><td class="border border-slate-300 p-1.5">$[9;10]$</td></tr><tr><th class="border border-slate-300 p-1.5 bg-slate-50">Lớp 12A (số HS)</th><td class="border border-slate-300 p-1.5">4</td><td class="border border-slate-300 p-1.5">10</td><td class="border border-slate-300 p-1.5">16</td><td class="border border-slate-300 p-1.5">8</td><td class="border border-slate-300 p-1.5">2</td></tr><tr><th class="border border-slate-300 p-1.5 bg-slate-50">Lớp 12B (số HS)</th><td class="border border-slate-300 p-1.5">2</td><td class="border border-slate-300 p-1.5">6</td><td class="border border-slate-300 p-1.5">14</td><td class="border border-slate-300 p-1.5">12</td><td class="border border-slate-300 p-1.5">6</td></tr></table>
+\choiceTF
+{\True Cỡ mẫu dữ liệu khảo sát của lớp 12A là $n_A = 40$.}
+{\True Khoảng biến thiên của mẫu số liệu lớp 12B là $R_B = 5$.}
+{Điểm trung bình kiểm tra của lớp 12A lớn hơn điểm trung bình kiểm tra của lớp 12B.}
+{\True Độ lệch chuẩn của mẫu số liệu lớp 12A nhỏ hơn độ lệch chuẩn của mẫu số liệu lớp 12B.}
+\end{ex}
+
+\begin{ex}
+Trong không gian $Oxyz$, cho ba điểm $A(1;1;0)$, $B(3;1;-2)$, $C(2;4;1)$.
+\choiceTF
+{\True Tọa độ của vectơ $\overrightarrow{AB} = (2;0;-2)$ và độ dài $|\overrightarrow{AB}| = 2\sqrt{2}$.}
+{Tọa độ trọng tâm $G$ của tam giác $ABC$ là $G(2;2;-1)$.}
+{\True Tọa độ điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành là $D(0;4;3)$.}
+{\True Điểm $M(a;b;c)$ nằm trên mặt phẳng $(Oxy)$ sao cho $MA^2 + MB^2$ đạt giá trị nhỏ nhất, khi đó $a + b + c = 3$.}
+\end{ex}
+
+\begin{ex}
+Một vật chuyển động theo quy luật $S(t) = -\dfrac{2}{3}t^3 + 6t^2 + 8t$, $(t \ge 0)$ với $t$ (giây) là khoảng thời gian tính từ lúc vật bắt đầu chuyển động và $S$ (mét) là quãng đường vật chuyển động trong thời gian đó.
+\choiceTF
+{\True Vận tốc của chất điểm tại thời điểm $t = 3\text{ (s)}$ là $26\text{ (m/s)}$.}
+{Vật chuyển động sau $6\text{ (s)}$ thì đứng yên.}
+{\True Gia tốc của chất điểm tại thời điểm $t = 2\text{ (s)}$ là $4\text{ (m/s}^2\text{)}$.}
+{Trong khoảng thời gian $5$ giây, kể từ lúc bắt đầu chuyển động, vận tốc lớn nhất của chất điểm là $24\text{ (m/s)}$.}
+\end{ex}
+
+% ==================== PHẦN III: TRẢ LỜI NGẮN (6 CÂU) ====================
+\begin{ex}
+Cho hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ $(a \ne 0)$ có đồ thị đi qua điểm $A(0;2)$ và đạt cực trị tại các điểm $x_1 = 1, x_2 = 3$. Tính $y(3)$.
+\shortans{2}
+\end{ex}
+
+\begin{ex}
+Một bể chứa nước dạng hình hộp chữ nhật không nắp có thể tích bằng $36\text{ m}^3$. Đáy bể là hình chữ nhật có chiều dài gấp đôi chiều rộng. Tính chiều rộng của đáy bể (theo đơn vị mét) để diện tích bề mặt của bể (bao gồm diện tích xung quanh và diện tích đáy) đạt giá trị nhỏ nhất.
+\shortans{3}
+\end{ex}
+
+\begin{ex}
+Cho hàm số $y = \dfrac{x^2}{x-1}$ có đồ thị $(C)$ và parabol $(P): y = ax^2 + bx + c$ đi qua điểm cực tiểu của $(C)$ và có đỉnh là điểm cực đại của $(C)$. Tính $a + b + c$.
+\shortans{3}
+\end{ex}
+
+\begin{ex}
+Trong không gian $Oxyz$ (đơn vị đo kilômét), một thiết bị bay không người lái (drone) cất cánh từ điểm $A(1;2;0)$ và bay thẳng đều đến điểm $B(7;10;4)$ trong vòng $4$ phút. Giữ nguyên vận tốc và hướng bay, sau $2$ phút tiếp theo drone sẽ đến vị trí điểm $C(x_0; y_0; z_0)$. Tính giá trị của biểu thức $x_0 + y_0 + z_0$.
+\shortans{30}
+\end{ex}
+
+\begin{ex}
+Trong không gian $Oxyz$, tam giác $ABC$ có các đỉnh $A(2;0;1)$, $B(-7;-11;-4)$ và $C(5;0;10)$. Điểm $M(a;b;c)$ thuộc miền trong tam giác $ABC$ sao cho tam giác $MAB$ có diện tích bằng $2$ lần diện tích tam giác $MBC$ và bằng $3$ lần diện tích tam giác $MCA$. Tính $a + b + c$.
+\shortans{5}
+\end{ex}
+
+\begin{ex}
+Thống kê thời gian di chuyển từ nhà đến trường (phút) của $50$ học sinh được cho bởi bảng số liệu ghép nhóm:
+<table class="w-full mt-2 text-xs border border-slate-300 text-center"><tr><th class="border border-slate-300 p-1.5 bg-slate-50">Thời gian (phút)</th><td class="border border-slate-300 p-1.5">$[10;15)$</td><td class="border border-slate-300 p-1.5">$[15;20)$</td><td class="border border-slate-300 p-1.5">$[20;25)$</td><td class="border border-slate-300 p-1.5">$[25;30)$</td><td class="border border-slate-300 p-1.5">$[30;35)$</td></tr><tr><th class="border border-slate-300 p-1.5 bg-slate-50">Số học sinh</th><td class="border border-slate-300 p-1.5">6</td><td class="border border-slate-300 p-1.5">14</td><td class="border border-slate-300 p-1.5">18</td><td class="border border-slate-300 p-1.5">8</td><td class="border border-slate-300 p-1.5">4</td></tr></table>
+Tính khoảng tứ phân vị $\Delta_Q$ của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần trăm).
+\shortans{7,54}
+\end{ex}
