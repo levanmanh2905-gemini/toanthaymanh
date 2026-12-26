@@ -980,12 +980,18 @@
               <h2 class="text-2xl font-extrabold text-[#0f2342]">Quản lý tài khoản học sinh</h2>
               <p class="text-sm text-slate-600 mt-1">Thầy cấp tài khoản, mật khẩu và bật/tắt gói mở khóa (Tài liệu, THPT, V-SAT, ĐGNL) cho từng học sinh.</p>
             </div>
-            <button type="button" onclick="exportSiteDataJs()" class="px-4 py-2.5 rounded-xl bg-[#0f2342] hover:bg-[#1a3561] text-white text-xs sm:text-sm font-bold shadow-sm transition">
-              ⬇ Đồng bộ tài khoản (Xuất site-data.js)
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="syncSiteDataToGitHub()" class="px-4 py-2.5 rounded-xl bg-[#1f6f54] hover:bg-[#175540] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                ☁ Đồng bộ lên GitHub ngay
+              </button>
+              <button type="button" onclick="exportSiteDataJs()" class="px-3.5 py-2.5 rounded-xl bg-[#0f2342] hover:bg-[#1a3561] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                ⬇ Xuất site-data.js
+              </button>
+            </div>
           </div>
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed">
-            <strong>Lưu ý đồng bộ:</strong> Tài khoản tạo mới chỉ lưu trên trình duyệt hiện tại. Sau khi tạo hoặc sửa gói cho học sinh, thầy bấm <strong>"Xuất site-data.js"</strong>, chép đè vào thư mục <code>js/site-data.js</code> rồi Push lên GitHub để học sinh đăng nhập được trên mọi máy/điện thoại.
+          <div id="gh-sync-status-bar" class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed flex flex-wrap items-center justify-between gap-2">
+            <span><strong>Chưa kết nối GitHub tự động:</strong> Nhập GitHub Token 1 lần trong phần Cài đặt để mỗi khi thầy thêm/sửa học sinh, web tự cập nhật lên GitHub ngay.</span>
+            <button type="button" onclick="openGithubSyncSettings()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0">⚙ Kết nối GitHub (1 lần)</button>
           </div>
           <form onsubmit="return addStudent(event)" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-sm">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
@@ -1200,7 +1206,58 @@
               <button type="button" onclick="savePackagePricingSetting()" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">Lưu mức giá gói học</button>
             </div>
 
-            <!-- 7. Sao lưu & Khôi phục -->
+            <!-- 7. Tự động đồng bộ GitHub -->
+            <div id="settings-github-card" class="glass-card rounded-2xl p-5 space-y-3 md:col-span-2 border border-emerald-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-[#0f2342] text-base">☁ Tự động đồng bộ lên GitHub (Không cần xuất site-data.js)</h3>
+                  <p class="text-xs text-slate-500">Chỉ cần dán GitHub Token 1 lần (lưu riêng trên trình duyệt của thầy). Khi thầy thêm/sửa/xóa học sinh, web sẽ tự cập nhật <code>js/site-data.js</code> lên GitHub.</p>
+                </div>
+                <span id="set-gh-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Chưa kết nối</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">GitHub Username / Owner</label>
+                  <input id="set-gh-owner" type="text" placeholder="levanmanh2905-gemini" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Tên Repository</label>
+                  <input id="set-gh-repo" type="text" placeholder="toanthaymanh" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Nhánh (Branch)</label>
+                  <input id="set-gh-branch" type="text" placeholder="main" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-mono" />
+                </div>
+              </div>
+              <div class="text-xs">
+                <label class="block font-semibold text-slate-600 mb-1">GitHub Personal Access Token (Fine-grained hoặc Classic)</label>
+                <div class="flex gap-2">
+                  <input id="set-gh-token" type="password" autocomplete="off" placeholder="github_pat_... hoặc ghp_..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-mono" />
+                  <button type="button" onclick="const el=document.getElementById('set-gh-token'); el.type=el.type==='password'?'text':'password';" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-semibold">Hiện/Ẩn</button>
+                </div>
+              </div>
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input id="set-gh-autosync" type="checkbox" checked class="accent-[#1f6f54] rounded" />
+                Tự động đẩy lên GitHub ngay sau khi thêm, sửa gói hoặc xóa học sinh
+              </label>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="saveGithubConfig(true)" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">Lưu &amp; Kiểm tra kết nối</button>
+                <button type="button" onclick="syncSiteDataToGitHub()" class="px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-[#1f6f54] text-xs font-bold">☁ Đồng bộ ngay bây giờ</button>
+                <button type="button" onclick="clearGithubToken()" class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Xóa Token</button>
+              </div>
+              <div id="set-gh-status" class="hidden text-xs rounded-xl p-2.5"></div>
+              <details class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <summary class="font-bold text-[#0f2342] cursor-pointer">Hướng dẫn lấy GitHub Token (chỉ làm 1 lần, mất 1 phút)</summary>
+                <ol class="list-decimal ml-4 mt-2 space-y-1 leading-relaxed">
+                  <li>Vào <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" class="text-[#1f6f54] font-semibold underline">github.com/settings/personal-access-tokens/new</a></li>
+                  <li>Đặt tên (VD: <code>toanthaymanh-sync</code>), mục <strong>Repository access</strong> chọn <strong>Only select repositories</strong> → chọn <code>toanthaymanh</code>.</li>
+                  <li>Mục <strong>Permissions → Repository permissions</strong>: tìm dòng <strong>Contents</strong> → chọn <strong>Read and write</strong>.</li>
+                  <li>Bấm <strong>Generate token</strong>, copy đoạn mã dán vào ô Token phía trên rồi bấm <strong>Lưu &amp; Kiểm tra kết nối</strong>.</li>
+                </ol>
+              </details>
+            </div>
+
+            <!-- 8. Sao lưu & Khôi phục -->
             <div class="glass-card rounded-2xl p-5 space-y-3 md:col-span-2">
               <h3 class="font-bold text-[#0f2342] text-base">💾 Sao lưu &amp; Khôi phục dữ liệu</h3>
               <p class="text-xs text-slate-500">Xuất toàn bộ đề thi, tài liệu, tài khoản học sinh và bảng điểm ra file JSON để dự phòng.</p>
@@ -4654,6 +4711,7 @@ Lưu ý quan trọng:
         <td class="px-4 py-3 text-right"><button type="button" onclick="deleteStudent(${idx})" class="text-xs text-red-600 hover:underline font-medium">Xóa</button></td>
       </tr>`;
     }).join('') || '<tr><td colspan="5" class="px-4 py-5 text-center text-slate-400 text-xs">Chưa có tài khoản học sinh nào được cấp.</td></tr>';
+    updateGhSyncStatusBar();
   }
   function toggleStudentPackage(idx, pkgId) {
     const list = getStudents();
@@ -4666,6 +4724,7 @@ Lưu ý quan trọng:
     stu.packages = pkgs;
     saveJson('ttm_students', list);
     renderStudents();
+    autoSyncIfEnabled();
   }
   function addStudent(ev) {
     ev.preventDefault();
@@ -4682,6 +4741,7 @@ Lưu ý quan trọng:
     saveJson('ttm_students', list);
     ev.target.reset();
     renderStudents();
+    autoSyncIfEnabled();
     return false;
   }
   function deleteStudent(idx) {
@@ -4689,6 +4749,7 @@ Lưu ý quan trọng:
     list.splice(idx, 1);
     saveJson('ttm_students', list);
     renderStudents();
+    autoSyncIfEnabled();
   }
 
   function clearFilteredScores() {
@@ -4824,6 +4885,14 @@ Lưu ý quan trọng:
       const scCnt = loadJson('ttm_scores', []).length;
       statsEl.textContent = `${exCnt} đề thi · ${docCnt} tài liệu · ${stuCnt} học sinh · ${scCnt} lượt nộp`;
     }
+
+    const gh = getGithubConfig();
+    if (document.getElementById('set-gh-owner')) document.getElementById('set-gh-owner').value = gh.owner;
+    if (document.getElementById('set-gh-repo')) document.getElementById('set-gh-repo').value = gh.repo;
+    if (document.getElementById('set-gh-branch')) document.getElementById('set-gh-branch').value = gh.branch;
+    if (document.getElementById('set-gh-token')) document.getElementById('set-gh-token').value = gh.token;
+    if (document.getElementById('set-gh-autosync')) document.getElementById('set-gh-autosync').checked = gh.autoSync !== false;
+    updateGhBadge();
   }
 
   function saveSiteInfoSetting() {
@@ -4984,13 +5053,231 @@ Lưu ý quan trọng:
     URL.revokeObjectURL(a.href);
   }
 
-  function exportSiteDataJs() {
+  function getGithubConfig() {
+    const def = {
+      owner: 'levanmanh2905-gemini',
+      repo: 'toanthaymanh',
+      branch: 'main',
+      path: 'js/site-data.js',
+      token: '',
+      autoSync: true
+    };
+    const saved = loadJson('ttm_github_cfg', {});
+    return {
+      owner: (saved.owner || def.owner).trim(),
+      repo: (saved.repo || def.repo).trim(),
+      branch: (saved.branch || def.branch).trim(),
+      path: (saved.path || def.path).trim(),
+      token: (saved.token || '').trim(),
+      autoSync: saved.autoSync !== false
+    };
+  }
+
+  function updateGhBadge() {
+    const gh = getGithubConfig();
+    const badge = document.getElementById('set-gh-badge');
+    if (!badge) return;
+    if (gh.token) {
+      badge.textContent = `Đã kết nối (${gh.owner}/${gh.repo})`;
+      badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-[#1f6f54]';
+    } else {
+      badge.textContent = 'Chưa kết nối';
+      badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+    }
+  }
+
+  function setGhStatusUi(message, tone = 'info') {
+    const bar = document.getElementById('gh-sync-status-bar');
+    const setBox = document.getElementById('set-gh-status');
+    const toneClasses = {
+      info: 'bg-sky-50 border border-sky-200 text-sky-900',
+      success: 'bg-emerald-50 border border-emerald-200 text-emerald-900',
+      warn: 'bg-amber-50 border border-amber-200 text-amber-900',
+      error: 'bg-rose-50 border border-rose-200 text-rose-900'
+    };
+    const cls = toneClasses[tone] || toneClasses.info;
+    if (bar) {
+      bar.className = `${cls} rounded-2xl p-3.5 text-xs leading-relaxed flex flex-wrap items-center justify-between gap-2`;
+      bar.innerHTML = message;
+    }
+    if (setBox) {
+      setBox.className = `${cls} text-xs rounded-xl p-2.5`;
+      setBox.innerHTML = message;
+      setBox.classList.remove('hidden');
+    }
+  }
+
+  function updateGhSyncStatusBar() {
+    const bar = document.getElementById('gh-sync-status-bar');
+    if (!bar) return;
+    const gh = getGithubConfig();
+    if (!gh.token) {
+      bar.className = 'bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed flex flex-wrap items-center justify-between gap-2';
+      bar.innerHTML = '<span><strong>Chưa kết nối GitHub tự động:</strong> Nhập GitHub Token 1 lần trong phần Cài đặt để mỗi khi thầy thêm/sửa học sinh, web tự cập nhật lên GitHub ngay.</span>' +
+        '<button type="button" onclick="openGithubSyncSettings()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0">⚙ Kết nối GitHub (1 lần)</button>';
+      return;
+    }
+    const modeTxt = gh.autoSync ? 'Tự động đẩy lên GitHub khi thêm/sửa/xóa học sinh' : 'Chế độ thủ công (bấm nút Đồng bộ lên GitHub)';
+    bar.className = 'bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-900 leading-relaxed flex flex-wrap items-center justify-between gap-2';
+    bar.innerHTML = `<span><strong>✅ Đã kết nối GitHub:</strong> <code>${escapeHtml(gh.owner)}/${escapeHtml(gh.repo)}</code> (${escapeHtml(gh.branch)}) · ${modeTxt}.</span>` +
+      '<button type="button" onclick="openGithubSyncSettings()" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-100 text-[#1f6f54] font-bold shrink-0">⚙ Cài đặt GitHub</button>';
+  }
+
+  function openGithubSyncSettings() {
+    switchTab('settings');
+    setTimeout(() => {
+      const card = document.getElementById('settings-github-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const tok = document.getElementById('set-gh-token');
+      if (tok && !tok.value) tok.focus();
+    }, 120);
+  }
+
+  async function saveGithubConfig(testAfterSave = false) {
+    const owner = (document.getElementById('set-gh-owner')?.value || '').trim() || 'levanmanh2905-gemini';
+    const repo = (document.getElementById('set-gh-repo')?.value || '').trim() || 'toanthaymanh';
+    const branch = (document.getElementById('set-gh-branch')?.value || '').trim() || 'main';
+    const token = (document.getElementById('set-gh-token')?.value || '').trim();
+    const autoSync = document.getElementById('set-gh-autosync')?.checked !== false;
+    saveJson('ttm_github_cfg', { owner, repo, branch, path: 'js/site-data.js', token, autoSync });
+    updateGhBadge();
+    updateGhSyncStatusBar();
+    if (!token) {
+      setGhStatusUi('⚠️ Chưa nhập GitHub Token. Thầy dán Token vào ô trên rồi bấm Lưu lại nhé.', 'warn');
+      return;
+    }
+    if (!testAfterSave) return;
+    setGhStatusUi('⏳ Đang kiểm tra kết nối tới GitHub...', 'info');
+    try {
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/js/site-data.js?ref=${encodeURIComponent(branch)}`;
+      const res = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
+        cache: 'no-store'
+      });
+      if (res.ok || res.status === 404) {
+        setGhStatusUi(`✅ Kết nối thành công tới <code>${escapeHtml(owner)}/${escapeHtml(repo)}</code>! Từ giờ mỗi khi thầy tạo hoặc sửa tài khoản học sinh, web sẽ tự cập nhật lên GitHub.`, 'success');
+      } else if (res.status === 401 || res.status === 403) {
+        setGhStatusUi('❌ Token không hợp lệ hoặc chưa cấp quyền <strong>Contents: Read and write</strong> cho repository này.', 'error');
+      } else {
+        setGhStatusUi(`❌ Không kết nối được (mã lỗi ${res.status}). Kiểm tra lại Username/Repo/Branch.`, 'error');
+      }
+    } catch (err) {
+      setGhStatusUi('❌ Lỗi mạng khi kiểm tra GitHub: ' + escapeHtml(err?.message || String(err)), 'error');
+    }
+  }
+
+  function clearGithubToken() {
+    const gh = getGithubConfig();
+    gh.token = '';
+    saveJson('ttm_github_cfg', gh);
+    if (document.getElementById('set-gh-token')) document.getElementById('set-gh-token').value = '';
+    updateGhBadge();
+    updateGhSyncStatusBar();
+    setGhStatusUi('Đã xóa GitHub Token khỏi trình duyệt này.', 'warn');
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function buildSiteDataJsContent() {
     const payload = {
       students: getStudents(),
       docs: loadJson('ttm_docs', DEFAULT_DOCS),
       exams: getExams()
     };
-    const jsContent = '// Dữ liệu đồng bộ lên GitHub Pages cho mọi học sinh trên mọi thiết bị\nwindow.TTM_PUBLISHED_DATA = ' + JSON.stringify(payload, null, 2) + ';\n';
+    return '// Dữ liệu đồng bộ lên GitHub Pages cho mọi học sinh trên mọi thiết bị\nwindow.TTM_PUBLISHED_DATA = ' + JSON.stringify(payload, null, 2) + ';\n';
+  }
+
+  async function pushSiteDataOnce(gh, jsContent) {
+    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.path}`;
+    const headers = {
+      'Authorization': `Bearer ${gh.token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+    let sha = null;
+    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, { headers, cache: 'no-store' });
+    if (getRes.ok) {
+      const meta = await getRes.json();
+      sha = meta.sha || null;
+    } else if (getRes.status !== 404) {
+      const errJson = await getRes.json().catch(() => ({}));
+      throw new Error(errJson.message || `HTTP ${getRes.status}`);
+    }
+    const body = {
+      message: `Cập nhật tài khoản học sinh (${new Date().toLocaleString('vi-VN')})`,
+      content: utf8ToBase64(jsContent),
+      branch: gh.branch
+    };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if (!putRes.ok) {
+      const errJson = await putRes.json().catch(() => ({}));
+      const err = new Error(errJson.message || `HTTP ${putRes.status}`);
+      err.status = putRes.status;
+      throw err;
+    }
+    return putRes.json();
+  }
+
+  let _ghSyncInFlight = false;
+  async function syncSiteDataToGitHub({ quiet = false } = {}) {
+    const gh = getGithubConfig();
+    if (!gh.token) {
+      if (!quiet) {
+        alert('Thầy chưa kết nối GitHub Token. Em mở phần Cài đặt để thầy dán Token 1 lần nhé!');
+        openGithubSyncSettings();
+      }
+      return false;
+    }
+    if (_ghSyncInFlight) return false;
+    _ghSyncInFlight = true;
+    setGhStatusUi('<span>⏳ Đang tự động đẩy danh sách học sinh lên GitHub...</span>', 'info');
+    try {
+      const jsContent = buildSiteDataJsContent();
+      try {
+        await pushSiteDataOnce(gh, jsContent);
+      } catch (err) {
+        if (err && err.status === 409) {
+          await pushSiteDataOnce(gh, jsContent);
+        } else {
+          throw err;
+        }
+      }
+      const timeStr = new Date().toLocaleTimeString('vi-VN');
+      setGhStatusUi(
+        `<span>✅ <strong>Đã đồng bộ lên GitHub lúc ${timeStr}!</strong> GitHub Pages cập nhật sau khoảng 30–60 giây là học sinh đăng nhập được trên mọi máy/điện thoại.</span>` +
+        '<button type="button" onclick="openGithubSyncSettings()" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-100 text-[#1f6f54] font-bold shrink-0">⚙ Cài đặt GitHub</button>',
+        'success'
+      );
+      return true;
+    } catch (err) {
+      const msg = escapeHtml(err?.message || String(err));
+      setGhStatusUi(
+        `<span>❌ <strong>Chưa đẩy được lên GitHub:</strong> ${msg}. (Kiểm tra Token có quyền <code>Contents: Read and write</code> chưa, hoặc bấm <em>Xuất site-data.js</em>).</span>` +
+        '<button type="button" onclick="openGithubSyncSettings()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold shrink-0">Kiểm tra Token</button>',
+        'error'
+      );
+      if (!quiet) alert('Chưa đẩy được lên GitHub: ' + (err?.message || err));
+      return false;
+    } finally {
+      _ghSyncInFlight = false;
+    }
+  }
+
+  function autoSyncIfEnabled() {
+    const gh = getGithubConfig();
+    if (gh.token && gh.autoSync) {
+      syncSiteDataToGitHub({ quiet: true });
+    }
+  }
+
+  function exportSiteDataJs() {
+    const jsContent = buildSiteDataJsContent();
     const blob = new Blob([jsContent], { type: 'application/javascript' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
