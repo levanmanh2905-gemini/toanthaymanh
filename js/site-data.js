@@ -14,6 +14,195 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798304893643",
+      "title": "Kho V-SAT (27/12 · 9 câu)",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": true,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT up bằng LaTeX (9 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho dãy số $(u_n)$ với $u_1 = 1$ và $u_{n+1} = 2u_n$ với mọi $n \\ge 1$.",
+          "statements": [
+            "1. Dãy số $(u_n)$ là cấp số nhân.",
+            "2. $u_1 + u_3 = 2u_2$.",
+            "3. Dãy $(u_n)$ là dãy số bị chặn.",
+            "4. Dãy $(u_n)$ là dãy số tăng."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "solution": "Công bội $q = 2 > 0$, $u_1 = 1$ nên $(u_n)$ là cấp số nhân tăng, bị chặn dưới bởi $1$ và không bị chặn trên. Ta có $u_1 + u_3 = 1 + 4 = 5 \\ne 2u_2 = 4$."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho dãy số $(u_n)$ là cấp số nhân thỏa mãn $u_1 = 6$ và $u_3 = \\dfrac{u_2}{2}$.",
+          "statements": [
+            "1. Công bội của cấp số nhân là $q = \\dfrac{1}{2}$.",
+            "2. Tổng $4$ số hạng đầu tiên bằng $\\dfrac{45}{4}$.",
+            "3. Dãy $(u_n)$ là dãy số bị chặn.",
+            "4. Dãy $(u_n)$ là dãy tăng."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "solution": "$q = \\dfrac{u_3}{u_2} = \\dfrac{1}{2}$. $S_4 = 6\\cdot\\dfrac{1-(1/2)^4}{1-1/2} = \\dfrac{45}{4}$. Vì $0 < u_n \\le 6$ nên dãy bị chặn và là dãy giảm."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho dãy số xác định bởi $u_n = \\dfrac{n}{n^2+1}$.",
+          "statements": [
+            "1. $|u_n| < \\dfrac{1}{n+1}$.",
+            "2. $|u_n| > \\dfrac{1}{n+2}$.",
+            "3. $|u_n| > \\dfrac{1}{n}$.",
+            "4. $\\lim_{n\\to\\infty} u_n = 0$."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "solution": "Với $n \\ge 1$: $\\dfrac{n}{n^2+1} > \\dfrac{1}{n+2} \\Leftrightarrow n^2+2n > n^2+1 \\Leftrightarrow 2n > 1$ (đúng). Còn $\\dfrac{n}{n^2+1} < \\dfrac{n}{n^2} = \\dfrac{1}{n}$."
+        },
+        {
+          "num": 4,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho dãy số $(u_n)$ là một cấp số cộng thỏa mãn $u_1 = 2$ và $u_3 = u_2 + 2$.",
+          "statements": [
+            "1. Tổng $n$ số hạng đầu tiên của dãy số $(u_n)$ là $S_n = 2n$.",
+            "2. Dãy số $(u_n)$ thỏa $2u_4 = u_6 + u_3$.",
+            "3. Tổng bốn số hạng đầu tiên của dãy bằng $22$.",
+            "4. Công sai của cấp số cộng $(u_n)$ là $d = 2$."
+          ],
+          "answer": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "solution": "$d = u_3 - u_2 = 2 \\Rightarrow u_n = 2n$. $S_n = n(n+1)$, $S_4 = 20$, $2u_4 = 16 \\ne u_6 + u_3 = 18$."
+        },
+        {
+          "num": 5,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho dãy số $(u_n)$ là một cấp số nhân với $u_1 = 16$ và $u_3 = \\dfrac{u_2}{2}$.",
+          "statements": [
+            "1. Công bội của cấp số nhân đã cho là $q = \\dfrac{1}{2}$.",
+            "2. Tổng $4$ số hạng đầu tiên của cấp số nhân là $S_4 = 30$.",
+            "3. Tích của số hạng thứ ba và số hạng thứ tư bằng $8$, tức là $u_3 u_4 = 8$.",
+            "4. Số hạng tổng quát của dãy số được cho bởi công thức $u_n = 2^{-n+4}$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "solution": "$q = \\dfrac{1}{2}$, $S_4 = 16+8+4+2 = 30$, $u_3 u_4 = 4 \\cdot 2 = 8$, $u_n = 16\\cdot(1/2)^{n-1} = 2^{-n+5}$."
+        },
+        {
+          "num": 6,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho cấp số nhân $(u_n)$ có $u_2 = 4$ và công bội $q = 2$.",
+          "statements": [
+            "1. Số hạng đầu của cấp số nhân là $u_1 = 2$.",
+            "2. Công thức số hạng tổng quát của cấp số nhân là $u_n = 2^{n+1}$.",
+            "3. Số hạng thứ ba của cấp số nhân là $u_3 = 8$.",
+            "4. Số hạng thứ bảy của cấp số nhân là $u_7 = 124$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "solution": "$u_1 = \\dfrac{u_2}{q} = 2$, $u_n = 2^n$, $u_3 = 8$, $u_7 = 2^7 = 128$."
+        },
+        {
+          "num": 7,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 3$ và công sai $d = 5$.",
+          "statements": [
+            "1. Số hạng thứ hai của dãy số là $u_2 = 8$.",
+            "2. Công thức số hạng tổng quát là $u_n = 5n - 2$.",
+            "3. Số hạng thứ $21$ của dãy số là $130$.",
+            "4. Tổng của $u_1 + u_3 + u_5 + \\cdots + u_{99} = 12400$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "$u_{21} = 5(21) - 2 = 103$. Tổng $50$ số hạng lẻ từ $u_1=3$ đến $u_{99}=493$ là $\\dfrac{50(3+493)}{2} = 12400$."
+        },
+        {
+          "num": 8,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho dãy số $(u_n)$ có số hạng tổng quát là $u_n = \\dfrac{2n+1}{n+2}$.",
+          "statements": [
+            "1. Số hạng đầu tiên của dãy số là $1$.",
+            "2. Số hạng $u_2 = \\dfrac{5}{4}; u_3 = \\dfrac{7}{5}$.",
+            "3. Số hạng $u_4 = \\dfrac{3}{2}; u_5 = \\dfrac{11}{7}$.",
+            "4. Số $\\dfrac{167}{84}$ là số hạng thứ $252$ của dãy số $(u_n)$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "solution": "Giải $\\dfrac{2n+1}{n+2} = \\dfrac{167}{84} \\Rightarrow 168n + 84 = 167n + 334 \\Rightarrow n = 250$."
+        },
+        {
+          "num": 9,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho hai dãy số $(u_n)$ và $(v_n)$ xác định bởi $u_n = 1 + 3(n-1)$ và $v_n = 2^{n-1}$.",
+          "statements": [
+            "1. Dãy $(u_n)$ là cấp số cộng có công sai bằng $3$.",
+            "2. Tổng $n$ số hạng đầu của dãy $(u_n)$ là $S_n = \\dfrac{n(3n-1)}{2}$.",
+            "3. Dãy $(v_n)$ là dãy số bị chặn trên.",
+            "4. Dãy $(u_n - v_n)$ đạt giá trị lớn nhất tại $n = 2$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "solution": "$S_n = \\dfrac{n(1 + 3n - 2)}{2} = \\dfrac{n(3n-1)}{2}$. Dãy $(v_n)$ tăng ra $+\\infty$. Với $w_n = 3n-2-2^{n-1}$: $w_1=0, w_2=2, w_3=3, w_4=2, w_5=-3$, nên đạt GTLN tại $n=3$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-2025-ctu",
       "title": "Đề minh họa V-SAT 2025 — Môn Toán (ĐH Cần Thơ)",
       "category": "V-SAT",
