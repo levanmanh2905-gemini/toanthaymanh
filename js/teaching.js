@@ -98,6 +98,7 @@ function renderDashboard() {
       </div>
     `).join('') || '<div class="py-8 text-center text-xs text-slate-400">Chưa có bài thi nào được nộp. Hãy vào Phòng thi để bắt đầu!</div>';
   }
+  if (typeof renderPackages === 'function') renderPackages();
 }
 
 // ===== KHÓA HỌC & BÀI GIẢNG ONLINE =====

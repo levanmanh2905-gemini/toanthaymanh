@@ -161,8 +161,8 @@
           </div>
           <form id="login-form" method="post" autocomplete="on" onsubmit="return handleLoginSubmit(event)" class="space-y-4">
             <div>
-              <label for="login-email" class="block text-xs font-semibold text-emerald-100 mb-1.5">Email :</label>
-              <input id="login-email" name="username" type="email" autocomplete="username" required placeholder="ban@email.com"
+              <label for="login-email" class="block text-xs font-semibold text-emerald-100 mb-1.5">Email / Tài khoản:</label>
+              <input id="login-email" name="username" type="text" autocomplete="username" required placeholder="ban@email.com hoặc tên đăng nhập"
                 class="w-full px-4 py-3 rounded-xl border border-white/30 bg-white/15 text-white placeholder-emerald-100/60 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/60 text-sm" />
             </div>
             <div>
@@ -306,7 +306,7 @@
     <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-white/60 shadow-[0_4px_20px_-6px_rgba(15,35,66,0.1)]">
       <div class="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-3">
         <!-- Logo -->
-        <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="switchTab('docs')">
+        <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="switchTab('dashboard')">
           <img src="assets/logo.jpg" alt="Toán Thầy Mạnh" class="w-10 h-10 rounded-xl object-cover shadow-sm border border-emerald-100" />
           <div class="hidden sm:block">
             <div class="font-extrabold text-[#0f2342] text-sm tracking-tight leading-tight">TOÁN THẦY MẠNH</div>
@@ -314,10 +314,15 @@
           </div>
         </div>
 
-        <!-- MENU CHÍNH (2 MỤC GỌN: TÀI LIỆU & LUYỆN ĐỀ + DROPDOWN QUẢN TRỊ) -->
+        <!-- MENU CHÍNH (GÓI HỌC, TÀI LIỆU & LUYỆN ĐỀ + DROPDOWN QUẢN TRỊ) -->
         <nav class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/60">
+          <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard"
+            class="side-nav flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-medium text-slate-600 hover:text-[#0f2342] transition shrink-0 sidebar-item-active">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Gói học</span>
+          </button>
           <button type="button" onclick="switchTab('docs')" data-nav="docs"
-            class="side-nav flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs md:text-sm font-medium text-slate-600 hover:text-[#0f2342] transition shrink-0 sidebar-item-active">
+            class="side-nav flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-medium text-slate-600 hover:text-[#0f2342] transition shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             <span>Tài liệu</span>
           </button>
@@ -391,6 +396,18 @@
               <button type="button" onclick="switchTab('courses')" class="px-4 py-2.5 rounded-xl bg-[#2e7d5b] hover:bg-[#246649] text-white text-sm font-semibold shadow-sm transition">🎓 Vào khóa học</button>
               <button type="button" onclick="switchTab('exams')" class="px-4 py-2.5 rounded-xl bg-white text-[#0f2342] hover:bg-slate-100 text-sm font-semibold shadow-sm transition">🖥 Làm đề thi ngay</button>
             </div>
+          </div>
+
+          <!-- GÓI HỌC & LUYỆN THI CỦA BẠN -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-[#0f2342] text-lg">Gói Tài liệu &amp; Luyện đề của bạn</h3>
+                <p class="text-xs text-slate-500">Các gói đã được kích hoạt sẽ mở khóa toàn bộ tài liệu và phòng thi tương ứng.</p>
+              </div>
+              <span id="packages-owned-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#1f6f54] border border-emerald-200"></span>
+            </div>
+            <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -945,32 +962,56 @@
 
         <!-- ===== TAB: TÀI KHOẢN HỌC SINH (ADMIN) ===== -->
         <section id="tab-students" class="hidden space-y-5">
-          <div>
-            <h2 class="text-2xl font-extrabold text-[#0f2342]">Quản lý tài khoản học sinh</h2>
-            <p class="text-sm text-slate-600 mt-1">Thầy cấp Email &amp; Mật khẩu trực tiếp cho học sinh tại đây.</p>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-[#0f2342]">Quản lý tài khoản học sinh</h2>
+              <p class="text-sm text-slate-600 mt-1">Thầy cấp tài khoản, mật khẩu và bật/tắt gói mở khóa (Tài liệu, THPT, V-SAT, ĐGNL) cho từng học sinh.</p>
+            </div>
+            <button type="button" onclick="exportSiteDataJs()" class="px-4 py-2.5 rounded-xl bg-[#0f2342] hover:bg-[#1a3561] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              ⬇ Đồng bộ tài khoản (Xuất site-data.js)
+            </button>
           </div>
-          <form onsubmit="return addStudent(event)" class="bg-white rounded-2xl border border-slate-200 p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end shadow-sm">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Họ tên học sinh</label>
-              <input id="stu-name" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed">
+            <strong>Lưu ý đồng bộ:</strong> Tài khoản tạo mới chỉ lưu trên trình duyệt hiện tại. Sau khi tạo hoặc sửa gói cho học sinh, thầy bấm <strong>"Xuất site-data.js"</strong>, chép đè vào thư mục <code>js/site-data.js</code> rồi Push lên GitHub để học sinh đăng nhập được trên mọi máy/điện thoại.
+          </div>
+          <form onsubmit="return addStudent(event)" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Họ tên học sinh</label>
+                <input id="stu-name" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Email / Tên đăng nhập</label>
+                <input id="stu-email" type="text" required placeholder="hocsinh@gmail.com hoặc hs01" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu cấp</label>
+                <input id="stu-pass" required placeholder="123456" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Thời hạn gói (tuỳ chọn)</label>
+                <input id="stu-expiry" placeholder="VD: 26/12/2026 - 30/06/2027" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Email đăng nhập</label>
-              <input id="stu-email" type="email" required placeholder="hocsinh@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-700">
+                <span class="text-slate-500">Mở khóa gói:</span>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" name="stu-pkg" value="pkg-docs" checked class="accent-[#1f6f54]" /> Tài liệu Toán</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" name="stu-pkg" value="pkg-thpt" checked class="accent-[#1f6f54]" /> Luyện đề THPT</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" name="stu-pkg" value="pkg-vsat" class="accent-[#1f6f54]" /> Luyện đề V-SAT</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200"><input type="checkbox" name="stu-pkg" value="pkg-vact" class="accent-[#1f6f54]" /> Luyện đề ĐGNL</label>
+              </div>
+              <button type="submit" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold shrink-0">+ Cấp tài khoản</button>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu cấp</label>
-              <input id="stu-pass" required placeholder="123456" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold">+ Cấp tài khoản</button>
           </form>
           <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
             <table class="w-full text-sm text-left">
               <thead class="bg-emerald-50 text-[#0f2342] text-xs uppercase">
                 <tr>
                   <th class="px-4 py-3">Họ tên</th>
-                  <th class="px-4 py-3">Email</th>
+                  <th class="px-4 py-3">Tài khoản</th>
                   <th class="px-4 py-3">Mật khẩu</th>
+                  <th class="px-4 py-3">Gói đã mở (bấm để bật/tắt)</th>
                   <th class="px-4 py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
@@ -1109,7 +1150,44 @@
               <div id="set-ai-test-msg" class="text-xs text-slate-500 hidden"></div>
             </div>
 
-            <!-- 6. Sao lưu & Khôi phục -->
+            <!-- 6. Cấu hình giá & thời hạn các gói học -->
+            <div class="glass-card rounded-2xl p-5 space-y-3 md:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-[#0f2342] text-base">💳 Mức giá &amp; Thời hạn gói học</h3>
+                  <p class="text-xs text-slate-500">Chỉnh mức giá, thời hạn hiển thị hoặc tạm ẩn mức giá trên thẻ gói chưa sở hữu.</p>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#0f2342] cursor-pointer bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                  <input id="set-pkg-show-price" type="checkbox" checked class="accent-[#1f6f54] w-4 h-4" />
+                  <span>Hiển thị mức giá công khai</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="font-bold text-[#0f2342]">Kho Tài liệu Toán</div>
+                  <input id="set-pkg-price-docs" placeholder="Giá (VD: 299.000đ)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white" />
+                  <input id="set-pkg-dur-docs" placeholder="Thời hạn (VD: 12 tháng)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white" />
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="font-bold text-[#0f2342]">Luyện đề THPT</div>
+                  <input id="set-pkg-price-thpt" placeholder="Giá (VD: 490.000đ)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white" />
+                  <input id="set-pkg-dur-thpt" placeholder="Thời hạn (VD: đến kỳ thi THPT)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white" />
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="font-bold text-[#0f2342]">Luyện đề V-SAT</div>
+                  <input id="set-pkg-price-vsat" placeholder="Giá (VD: 590.000đ)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white" />
+                  <input id="set-pkg-dur-vsat" placeholder="Thời hạn (VD: 6 tháng)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white" />
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="font-bold text-[#0f2342]">Luyện đề ĐGNL (V-ACT)</div>
+                  <input id="set-pkg-price-vact" placeholder="Giá (VD: 590.000đ)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white" />
+                  <input id="set-pkg-dur-vact" placeholder="Thời hạn (VD: 6 tháng)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white" />
+                </div>
+              </div>
+              <button type="button" onclick="savePackagePricingSetting()" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">Lưu mức giá gói học</button>
+            </div>
+
+            <!-- 7. Sao lưu & Khôi phục -->
             <div class="glass-card rounded-2xl p-5 space-y-3 md:col-span-2">
               <h3 class="font-bold text-[#0f2342] text-base">💾 Sao lưu &amp; Khôi phục dữ liệu</h3>
               <p class="text-xs text-slate-500">Xuất toàn bộ đề thi, tài liệu, tài khoản học sinh và bảng điểm ra file JSON để dự phòng.</p>
@@ -1127,6 +1205,45 @@
         </section>
 
       </main>
+    </div>
+  </div>
+
+  <!-- MODAL ĐĂNG KÝ / MỞ KHÓA GÓI -->
+  <div id="package-register-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Chưa sở hữu gói</span>
+          <h3 id="pkg-reg-title" class="text-lg font-extrabold text-[#0f2342] mt-1.5">Đăng ký gói học</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('package-register-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      </div>
+      <p id="pkg-reg-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5 text-sm">
+        <div class="font-bold text-[#0f2342]">Liên hệ Thầy Lê Văn Mạnh để mở khóa:</div>
+        <div class="text-slate-700">Zalo / SĐT: <strong class="text-[#1f6f54]">0916 447 978</strong></div>
+        <div class="text-xs text-slate-500">Cung cấp tài khoản (<span id="pkg-reg-user" class="font-semibold text-[#0f2342]"></span>) để thầy kích hoạt gói ngay.</div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="document.getElementById('package-register-modal').classList.add('hidden')" class="px-5 py-2.5 rounded-xl bg-[#0e3a32] hover:bg-[#145247] text-white text-sm font-bold transition">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CẢNH BÁO GIÁM SÁT (KHÔNG GÂY BLUR TRÌNH DUYỆT) -->
+  <div id="proctor-warning-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border-2 border-amber-300">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">⚠️</div>
+        <div>
+          <h3 id="proctor-warn-title" class="text-base font-extrabold text-[#0f2342]">Cảnh báo giám sát</h3>
+          <p id="proctor-warn-count" class="text-xs font-bold text-amber-700 mt-0.5"></p>
+        </div>
+      </div>
+      <p id="proctor-warn-msg" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeProctorWarningModal()" class="px-5 py-2.5 rounded-xl bg-[#0f2342] hover:bg-[#1a3561] text-white text-sm font-bold transition">Tiếp tục làm bài</button>
+      </div>
     </div>
   </div>
 
@@ -1402,6 +1519,9 @@
     out = out.replace(/<svg[\s\S]*?<\/svg>/gi, svgBlock =>
       svgBlock.replace(/(<text[^>]*>)([\s\S]*?)(<\/text>)/gi, (_, open, txt, close) => open + cleanSvgLabel(txt) + close)
     );
+    out = out.replace(/\\textbf\{([^{}]*)\}/g, '<strong>$1</strong>')
+             .replace(/\\(?:textit|emph)\{([^{}]*)\}/g, '<em>$1</em>')
+             .replace(/\\underline\{([^{}]*)\}/g, '<u>$1</u>');
     return out;
   }
 
@@ -1420,14 +1540,14 @@
   function handleLoginSubmit(ev) {
     ev.preventDefault();
     const email = document.getElementById('login-email').value.trim().toLowerCase();
-    const pass = document.getElementById('login-password').value;
+    const pass = document.getElementById('login-password').value.trim();
     const err = document.getElementById('login-error');
     err.classList.add('hidden');
 
     const effectiveAdminPass = localStorage.getItem('ttm_admin_pass') || ADMIN_PASS;
     if (email === ADMIN_EMAIL && pass === effectiveAdminPass) {
       const siteCfg = loadJson('ttm_site_cfg', { title: 'TOÁN THẦY MẠNH', teacher: 'Thầy Lê Văn Mạnh', phone: '0916 447 978' });
-      currentUser = { name: siteCfg.teacher || 'Thầy Lê Văn Mạnh', email, role: 'admin', roleLabel: 'Giáo viên (Admin)', initials: 'TM' };
+      currentUser = { name: siteCfg.teacher || 'Thầy Lê Văn Mạnh', email, role: 'admin', roleLabel: 'Giáo viên (Admin)', initials: 'TM', packages: ['pkg-docs', 'pkg-thpt', 'pkg-vsat', 'pkg-vact'] };
       enterApp();
       return false;
     }
@@ -1435,16 +1555,28 @@
       ? window.TTM_PUBLISHED_DATA.students
       : [];
     const localStudents = loadJson('ttm_students', []);
-    const students = [...publishedStudents, ...localStudents];
-    const found = students.find(s => (s.email || '').trim().toLowerCase() === email && String(s.pass || '') === pass);
+    const stuMap = new Map();
+    publishedStudents.forEach(s => { if (s && s.email) stuMap.set(s.email.trim().toLowerCase(), s); });
+    localStudents.forEach(s => { if (s && s.email) stuMap.set(s.email.trim().toLowerCase(), s); });
+    const students = Array.from(stuMap.values());
+    const found = students.find(s => (s.email || '').trim().toLowerCase() === email && String(s.pass || '').trim() === pass);
     if (found) {
-      const parts = found.name.trim().split(' ');
+      const parts = (found.name || 'HS').trim().split(' ');
       const init = parts[parts.length - 1].slice(0, 2).toUpperCase();
-      currentUser = { name: found.name, email: found.email, role: 'student', roleLabel: 'Học sinh', initials: init };
+      currentUser = {
+        name: found.name,
+        email: found.email,
+        role: 'student',
+        roleLabel: 'Học sinh',
+        initials: init,
+        packages: Array.isArray(found.packages) ? found.packages : [],
+        expiry: found.expiry || ''
+      };
+      try { localStorage.setItem('ttm_active_tab', 'dashboard'); } catch (_) {}
       enterApp();
       return false;
     }
-    err.textContent = 'Email hoặc mật khẩu không đúng (hoặc tài khoản mới tạo chưa được đồng bộ lên GitHub).';
+    err.textContent = 'Tài khoản hoặc mật khẩu không đúng. Nếu tài khoản vừa tạo trên máy khác, thầy cần xuất site-data.js và cập nhật lên GitHub.';
     err.classList.remove('hidden');
     return false;
   }
@@ -1500,8 +1632,9 @@
     renderSchedule();
     renderManageTeaching();
     renderDashboard();
+    if (typeof renderPackages === 'function') renderPackages();
     applyBgTheme();
-    const lastTab = localStorage.getItem('ttm_active_tab') || 'docs';
+    const lastTab = localStorage.getItem('ttm_active_tab') || 'dashboard';
     switchTab(lastTab === 'exam-room' ? 'exams' : lastTab);
   }
 
@@ -1537,6 +1670,179 @@
       case 'V-ACT': return 'bg-teal-50 text-teal-700 border-teal-200';
       default: return 'bg-slate-100 text-slate-700 border-slate-200';
     }
+  }
+
+  // ===== HỆ THỐNG GÓI TÀI LIỆU & LUYỆN ĐỀ =====
+  const STUDY_PACKAGES = [
+    {
+      id: 'pkg-docs',
+      shortName: 'Tài liệu',
+      title: 'Kho Tài liệu Toán THPT',
+      desc: 'Trọn bộ chuyên đề Toán 10, 11, 12, công thức giải nhanh, đề cương ôn tập & file PDF chất lượng cao.',
+      price: '299.000đ',
+      duration: '12 tháng',
+      tab: 'docs',
+      cat: 'ALL',
+      bannerBg: 'from-sky-600 via-blue-700 to-indigo-800',
+      tag: 'TÀI LIỆU'
+    },
+    {
+      id: 'pkg-thpt',
+      shortName: 'THPT',
+      title: 'Luyện đề THPT Quốc Gia',
+      desc: 'Hệ thống đề thi thử chuẩn cấu trúc 2026 (Trắc nghiệm, Đúng/Sai, Trả lời ngắn), chấm điểm & lời giải chi tiết.',
+      price: '490.000đ',
+      duration: 'đến kỳ thi THPT',
+      tab: 'exams',
+      cat: 'THPT',
+      bannerBg: 'from-emerald-600 via-teal-700 to-slate-900',
+      tag: 'THPT 2026'
+    },
+    {
+      id: 'pkg-vsat',
+      shortName: 'V-SAT',
+      title: 'Luyện đề V-SAT (150đ)',
+      desc: 'Luyện thi đánh giá đầu vào Đại học trên máy tính với đủ 4 dạng câu hỏi đặc trưng V-SAT và bấm giờ thực chiến.',
+      price: '590.000đ',
+      duration: '6 tháng',
+      tab: 'exams',
+      cat: 'V-SAT',
+      bannerBg: 'from-rose-600 via-red-700 to-slate-900',
+      tag: 'V-SAT'
+    },
+    {
+      id: 'pkg-vact',
+      shortName: 'ĐGNL',
+      title: 'Luyện đề ĐGNL (V-ACT)',
+      desc: 'Rèn tư duy Toán học ĐHQG-HCM: Đọc hiểu dữ liệu bảng biểu, bài toán thực tế, tài chính và tối ưu.',
+      price: '590.000đ',
+      duration: '6 tháng',
+      tab: 'exams',
+      cat: 'V-ACT',
+      bannerBg: 'from-amber-500 via-orange-600 to-rose-700',
+      tag: 'ĐGNL V-ACT'
+    }
+  ];
+
+  function hasPackage(pkgId) {
+    if (!pkgId) return true;
+    if (!currentUser) return false;
+    if (currentUser.role === 'admin') return true;
+    const pkgs = Array.isArray(currentUser.packages) ? currentUser.packages : [];
+    return pkgs.includes(pkgId);
+  }
+
+  function getRequiredPackageForExam(ex) {
+    if (!ex) return null;
+    if (ex.category === 'THPT') return 'pkg-thpt';
+    if (ex.category === 'V-SAT') return 'pkg-vsat';
+    if (ex.category === 'V-ACT') return 'pkg-vact';
+    return null;
+  }
+
+  function getPackageStats(pkg) {
+    if (pkg.tab === 'docs') {
+      const docs = loadJson('ttm_docs', (window.TTM_PUBLISHED_DATA && window.TTM_PUBLISHED_DATA.docs) || DEFAULT_DOCS);
+      return { done: docs.length, total: docs.length, pct: docs.length ? 100 : 0, unit: 'tài liệu' };
+    }
+    const allExams = getExams().filter(e => pkg.cat === 'ALL' || e.category === pkg.cat);
+    const total = allExams.length;
+    const done = allExams.filter(e => getUserExamHistory(e.id).length > 0).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    return { done, total, pct, unit: 'đề' };
+  }
+
+  function openPackageTarget(pkgId) {
+    const pkg = STUDY_PACKAGES.find(p => p.id === pkgId);
+    if (!pkg) return;
+    currentCatFilter = pkg.cat || 'ALL';
+    switchTab(pkg.tab);
+  }
+
+  function openPackageRegisterModal(pkgId) {
+    const pkg = STUDY_PACKAGES.find(p => p.id === pkgId) || STUDY_PACKAGES[0];
+    document.getElementById('pkg-reg-title').textContent = `Đăng ký: ${pkg.title}`;
+    document.getElementById('pkg-reg-desc').textContent = pkg.desc;
+    document.getElementById('pkg-reg-user').textContent = currentUser ? currentUser.email : 'Chưa đăng nhập';
+    document.getElementById('package-register-modal').classList.remove('hidden');
+  }
+
+  function getPackagePricingConfig() {
+    return loadJson('ttm_pkg_pricing', {
+      showPrice: true,
+      items: {
+        'pkg-docs': { price: '299.000đ', duration: '12 tháng' },
+        'pkg-thpt': { price: '490.000đ', duration: 'đến kỳ thi THPT' },
+        'pkg-vsat': { price: '590.000đ', duration: '6 tháng' },
+        'pkg-vact': { price: '590.000đ', duration: '6 tháng' }
+      }
+    });
+  }
+
+  function renderPackages() {
+    const grid = document.getElementById('packages-grid');
+    if (!grid) return;
+    const pricingCfg = getPackagePricingConfig();
+    const showPrice = pricingCfg.showPrice !== false;
+    const ownedCount = STUDY_PACKAGES.filter(p => hasPackage(p.id)).length;
+    const badge = document.getElementById('packages-owned-badge');
+    if (badge) badge.textContent = `Đã mở: ${ownedCount}/${STUDY_PACKAGES.length} gói`;
+
+    grid.innerHTML = STUDY_PACKAGES.map(pkg => {
+      const owned = hasPackage(pkg.id);
+      const st = getPackageStats(pkg);
+      const customP = (pricingCfg.items && pricingCfg.items[pkg.id]) || {};
+      const dispPrice = customP.price || pkg.price;
+      const dispDur = customP.duration || pkg.duration;
+      if (owned) {
+        const expText = (currentUser && currentUser.expiry) ? currentUser.expiry : 'Đã kích hoạt';
+        return `
+        <div class="rounded-3xl bg-gradient-to-b from-[#113d35] to-[#08241f] text-white p-6 flex flex-col justify-between gap-6 shadow-lg min-h-[290px]">
+          <div class="space-y-2.5 pt-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/15 text-emerald-200">${pkg.tag}</span>
+            <h4 class="font-extrabold text-lg leading-snug">${pkg.title}</h4>
+            <div class="flex items-center gap-1.5 text-xs text-emerald-100/80">
+              <span>📅</span>
+              <span>${expText}</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-end text-xs font-bold text-emerald-100/90">${st.done}/${st.total} ${st.unit} · ${st.pct}%</div>
+              <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+                <div class="h-full bg-emerald-400 rounded-full transition-all" style="width:${st.pct}%"></div>
+              </div>
+            </div>
+            <button type="button" onclick="openPackageTarget('${pkg.id}')" class="w-full py-2.5 rounded-full bg-white hover:bg-emerald-50 text-[#0e3a32] text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+              <span>▶</span><span>Tiếp tục học</span>
+            </button>
+          </div>
+        </div>`;
+      }
+      return `
+      <div class="rounded-3xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition min-h-[290px]">
+        <div>
+          <div class="h-28 bg-gradient-to-br ${pkg.bannerBg} p-4 flex flex-col justify-between text-white">
+            <span class="self-start px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/20 backdrop-blur-sm">${pkg.tag}</span>
+            <div class="font-extrabold text-base leading-tight drop-shadow-sm">${pkg.title}</div>
+          </div>
+          <div class="p-4 space-y-2.5">
+            <div class="font-bold text-sm text-[#0f2342]">${pkg.title}</div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">🔒 Chưa sở hữu</span>
+            <p class="text-xs text-slate-500 leading-relaxed line-clamp-3">${pkg.desc}</p>
+          </div>
+        </div>
+        <div class="px-4 pb-4 pt-1 space-y-3">
+          ${showPrice ? `<div class="flex items-baseline gap-1.5">
+            <span class="text-lg font-extrabold text-[#0f2342]">${dispPrice}</span>
+            <span class="text-xs text-slate-400">/ ${dispDur}</span>
+          </div>` : ''}
+          <button type="button" onclick="openPackageRegisterModal('${pkg.id}')" class="w-full py-2.5 rounded-full bg-[#0e3a32] hover:bg-[#165247] text-white text-sm font-bold transition">
+            Đăng ký
+          </button>
+        </div>
+      </div>`;
+    }).join('');
   }
 
   function renderCategoryPills(containerId, items, catKey) {
@@ -1650,10 +1956,14 @@
       const maxAtt = Number(ex.maxAttempts) || 0;
       const attLeft = isAdmin || maxAtt === 0 || hist.length < maxAtt;
       const avail = getExamAvailability(ex);
-      const canStart = isAdmin || (attLeft && avail.status === 'open');
+      const reqPkg = getRequiredPackageForExam(ex);
+      const pkgOwned = hasPackage(reqPkg);
+      const canStart = isAdmin || (pkgOwned && attLeft && avail.status === 'open');
       const latest = hist[0];
       let statusBadge = '';
-      if (hist.length > 0) {
+      if (!pkgOwned) {
+        statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">🔒 Chưa sở hữu gói</span>`;
+      } else if (hist.length > 0) {
         statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-[#1f6f54] border border-emerald-200">✓ Đã làm · ${latest.score}</span>`;
       } else if (avail.status === 'upcoming') {
         statusBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">⏳ Chưa mở</span>`;
@@ -1687,10 +1997,12 @@
           </div>
         </div>
         <div class="flex items-center gap-2 pt-1">
-          ${hist.length > 0 ? `<button type="button" onclick="reviewExamAttempt(${latest._idx})" class="flex-1 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#1f6f54] text-xs font-bold transition">Xem lại bài</button>` : ''}
-          ${canStart
-            ? `<button type="button" onclick="startExam('${ex.id}')" class="flex-1 btn-primary py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm">${hist.length > 0 ? 'Làm lại →' : 'Bắt đầu làm bài →'}</button>`
-            : `<span class="flex-1 text-center py-2.5 rounded-xl bg-slate-100 text-slate-400 text-xs font-semibold">${blockedLabel}</span>`}
+          ${hist.length > 0 && pkgOwned ? `<button type="button" onclick="reviewExamAttempt(${latest._idx})" class="flex-1 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#1f6f54] text-xs font-bold transition">Xem lại bài</button>` : ''}
+          ${!pkgOwned
+            ? `<button type="button" onclick="openPackageRegisterModal('${reqPkg}')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">🔒 Đăng ký mở khóa</button>`
+            : (canStart
+              ? `<button type="button" onclick="startExam('${ex.id}')" class="flex-1 btn-primary py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm">${hist.length > 0 ? 'Làm lại →' : 'Bắt đầu làm bài →'}</button>`
+              : `<span class="flex-1 text-center py-2.5 rounded-xl bg-slate-100 text-slate-400 text-xs font-semibold">${blockedLabel}</span>`)}
         </div>
       </div>`;
     }).join('') || '<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Không có đề thi nào trong mục này.</div>';
@@ -1702,6 +2014,11 @@
     const targetExam = getExams().find(e => e.id === id);
     if (!targetExam) return;
     const isAdmin = currentUser && currentUser.role === 'admin';
+    const reqPkg = getRequiredPackageForExam(targetExam);
+    if (!isAdmin && !hasPackage(reqPkg)) {
+      openPackageRegisterModal(reqPkg);
+      return;
+    }
     const avail = getExamAvailability(targetExam);
     if (!isAdmin && avail.status === 'upcoming') {
       alert(`Đề thi này chưa đến giờ mở. Thời gian mở đề: ${avail.openText}.`);
@@ -1758,6 +2075,7 @@
     startProctoring();
     renderCurrentQuestion();
     renderMatrix();
+    precompileExamTikz(activeExam);
     clearInterval(timerInterval);
     updateTimerDisplay();
     timerInterval = setInterval(() => {
@@ -1782,9 +2100,11 @@
   let proctorActive = false;
   let lastViolationAt = 0;
   let enteredFullscreen = false;
+  let proctorGraceUntil = 0;
+  let proctorModalOpen = false;
 
   function getProctorConfig() {
-    return loadJson('ttm_proctor_cfg', { enabled: true, max: 3 });
+    return loadJson('ttm_proctor_cfg', { enabled: true, blockCopy: true, max: 3 });
   }
 
   function isProctoredSession() {
@@ -1815,7 +2135,9 @@
     examViolations = 0;
     lastViolationAt = 0;
     enteredFullscreen = false;
+    proctorModalOpen = false;
     proctorActive = cfg.enabled !== false && !(currentUser && currentUser.role === 'admin');
+    proctorGraceUntil = Date.now() + 1800;
     updateProctorBadge();
     if (proctorActive && document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen().then(() => { enteredFullscreen = true; }).catch(() => {});
@@ -1825,23 +2147,47 @@
   function stopProctoring() {
     proctorActive = false;
     enteredFullscreen = false;
+    proctorModalOpen = false;
+    document.getElementById('proctor-warning-modal')?.classList.add('hidden');
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
   }
 
+  function closeProctorWarningModal() {
+    proctorModalOpen = false;
+    proctorGraceUntil = Date.now() + 800;
+    document.getElementById('proctor-warning-modal')?.classList.add('hidden');
+    if (isProctoredSession() && !document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().then(() => { enteredFullscreen = true; }).catch(() => {});
+    }
+  }
+
   function recordExamViolation(reason) {
-    if (!isProctoredSession()) return;
+    if (!isProctoredSession() || proctorModalOpen) return;
     const now = Date.now();
-    if (now - lastViolationAt < 1500) return;
+    if (now < proctorGraceUntil || now - lastViolationAt < 2500) return;
     lastViolationAt = now;
     examViolations++;
     updateProctorBadge();
     if (examViolations >= MAX_EXAM_VIOLATIONS) {
       submitExam(true, `Hệ thống tự động thu bài do vi phạm giám sát ${MAX_EXAM_VIOLATIONS}/${MAX_EXAM_VIOLATIONS} lần (${reason}).`);
-      alert(`⛔ Bạn đã vi phạm quy chế thi ${MAX_EXAM_VIOLATIONS}/${MAX_EXAM_VIOLATIONS} lần (${reason}). Hệ thống đã tự động nộp bài!`);
+      const m = document.getElementById('proctor-warning-modal');
+      if (m) {
+        document.getElementById('proctor-warn-title').textContent = '⛔ Đã tự động nộp bài';
+        document.getElementById('proctor-warn-count').textContent = `Vi phạm ${MAX_EXAM_VIOLATIONS}/${MAX_EXAM_VIOLATIONS} lần`;
+        document.getElementById('proctor-warn-msg').textContent = `Bạn đã vi phạm quy chế thi (${reason}). Hệ thống đã tự động thu và chấm bài làm của bạn.`;
+        m.classList.remove('hidden');
+      }
     } else {
-      alert(`⚠️ CẢNH BÁO GIÁM SÁT (${examViolations}/${MAX_EXAM_VIOLATIONS}): ${reason}.\n\nKhông chuyển tab, thoát toàn màn hình hoặc rời cửa sổ thi. Đủ ${MAX_EXAM_VIOLATIONS} lần hệ thống sẽ tự động thu bài!`);
+      proctorModalOpen = true;
+      const m = document.getElementById('proctor-warning-modal');
+      if (m) {
+        document.getElementById('proctor-warn-title').textContent = '⚠️ Cảnh báo giám sát thi';
+        document.getElementById('proctor-warn-count').textContent = `Lần vi phạm: ${examViolations}/${MAX_EXAM_VIOLATIONS} · ${reason}`;
+        document.getElementById('proctor-warn-msg').textContent = `Vui lòng không chuyển tab, thoát toàn màn hình hoặc rời cửa sổ thi. Đủ ${MAX_EXAM_VIOLATIONS} lần hệ thống sẽ tự động thu bài!`;
+        m.classList.remove('hidden');
+      }
     }
   }
 
@@ -1862,13 +2208,13 @@
     }
   });
   document.addEventListener('contextmenu', (e) => {
-    if (isProctoredSession()) e.preventDefault();
+    if (isProctoredSession() && getProctorConfig().blockCopy !== false) e.preventDefault();
   });
   document.addEventListener('copy', (e) => {
-    if (isProctoredSession()) e.preventDefault();
+    if (isProctoredSession() && getProctorConfig().blockCopy !== false) e.preventDefault();
   });
   document.addEventListener('keydown', (e) => {
-    if (!isProctoredSession()) return;
+    if (!isProctoredSession() || getProctorConfig().blockCopy === false) return;
     const k = e.key.toUpperCase();
     if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(k)) || (e.ctrlKey && ['U', 'C'].includes(k))) {
       e.preventDefault();
@@ -1919,6 +2265,27 @@
     if (pBar) pBar.style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
   }
 
+  function isQuestionCorrect(q, ua) {
+    if (!q) return false;
+    if (q.type === 'mcq') return ua === q.answer;
+    if (q.type === 'tf') {
+      if (!Array.isArray(ua) || !Array.isArray(q.answer)) return false;
+      for (let i = 0; i < 4; i++) if (ua[i] !== q.answer[i]) return false;
+      return true;
+    }
+    if (q.type === 'match') {
+      if (!Array.isArray(ua) || !Array.isArray(q.answer)) return false;
+      for (let i = 0; i < 4; i++) if (ua[i] !== q.answer[i]) return false;
+      return true;
+    }
+    if (q.type === 'short') {
+      const expected = String(q.answer ?? '').trim().replace(',', '.');
+      const actual = String(ua ?? '').trim().replace(',', '.');
+      return expected !== '' && actual !== '' && actual === expected;
+    }
+    return false;
+  }
+
   function renderMatrix() {
     if (!activeExam) return;
     const total = activeExam.questions.length;
@@ -1941,16 +2308,36 @@
       <div>
         <div class="text-[11px] font-bold uppercase tracking-wider text-[#1f6f54] mb-2">${g.part}</div>
         <div class="grid grid-cols-5 gap-2">
-          ${g.items.map(({ i, ans, localNum }) => {
+          ${g.items.map(({ q, i, ans, localNum }) => {
             let cls = 'q-btn-empty';
-            if (i === currentQIndex) cls = 'q-btn-active';
-            else if (flaggedQs[i]) cls = 'q-btn-flag';
-            else if (ans) cls = 'q-btn-done';
+            if (examSubmitted) {
+              if (!ans) cls = 'bg-amber-400 text-white border border-amber-500';
+              else if (isQuestionCorrect(q, userAnswers[i])) cls = 'bg-[#1f6f54] text-white';
+              else cls = 'bg-rose-500 text-white';
+              if (i === currentQIndex) cls += ' ring-2 ring-[#0f2342] ring-offset-1';
+            } else {
+              if (i === currentQIndex) cls = 'q-btn-active';
+              else if (flaggedQs[i]) cls = 'q-btn-flag';
+              else if (ans) cls = 'q-btn-done';
+            }
             return `<button type="button" onclick="jumpToQuestion(${i})" class="h-9 rounded-xl text-xs font-bold transition ${cls}">${localNum}</button>`;
           }).join('')}
         </div>
       </div>
     `).join('');
+
+    const legendEl = document.getElementById('q-matrix-legend');
+    if (legendEl && !legendEl.classList.contains('hidden')) {
+      legendEl.innerHTML = examSubmitted
+        ? `<div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-[#1f6f54] inline-block"></span> Làm đúng</div>
+           <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Làm sai</div>
+           <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Chưa làm</div>
+           <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded border-2 border-[#0f2342] inline-block"></span> Đang chọn</div>`
+        : `<div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-[#2e7d5b] inline-block"></span> Đã làm</div>
+           <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</div>
+           <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Đánh dấu</div>
+           <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded border-2 border-[#0f2342] inline-block"></span> Đang chọn</div>`;
+    }
 
     const pdfSheet = document.getElementById('exam-pdf-sheet');
     if (pdfSheet && !pdfSheet.classList.contains('hidden')) {
@@ -2031,6 +2418,134 @@
     if (pBar) pBar.style.width = total ? `${Math.round((doneCount / total) * 100)}%` : '0%';
   }
 
+  const _tikzSvgCache = new Map();
+  const _tikzPending = new Map();
+
+  function getTikzCacheKey(code) {
+    let h = 5381;
+    for (let i = 0; i < code.length; i++) h = ((h << 5) + h) ^ code.charCodeAt(i);
+    return 'ttm_tikz3_' + (h >>> 0).toString(36);
+  }
+
+  function loadCachedTikzSvg(code) {
+    if (_tikzSvgCache.has(code)) return _tikzSvgCache.get(code);
+    try {
+      const s = sessionStorage.getItem(getTikzCacheKey(code));
+      if (s) { _tikzSvgCache.set(code, s); return s; }
+    } catch (_) {}
+    return null;
+  }
+
+  function saveCachedTikzSvg(code, svgHtml) {
+    _tikzSvgCache.set(code, svgHtml);
+    try { sessionStorage.setItem(getTikzCacheKey(code), svgHtml); } catch (_) {}
+  }
+
+  function normalizeTikzSvg(svgEl) {
+    try {
+      const hasVb = !!svgEl.getAttribute('viewBox');
+      if (!hasVb) {
+        const bbox = svgEl.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          const pad = 8;
+          svgEl.setAttribute('viewBox', `${bbox.x - pad} ${bbox.y - pad} ${bbox.width + pad * 2} ${bbox.height + pad * 2}`);
+        }
+      }
+      svgEl.removeAttribute('width');
+      svgEl.removeAttribute('height');
+      svgEl.style.cssText = 'width:auto;max-width:100%;max-height:280px;height:auto;display:block;margin:0 auto;overflow:hidden;position:static;';
+      return svgEl.outerHTML;
+    } catch (_) {}
+    svgEl.style.cssText = 'max-width:100%;max-height:280px;height:auto;display:block;margin:0 auto;overflow:hidden;position:static;';
+    return svgEl.outerHTML;
+  }
+
+  function compileTikzToSvg(tikzCode) {
+    const cached = loadCachedTikzSvg(tikzCode);
+    if (cached) return Promise.resolve(cached);
+    if (_tikzPending.has(tikzCode)) return _tikzPending.get(tikzCode);
+
+    const p = new Promise(resolve => {
+      const ifr = document.createElement('iframe');
+      ifr.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:900px;height:700px;border:0;opacity:0;pointer-events:none;';
+      ifr.srcdoc = '<!DOCTYPE html><html><head><link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css"><script src="https://tikzjax.com/v1/tikzjax.js"><' + '/script><style>body{margin:0;padding:12px;background:transparent;}</style></head><body><script type="text/tikz">' + tikzCode + '<' + '/script></body></html>';
+      document.body.appendChild(ifr);
+
+      let elapsed = 0;
+      const timer = setInterval(() => {
+        elapsed += 120;
+        try {
+          const doc = ifr.contentDocument;
+          const svg = doc && doc.querySelector('svg');
+          if (svg) {
+            clearInterval(timer);
+            const html = normalizeTikzSvg(svg);
+            saveCachedTikzSvg(tikzCode, html);
+            ifr.remove();
+            _tikzPending.delete(tikzCode);
+            resolve(html);
+            return;
+          }
+        } catch (_) {}
+        if (elapsed >= 18000) {
+          clearInterval(timer);
+          ifr.remove();
+          _tikzPending.delete(tikzCode);
+          resolve(null);
+        }
+      }, 120);
+    });
+    _tikzPending.set(tikzCode, p);
+    return p;
+  }
+
+  function renderTikzContainers(containerEl) {
+    if (!containerEl) return;
+    containerEl.querySelectorAll('script[type="text/tikz"]').forEach(oldSc => {
+      const tikzCode = oldSc.textContent || '';
+      const wrap = document.createElement('div');
+      wrap.className = 'my-3 flex justify-center items-center w-full overflow-x-auto';
+
+      const cached = loadCachedTikzSvg(tikzCode);
+      if (cached) {
+        wrap.innerHTML = cached;
+        oldSc.replaceWith(wrap);
+        return;
+      }
+
+      wrap.innerHTML = '<div class="px-4 py-6 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-500 flex items-center gap-2"><span class="inline-block w-3.5 h-3.5 border-2 border-[#1f6f54] border-t-transparent rounded-full animate-spin"></span><span>Đang dựng hình minh họa...</span></div>';
+      oldSc.replaceWith(wrap);
+
+      compileTikzToSvg(tikzCode).then(svgHtml => {
+        if (!wrap.isConnected) return;
+        if (svgHtml) {
+          wrap.innerHTML = svgHtml;
+        } else {
+          wrap.innerHTML = '<div class="text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-lg border border-amber-200">Không thể tải hình vẽ TikZ (vui lòng kiểm tra kết nối mạng).</div>';
+        }
+      });
+    });
+  }
+
+  function precompileExamTikz(exam) {
+    if (!exam || !Array.isArray(exam.questions)) return;
+    const codes = [];
+    exam.questions.forEach(q => {
+      const html = cleanSvgMathText(q.content || '');
+      const re = /<script[^>]*type=["']text\/tikz["'][^>]*>([\s\S]*?)<\/script>/gi;
+      let m;
+      while ((m = re.exec(html)) !== null) {
+        if (m[1] && !loadCachedTikzSvg(m[1])) codes.push(m[1]);
+      }
+    });
+    let idx = 0;
+    function next() {
+      if (idx >= codes.length || !activeExam || activeExam.id !== exam.id) return;
+      compileTikzToSvg(codes[idx++]).then(() => setTimeout(next, 150));
+    }
+    if (codes.length) setTimeout(next, 400);
+  }
+
   async function renderCurrentQuestion() {
     if (!activeExam) return;
     const q = activeExam.questions[currentQIndex];
@@ -2060,14 +2575,7 @@
         : (q.content || '');
     } else {
       qContentEl.innerHTML = cleanSvgMathText(q.content);
-      qContentEl.querySelectorAll('script[type="text/tikz"]').forEach(oldSc => {
-        const tikzCode = oldSc.textContent || '';
-        const ifr = document.createElement('iframe');
-        ifr.className = 'w-full max-w-lg mx-auto border-0 overflow-hidden';
-        ifr.style.height = '220px';
-        ifr.srcdoc = '<!DOCTYPE html><html><head><link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css"><script src="https://tikzjax.com/v1/tikzjax.js"><' + '/script><style>body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100px;background:transparent;}</style></head><body><script type="text/tikz">' + tikzCode + '<' + '/script></body></html>';
-        oldSc.replaceWith(ifr);
-      });
+      renderTikzContainers(qContentEl);
       if (q.figKey) {
         const figData = await ttmGetFile(q.figKey);
         if (figData) {
@@ -2187,6 +2695,7 @@
       }
       solBox.innerHTML = `<div class="font-bold text-[#1f6f54] mb-1">Đáp án đúng: ${ansText}</div>${solContent}`;
       solBox.classList.remove('hidden');
+      renderTikzContainers(solBox);
     } else {
       solBox.classList.add('hidden');
     }
@@ -2218,6 +2727,7 @@
       alert('Đề thi này không còn tồn tại trong hệ thống.');
       return;
     }
+    stopProctoring();
     activeExam = ex;
     currentQIndex = 0;
     examSubmitted = true;
@@ -2317,6 +2827,7 @@
     }
     renderCurrentQuestion();
     renderMatrix();
+    precompileExamTikz(activeExam);
   }
 
   let manageExamCatFilter = 'ALL';
@@ -3627,9 +4138,11 @@ Lưu ý quan trọng:
           <h4 class="font-bold text-base text-[#0f2342] mt-3 leading-snug">${d.title}</h4>
         </div>
         <div class="pt-3 border-t border-slate-100">
-          ${(d.fileKey || d.fileData || d.link)
-            ? `<button type="button" onclick="openDocViewer('${d.id}')" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-[#1f6f54] text-[#1f6f54] hover:text-white text-xs font-bold transition">Xem tài liệu →</button>`
-            : `<span class="inline-flex items-center gap-1.5 text-xs text-slate-400 font-medium">Đang cập nhật tài liệu</span>`}
+          ${!hasPackage('pkg-docs')
+            ? `<button type="button" onclick="openPackageRegisterModal('pkg-docs')" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">🔒 Cần gói Tài liệu để mở</button>`
+            : ((d.fileKey || d.fileData || d.link)
+              ? `<button type="button" onclick="openDocViewer('${d.id}')" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-[#1f6f54] text-[#1f6f54] hover:text-white text-xs font-bold transition">Xem tài liệu →</button>`
+              : `<span class="inline-flex items-center gap-1.5 text-xs text-slate-400 font-medium">Đang cập nhật tài liệu</span>`)}
         </div>
       </div>`;
     }).join('') || '<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Không tìm thấy tài liệu phù hợp.</div>';
@@ -3679,6 +4192,10 @@ Lưu ý quan trọng:
   }
 
   async function openDocViewer(id) {
+    if (!hasPackage('pkg-docs')) {
+      openPackageRegisterModal('pkg-docs');
+      return;
+    }
     const doc = loadJson('ttm_docs', DEFAULT_DOCS).find(d => d.id === id);
     if (!doc) return;
     const rawSrc = doc.fileKey ? await ttmGetFile(doc.fileKey) : (doc.fileData || doc.link);
@@ -3824,27 +4341,58 @@ Lưu ý quan trọng:
     const published = (window.TTM_PUBLISHED_DATA && Array.isArray(window.TTM_PUBLISHED_DATA.students))
       ? window.TTM_PUBLISHED_DATA.students
       : [];
-    return loadJson('ttm_students', published);
+    const local = loadJson('ttm_students', []);
+    if (!local.length) return published;
+    const map = new Map();
+    published.forEach(s => { if (s && s.email) map.set(s.email.trim().toLowerCase(), s); });
+    local.forEach(s => { if (s && s.email) map.set(s.email.trim().toLowerCase(), s); });
+    return Array.from(map.values());
   }
   function renderStudents() {
     const list = getStudents();
-    document.getElementById('students-tbody').innerHTML = list.map((s, idx) => `
+    document.getElementById('students-tbody').innerHTML = list.map((s, idx) => {
+      const pkgs = Array.isArray(s.packages) ? s.packages : [];
+      const pkgBtns = STUDY_PACKAGES.map(p => {
+        const active = pkgs.includes(p.id);
+        return `<button type="button" onclick="toggleStudentPackage(${idx}, '${p.id}')" class="px-2 py-0.5 rounded-full text-[11px] font-bold border transition ${active ? 'bg-emerald-100 text-[#1f6f54] border-emerald-300' : 'bg-slate-50 text-slate-400 border-slate-200 hover:text-slate-600'}">${active ? '✓ ' : ''}${p.shortName}</button>`;
+      }).join(' ');
+      return `
       <tr>
-        <td class="px-4 py-3 font-medium text-[#0f2342]">${s.name}</td>
+        <td class="px-4 py-3 font-medium text-[#0f2342]">
+          <div>${s.name}</div>
+          ${s.expiry ? `<div class="text-[11px] text-slate-400">${s.expiry}</div>` : ''}
+        </td>
         <td class="px-4 py-3">${s.email}</td>
         <td class="px-4 py-3 font-mono text-xs">${s.pass}</td>
+        <td class="px-4 py-3"><div class="flex flex-wrap gap-1">${pkgBtns}</div></td>
         <td class="px-4 py-3 text-right"><button type="button" onclick="deleteStudent(${idx})" class="text-xs text-red-600 hover:underline font-medium">Xóa</button></td>
-      </tr>
-    `).join('') || '<tr><td colspan="4" class="px-4 py-5 text-center text-slate-400 text-xs">Chưa có tài khoản học sinh nào được cấp.</td></tr>';
+      </tr>`;
+    }).join('') || '<tr><td colspan="5" class="px-4 py-5 text-center text-slate-400 text-xs">Chưa có tài khoản học sinh nào được cấp.</td></tr>';
+  }
+  function toggleStudentPackage(idx, pkgId) {
+    const list = getStudents();
+    const stu = list[idx];
+    if (!stu) return;
+    const pkgs = Array.isArray(stu.packages) ? [...stu.packages] : [];
+    const pos = pkgs.indexOf(pkgId);
+    if (pos >= 0) pkgs.splice(pos, 1);
+    else pkgs.push(pkgId);
+    stu.packages = pkgs;
+    saveJson('ttm_students', list);
+    renderStudents();
   }
   function addStudent(ev) {
     ev.preventDefault();
     const list = getStudents();
-    list.push({
-      name: document.getElementById('stu-name').value.trim(),
-      email: document.getElementById('stu-email').value.trim().toLowerCase(),
-      pass: document.getElementById('stu-pass').value.trim()
-    });
+    const email = document.getElementById('stu-email').value.trim().toLowerCase();
+    const pass = document.getElementById('stu-pass').value.trim();
+    const name = document.getElementById('stu-name').value.trim();
+    const expiry = (document.getElementById('stu-expiry')?.value || '').trim();
+    const pkgs = Array.from(document.querySelectorAll('input[name="stu-pkg"]:checked')).map(el => el.value);
+    const existingIdx = list.findIndex(s => (s.email || '').trim().toLowerCase() === email);
+    const record = { name, email, pass, packages: pkgs, expiry };
+    if (existingIdx >= 0) list[existingIdx] = record;
+    else list.push(record);
     saveJson('ttm_students', list);
     ev.target.reset();
     renderStudents();
@@ -3970,6 +4518,18 @@ Lưu ý quan trọng:
     if (maxEl) maxEl.value = cfg.max || 3;
     if (copyEl) copyEl.checked = cfg.blockCopy !== false;
 
+    const pCfg = getPackagePricingConfig();
+    if (document.getElementById('set-pkg-show-price')) document.getElementById('set-pkg-show-price').checked = pCfg.showPrice !== false;
+    const pItems = pCfg.items || {};
+    [['docs', 'pkg-docs'], ['thpt', 'pkg-thpt'], ['vsat', 'pkg-vsat'], ['vact', 'pkg-vact']].forEach(([k, id]) => {
+      const defPkg = STUDY_PACKAGES.find(p => p.id === id) || {};
+      const item = pItems[id] || {};
+      const prEl = document.getElementById('set-pkg-price-' + k);
+      const duEl = document.getElementById('set-pkg-dur-' + k);
+      if (prEl) prEl.value = item.price ?? defPkg.price ?? '';
+      if (duEl) duEl.value = item.duration ?? defPkg.duration ?? '';
+    });
+
     const statsEl = document.getElementById('set-storage-stats');
     if (statsEl) {
       const exCnt = getExams().length;
@@ -4065,6 +4625,20 @@ Lưu ý quan trọng:
     const max = Math.max(1, Math.min(10, Number(document.getElementById('set-proctor-max')?.value) || 3));
     saveJson('ttm_proctor_cfg', { enabled, blockCopy, max });
     alert('Đã lưu cấu hình giám sát phòng thi!');
+  }
+
+  function savePackagePricingSetting() {
+    const showPrice = document.getElementById('set-pkg-show-price')?.checked !== false;
+    const items = {};
+    [['docs', 'pkg-docs'], ['thpt', 'pkg-thpt'], ['vsat', 'pkg-vsat'], ['vact', 'pkg-vact']].forEach(([k, id]) => {
+      items[id] = {
+        price: (document.getElementById('set-pkg-price-' + k)?.value || '').trim(),
+        duration: (document.getElementById('set-pkg-dur-' + k)?.value || '').trim()
+      };
+    });
+    saveJson('ttm_pkg_pricing', { showPrice, items });
+    renderPackages();
+    alert('Đã lưu mức giá & thời hạn gói học!');
   }
 
   function setBgTheme(theme) {
@@ -4172,6 +4746,13 @@ Lưu ý quan trọng:
         if (isGuest) {
           localStorage.removeItem('ttm_session');
           return;
+        }
+        if (saved.role === 'student') {
+          const fresh = getStudents().find(s => (s.email || '').trim().toLowerCase() === saved.email.trim().toLowerCase());
+          if (fresh) {
+            saved.packages = Array.isArray(fresh.packages) ? fresh.packages : [];
+            saved.expiry = fresh.expiry || '';
+          }
         }
         currentUser = saved;
         enterApp();
