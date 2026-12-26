@@ -522,6 +522,9 @@
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
               <input id="exam-search" oninput="renderExams()" type="text" placeholder="Tìm tên đề thi..." class="px-4 py-2.5 rounded-xl border border-white/20 bg-white/15 text-white placeholder-emerald-100/80 focus:bg-white focus:text-[#0f2342] focus:placeholder-slate-400 focus:outline-none text-sm w-full sm:w-56 transition" />
+              <button type="button" onclick="openAddVsatExam()" class="admin-only hidden px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0f2342] text-sm font-bold shadow-sm transition shrink-0">
+                + Up thêm đề V-SAT
+              </button>
               <button type="button" onclick="switchTab('scores')" class="px-4 py-2.5 rounded-xl bg-white text-[#0d3b2a] hover:bg-emerald-50 text-sm font-bold shadow-sm transition shrink-0">
                 Bảng điểm
               </button>
@@ -734,9 +737,14 @@
 
         <!-- ===== TAB: QUẢN LÝ ĐỀ & CẤU HÌNH THANG ĐIỂM (ADMIN) ===== -->
         <section id="tab-manage-exams" class="hidden space-y-6">
-          <div>
-            <h2 class="text-2xl font-bold text-[#0f2342]">Quản lý đề thi &amp; Thang điểm</h2>
-            <p class="text-sm text-slate-500 mt-1">Đăng đề thi mới từ file hoặc chỉnh sửa thang điểm cho các đề hiện có.</p>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-bold text-[#0f2342]">Quản lý đề thi &amp; Thang điểm</h2>
+              <p class="text-sm text-slate-500 mt-1">Đăng đề thi mới từ file (PDF/Word/LaTeX) vào kho đề hoặc sinh đề trộn đều từ kho V-SAT.</p>
+            </div>
+            <button type="button" onclick="generateAndSaveMixedVsatExam()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+              🔀 Sinh &amp; lưu đề trộn từ kho V-SAT
+            </button>
           </div>
 
           <!-- Form tạo đề thi mới (Đưa lên đầu cho dễ thao tác) -->
@@ -777,6 +785,11 @@
                   <input id="new-ex-close-at" type="datetime-local" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
                 </div>
               </div>
+
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#0f2342] bg-emerald-50/70 px-3.5 py-2 rounded-xl border border-emerald-200 cursor-pointer">
+                <input id="new-ex-shuffle" type="checkbox" class="accent-[#1f6f54] w-4 h-4" />
+                <span>🔀 Tự trộn câu hỏi &amp; đáp án mỗi lần học sinh bấm vào làm (tự động bật cho V-SAT)</span>
+              </label>
 
               <!-- Bước 2: Chọn cách nhập đề thi -->
               <div class="flex flex-wrap gap-2">
@@ -1949,7 +1962,31 @@
     });
     const grid = document.getElementById('exams-grid');
     const isAdmin = currentUser && currentUser.role === 'admin';
-    grid.innerHTML = list.map(ex => {
+    const vsatPool = getVsatPoolExams();
+    const showMixedCard = (currentCatFilter === 'ALL' || currentCatFilter === 'V-SAT') && vsatPool.length > 0 && !kw;
+    const vsatOwned = hasPackage('pkg-vsat');
+    const mixedCardHtml = showMixedCard ? `
+      <div class="card-hover rounded-2xl p-6 flex flex-col justify-between gap-4 transition bg-gradient-to-br from-[#0e3a32] to-[#175e44] text-white shadow-md">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white">V-SAT • KHO ĐỀ TRỘN</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-[#0f2342]">🔀 Trộn đều</span>
+          </div>
+          <h3 class="font-extrabold text-base leading-snug">Đề trộn ngẫu nhiên từ Kho đề V-SAT</h3>
+          <p class="text-xs text-emerald-100/90 mt-2 leading-relaxed">Máy tự động lấy đều câu hỏi từ <strong>${vsatPool.length} đề V-SAT</strong> trong kho và trộn thứ tự câu + đáp án mỗi lần bấm làm bài.</p>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-emerald-100 mt-3.5 font-medium">
+            <span class="px-2.5 py-1 rounded-lg bg-white/10">90 phút</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10">Thang 150đ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10">Trộn từ ${vsatPool.length} đề</span>
+          </div>
+        </div>
+        <div class="pt-1">
+          ${(isAdmin || vsatOwned)
+            ? `<button type="button" onclick="startMixedVsatExam()" class="w-full py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-[#0e3a32] text-xs sm:text-sm font-extrabold shadow-sm transition">🔀 Bấm làm đề trộn ngay →</button>`
+            : `<button type="button" onclick="openPackageRegisterModal('pkg-vsat')" class="w-full py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition">🔒 Đăng ký gói V-SAT để mở</button>`}
+        </div>
+      </div>` : '';
+    grid.innerHTML = mixedCardHtml + (list.map(ex => {
       const maxPt = getMaxScore(ex);
       const badgeCls = getCategoryBadgeClass(ex.category);
       const hist = getUserExamHistory(ex.id);
@@ -1993,6 +2030,7 @@
             <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-100">${ex.questions.length} câu</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-100">Thang ${maxPt}đ</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-100">${attText}</span>
+            ${(ex.shuffle === true || (ex.category === 'V-SAT' && ex.shuffle !== false)) && !ex.pdfKey ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#1f6f54] border border-emerald-200">🔀 Tự trộn đề</span>` : ''}
             ${deadlineText ? `<span class="px-2.5 py-1 rounded-lg ${avail.status === 'expired' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50/70 text-amber-800 border-amber-200/70'} border">⏰ ${deadlineText}</span>` : ''}
           </div>
         </div>
@@ -2005,10 +2043,220 @@
               : `<span class="flex-1 text-center py-2.5 rounded-xl bg-slate-100 text-slate-400 text-xs font-semibold">${blockedLabel}</span>`)}
         </div>
       </div>`;
-    }).join('') || '<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Không có đề thi nào trong mục này.</div>';
+    }).join('') || (mixedCardHtml ? '' : '<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Không có đề thi nào trong mục này.</div>'));
   }
 
   let activeExamPdfBlobUrl = null;
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getVsatPoolExams() {
+    return getExams().filter(e =>
+      e.category === 'V-SAT' &&
+      Array.isArray(e.questions) &&
+      e.questions.some(q => q.content || q.imgKey)
+    );
+  }
+
+  function buildEvenMixedVsatExam() {
+    const pool = getVsatPoolExams();
+    if (!pool.length) return null;
+
+    // Xác định số lượng câu chuẩn theo từng dạng (ưu tiên cấu trúc đề V-SAT lớn nhất trong kho, mặc định 9 TF, 10 MCQ, 1 Match, 5 Short)
+    const ref = pool.reduce((best, cur) => (cur.questions.length > best.questions.length ? cur : best), pool[0]);
+    const refCounts = { tf: 0, mcq: 0, match: 0, short: 0 };
+    ref.questions.forEach(q => { if (refCounts[q.type] !== undefined) refCounts[q.type]++; });
+    const targetCounts = {
+      tf: refCounts.tf || 9,
+      mcq: refCounts.mcq || 10,
+      match: refCounts.match || 0,
+      short: refCounts.short || 5
+    };
+
+    // Chia câu hỏi của từng đề theo dạng & trộn ngẫu nhiên trong từng đề
+    const shuffledPool = shuffleArray(pool);
+    const perExamBuckets = shuffledPool.map(ex => {
+      const b = { tf: [], mcq: [], match: [], short: [] };
+      ex.questions.forEach(q => {
+        if ((q.content || q.imgKey) && b[q.type]) {
+          b[q.type].push(JSON.parse(JSON.stringify(q)));
+        }
+      });
+      Object.keys(b).forEach(k => { b[k] = shuffleArray(b[k]); });
+      return b;
+    });
+
+    // Lấy đều theo vòng tròn (round-robin) qua tất cả các đề trong kho
+    const pickEvenly = (type, need) => {
+      const picked = [];
+      let round = 0;
+      while (picked.length < need) {
+        let addedInRound = false;
+        for (let i = 0; i < perExamBuckets.length && picked.length < need; i++) {
+          const arr = perExamBuckets[i][type];
+          if (round < arr.length) {
+            picked.push(arr[round]);
+            addedInRound = true;
+          }
+        }
+        if (!addedInRound) break;
+        round++;
+      }
+      return picked;
+    };
+
+    const partLabels = {
+      tf: 'Phần I • Đúng/Sai',
+      mcq: 'Phần II • Trắc nghiệm 4 lựa chọn',
+      match: 'Phần III • Ghép nối',
+      short: 'Phần IV • Trả lời ngắn'
+    };
+
+    const mixedQs = [];
+    let qNum = 1;
+    ['tf', 'mcq', 'match', 'short'].forEach(type => {
+      const chosen = pickEvenly(type, targetCounts[type]);
+      chosen.forEach(q => {
+        q.num = qNum++;
+        q.part = partLabels[type];
+        mixedQs.push(q);
+      });
+    });
+
+    const baseScoring = ref.scoring || { tf: 6, mcq: 6, match: 6, short: 6 };
+    const mixedExam = {
+      id: 'exam-vsat-mixed-' + Date.now(),
+      title: `Đề trộn V-SAT (tổng hợp ${pool.length} đề)`,
+      category: 'V-SAT',
+      duration: ref.duration || 90,
+      maxAttempts: 0,
+      shuffle: true,
+      scoring: { ...baseScoring },
+      description: `Đề trộn ngẫu nhiên lấy đều câu hỏi từ ${pool.length} đề trong kho V-SAT.`,
+      questions: mixedQs
+    };
+    return buildShuffledExam(mixedExam);
+  }
+
+  async function startMixedVsatExam() {
+    const isAdmin = currentUser && currentUser.role === 'admin';
+    if (!isAdmin && !hasPackage('pkg-vsat')) {
+      openPackageRegisterModal('pkg-vsat');
+      return;
+    }
+    const mixed = buildEvenMixedVsatExam();
+    if (!mixed || !mixed.questions.length) {
+      alert('Kho đề V-SAT hiện chưa có đề nào đã tách câu hỏi (vui lòng up file PDF/Word/LaTeX vào mục V-SAT trước).');
+      return;
+    }
+    activeExam = mixed;
+    currentQIndex = 0;
+    examSubmitted = false;
+    flaggedQs = {};
+    userAnswers = activeExam.questions.map(q => {
+      if (q.type === 'tf') return [null, null, null, null];
+      if (q.type === 'match') return ['', '', '', ''];
+      return null;
+    });
+
+    const pdfBox = document.getElementById('exam-pdf-viewer-box');
+    const pdfEmbed = document.getElementById('exam-pdf-embed');
+    if (pdfBox && pdfEmbed) { pdfEmbed.innerHTML = ''; pdfBox.classList.add('hidden'); }
+    document.getElementById('exam-standard-q-card').classList.remove('hidden');
+    document.getElementById('exam-standard-nav').classList.remove('hidden');
+    document.getElementById('q-matrix').classList.remove('hidden');
+    document.getElementById('q-matrix-legend').classList.remove('hidden');
+    document.getElementById('exam-pdf-sheet').classList.add('hidden');
+    document.getElementById('room-right-title').textContent = 'Danh sách câu hỏi';
+
+    const maxPt = getMaxScore(activeExam);
+    remainingSeconds = (activeExam.duration || 90) * 60;
+    document.getElementById('room-exam-title').textContent = activeExam.title;
+    document.getElementById('room-exam-meta').textContent = `${activeExam.duration} phút • ${activeExam.questions.length} câu hỏi • Thang ${maxPt} điểm`;
+    document.getElementById('exam-result-banner').classList.add('hidden');
+    document.getElementById('btn-submit-exam').classList.remove('hidden');
+    switchTab('exam-room');
+    startProctoring();
+    renderCurrentQuestion();
+    renderMatrix();
+    precompileExamTikz(activeExam);
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        submitExam(true);
+      } else {
+        remainingSeconds--;
+        updateTimerDisplay();
+      }
+    }, 1000);
+  }
+
+  function generateAndSaveMixedVsatExam() {
+    const pool = getVsatPoolExams();
+    if (!pool.length) {
+      alert('Chưa có đề V-SAT nào trong kho để trộn.');
+      return;
+    }
+    const mixed = buildEvenMixedVsatExam();
+    if (!mixed || !mixed.questions.length) return;
+    delete mixed._isShuffled;
+    const d = new Date();
+    mixed.title = `Đề trộn V-SAT (${d.getDate()}/${d.getMonth() + 1} · ${pool.length} đề gốc)`;
+    const exams = getExams();
+    exams.unshift(mixed);
+    saveExams(exams);
+    renderScoringConfigList();
+    renderExams();
+    alert(`Đã sinh và lưu "${mixed.title}" (${mixed.questions.length} câu, trộn đều từ ${pool.length} đề)!`);
+  }
+
+  function buildShuffledExam(ex) {
+    const clone = JSON.parse(JSON.stringify(ex));
+    const letters = ['A', 'B', 'C', 'D'];
+    const partOrder = [];
+    const partMap = {};
+    (clone.questions || []).forEach(q => {
+      const pKey = q.part || q.type || 'main';
+      if (!partMap[pKey]) {
+        partMap[pKey] = [];
+        partOrder.push(pKey);
+      }
+      if (q.type === 'mcq' && Array.isArray(q.options) && q.options.length === 4 && !q.optImgKeys && !(q.imgKey && q.options.every(o => String(o).trim().length <= 2))) {
+        const items = q.options.map((opt, idx) => ({
+          text: String(opt || '').replace(/^[A-D]\s*[.):]\s*/i, ''),
+          correct: idx === q.answer
+        }));
+        const shuffled = shuffleArray(items);
+        q.options = shuffled.map((it, idx) => `${letters[idx]}. ${it.text}`);
+        q.answer = shuffled.findIndex(it => it.correct);
+      } else if (q.type === 'tf' && Array.isArray(q.statements) && q.statements.length === 4 && Array.isArray(q.answer) && !q.stmtImgKeys) {
+        const items = q.statements.map((st, idx) => ({
+          text: String(st || '').replace(/^(?:[1-4]|[a-d])\s*[.)]\s*/i, ''),
+          ans: q.answer[idx]
+        }));
+        const shuffled = shuffleArray(items);
+        q.statements = shuffled.map((it, idx) => `${idx + 1}. ${it.text}`);
+        q.answer = shuffled.map(it => it.ans);
+      }
+      partMap[pKey].push(q);
+    });
+    const merged = [];
+    partOrder.forEach(pKey => {
+      shuffleArray(partMap[pKey]).forEach(q => merged.push(q));
+    });
+    clone.questions = merged;
+    clone._isShuffled = true;
+    return clone;
+  }
 
   async function startExam(id) {
     const targetExam = getExams().find(e => e.id === id);
@@ -2034,7 +2282,8 @@
       alert(`Bạn đã hết số lần làm bài cho đề này (${hist.length}/${maxAtt} lượt). Bạn có thể bấm "Xem lại bài" để xem đáp án và lời giải.`);
       return;
     }
-    activeExam = targetExam;
+    const shouldShuffle = !targetExam.pdfKey && (targetExam.shuffle === true || (targetExam.category === 'V-SAT' && targetExam.shuffle !== false));
+    activeExam = shouldShuffle ? buildShuffledExam(targetExam) : targetExam;
     currentQIndex = 0;
     examSubmitted = false;
     flaggedQs = {};
@@ -2722,13 +2971,25 @@
     const scores = loadJson('ttm_scores', []);
     const rec = scores[scoreIdx];
     if (!rec) return;
-    const ex = getExams().find(e => e.id === rec.examId || e.title === rec.exam);
+    let ex = getExams().find(e => e.id === rec.examId || e.title === rec.exam);
+    if (!ex && Array.isArray(rec.questionsSnapshot) && rec.questionsSnapshot.length) {
+      ex = {
+        id: rec.examId || ('mixed-' + scoreIdx),
+        title: rec.exam || 'Đề trộn V-SAT',
+        category: 'V-SAT',
+        duration: 90,
+        scoring: rec.scoring || { tf: 6, mcq: 6, match: 6, short: 6 },
+        questions: rec.questionsSnapshot
+      };
+    }
     if (!ex) {
       alert('Đề thi này không còn tồn tại trong hệ thống.');
       return;
     }
     stopProctoring();
-    activeExam = ex;
+    activeExam = (Array.isArray(rec.questionsSnapshot) && rec.questionsSnapshot.length)
+      ? { ...ex, questions: rec.questionsSnapshot }
+      : ex;
     currentQIndex = 0;
     examSubmitted = true;
     flaggedQs = {};
@@ -2819,6 +3080,8 @@
         score: `${finalScore} / ${maxPt}`,
         violations: examViolations,
         answers: JSON.parse(JSON.stringify(userAnswers)),
+        scoring: activeExam._isShuffled ? { ...sc } : null,
+        questionsSnapshot: activeExam._isShuffled ? JSON.parse(JSON.stringify(activeExam.questions)) : null,
         time: new Date().toLocaleString('vi-VN')
       });
       saveJson('ttm_scores', scores);
@@ -3022,10 +3285,32 @@
 
   function autoSetScoringPreset() {
     const cat = document.getElementById('new-ex-cat').value;
-    if (cat === 'V-SAT') applyExamPreset('vsat');
-    else if (cat === 'V-ACT') applyExamPreset('vact');
-    else if (cat === 'THPT') applyExamPreset('thpt');
-    else applyExamPreset('3223');
+    const shEl = document.getElementById('new-ex-shuffle');
+    if (cat === 'V-SAT') {
+      applyExamPreset('vsat');
+      if (shEl) shEl.checked = true;
+    } else if (cat === 'V-ACT') {
+      applyExamPreset('vact');
+      if (shEl) shEl.checked = false;
+    } else if (cat === 'THPT') {
+      applyExamPreset('thpt');
+      if (shEl) shEl.checked = false;
+    } else {
+      applyExamPreset('3223');
+      if (shEl) shEl.checked = false;
+    }
+  }
+
+  function openAddVsatExam() {
+    switchTab('manage-exams');
+    const catEl = document.getElementById('new-ex-cat');
+    if (catEl) catEl.value = 'V-SAT';
+    autoSetScoringPreset();
+    const titleEl = document.getElementById('new-ex-title');
+    if (titleEl) {
+      titleEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => titleEl.focus(), 200);
+    }
   }
 
   function escapeHtml(s) {
@@ -4093,6 +4378,7 @@ Lưu ý quan trọng:
       maxAttempts: Math.max(0, Number(document.getElementById('new-ex-max-attempts')?.value) || 0),
       openAt: document.getElementById('new-ex-open-at')?.value || '',
       closeAt: document.getElementById('new-ex-close-at')?.value || '',
+      shuffle: document.getElementById('new-ex-shuffle')?.checked === true,
       scoring: {
         tf: Number(document.getElementById('new-ex-pt-tf').value) || 0,
         mcq: Number(document.getElementById('new-ex-pt-mcq').value) || 0,
