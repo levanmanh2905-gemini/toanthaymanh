@@ -20,7 +20,8 @@ window.TTM_PUBLISHED_DATA = {
       "packages": [
         "pkg-docs",
         "pkg-thpt",
-        "pkg-vsat"
+        "pkg-vsat",
+        "pkg-vact"
       ],
       "expiry": ""
     }
