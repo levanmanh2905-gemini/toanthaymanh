@@ -14,6 +14,197 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798305179115",
+      "title": "Kho V-SAT (27/12 · 12 câu)",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": true,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT up bằng LaTeX (12 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Có hai hộp đựng bi. Hộp một chứa $5$ đỏ, $5$ xanh. Hộp hai chứa $6$ đỏ, $4$ xanh. Chuyển $1$ bi từ hộp một sang hộp hai, rồi lấy $1$ bi từ hộp hai. Gọi $A$ là ``Bi lấy từ hộp hai là đỏ'', $B$ là ``Bi chuyển từ hộp một là đỏ''.",
+          "statements": [
+            "1. Xác suất của biến cố $B$ là $P(B) = 0{,}5$.",
+            "2. Biết bi chuyển sang là đỏ, xác suất bi lấy ra từ hộp hai là đỏ bằng $5/7$.",
+            "3. Biết bi chuyển sang là xanh, xác suất bi lấy ra từ hộp hai là đỏ bằng $7/11$.",
+            "4. Xác suất để viên bi được lấy ra từ hộp thứ hai là viên bi đỏ là $P(A) = 13/21$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "solution": "$P(B)=0{,}5$. Nếu chuyển đỏ: $P(A\\mid B)=\\dfrac{7}{11}$. Nếu chuyển xanh: $P(A\\mid\\overline{B})=\\dfrac{6}{11}$. Do đó $P(A)=0{,}5\\cdot\\dfrac{7}{11}+0{,}5\\cdot\\dfrac{6}{11}=\\dfrac{13}{22}$."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Thống kê tại một bệnh viện phụ sản cho thấy trong số các cặp sinh đôi, có $34\\%$ là cặp cùng là con trai, $30\\%$ là cặp cùng là con gái, còn lại là các cặp khác giới tính. Biết rằng các cặp sinh đôi cùng trứng luôn có cùng giới tính, còn các cặp sinh đôi khác trứng, xác suất sinh con trai hay con gái là như nhau và giới tính của mỗi đứa trẻ là độc lập. Chọn ngẫu nhiên một cặp sinh đôi, gọi $C$ là biến cố ``Cặp song sinh cùng trứng'' và $G$ là biến cố ``Cặp song sinh cùng giới tính''.",
+          "statements": [
+            "1. Xác suất để chọn được một cặp song sinh cùng giới tính là $0{,}64$.",
+            "2. Xác suất để một cặp song sinh là khác trứng là $0{,}72$.",
+            "3. Nếu biết cặp song sinh đó khác trứng, xác suất để chúng khác giới tính là $0{,}25$.",
+            "4. Nếu biết cặp sinh đôi được chọn có cùng giới tính, xác suất để cặp đó là song sinh cùng trứng khoảng $0{,}44$. (Kết quả làm tròn đến hàng phần trăm)"
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "$P(G)=0{,}34+0{,}30=0{,}64$. $P(\\text{khác giới})=0{,}36=0{,}5\\cdot P(\\overline{C}) \\Rightarrow P(\\overline{C})=0{,}72$, $P(C)=0{,}28$. $P(C\\mid G)=\\dfrac{0{,}28}{0{,}64}=0{,}4375\\approx 0{,}44$."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Một hộp đựng $7$ viên bi đỏ và $2$ viên bi xanh. Lấy lần lượt $2$ viên bi từ túi và không hoàn lại. Gọi $A$ là biến cố ``lần thứ nhất lấy được viên bi đỏ'' và $B$ là biến cố ``lần thứ hai lấy được viên bi đỏ''.",
+          "statements": [
+            "1. Xác suất để lần thứ nhất lấy được bi đỏ, biết lần thứ hai đã lấy được bi đỏ là $\\dfrac{3}{4}$.",
+            "2. Xác suất để lần thứ nhất lấy được bi đỏ, biết lần thứ hai lấy được bi xanh là $\\dfrac{7}{8}$.",
+            "3. Xác suất để lần thứ nhất lấy được bi xanh, biết lần thứ hai lấy được bi xanh là $\\dfrac{1}{9}$.",
+            "4. Xác suất để lần thứ hai lấy được bi đỏ, biết lần thứ nhất lấy được bi xanh là $\\dfrac{7}{8}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "$P(A\\mid B)=\\dfrac{6}{8}=\\dfrac{3}{4}$; $P(A\\mid\\overline{B})=\\dfrac{7}{8}$; $P(\\overline{A}\\mid\\overline{B})=\\dfrac{1}{8}$; $P(B\\mid\\overline{A})=\\dfrac{7}{8}$."
+        },
+        {
+          "num": 4,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Thống kê tại tỉnh X cho bảng số liệu sau:\n<table class=\"w-full mt-2 text-xs border border-slate-300 text-center\"><tr class=\"bg-slate-100\"><th class=\"border p-1\"></th><th class=\"border p-1\">Bị bệnh phổi</th><th class=\"border p-1\">Không bị bệnh phổi</th></tr><tr><th class=\"border p-1\">Hút thuốc</th><td class=\"border p-1\">140</td><td class=\"border p-1\">60</td></tr><tr><th class=\"border p-1\">Không hút thuốc</th><td class=\"border p-1\">120</td><td class=\"border p-1\">680</td></tr></table>\nChọn ngẫu nhiên một người dân của tỉnh X. Khi đó:",
+          "statements": [
+            "1. Xác suất để người được chọn bị bệnh phổi bằng $0{,}26$.",
+            "2. Xác suất để người được chọn hút thuốc lá lớn hơn xác suất để người đó bị bệnh phổi.",
+            "3. Biết người được chọn bị bệnh phổi, xác suất để người đó hút thuốc lá lớn hơn $0{,}6$.",
+            "4. Biết người được chọn không hút thuốc lá, xác suất để người đó không bị bệnh phổi bằng $0{,}85$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "solution": "$P(\\text{bệnh})=\\dfrac{260}{1000}=0{,}26 > P(\\text{hút})=0{,}20$. $P(\\text{hút}\\mid\\text{bệnh})=\\dfrac{140}{260}\\approx 0{,}538 < 0{,}6$. $P(\\text{không bệnh}\\mid\\text{không hút})=\\dfrac{680}{800}=0{,}85$."
+        },
+        {
+          "num": 5,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Biết $P(A) = 0{,}6$; $P(B) = 0{,}7$ và $P(A \\cup B) = 0{,}9$. Khi đó:",
+          "statements": [
+            "1. $P(\\overline{AB}) = 0{,}6$.",
+            "2. $P(\\overline{A}) = 0{,}3$.",
+            "3. $P(A\\overline{B}) = 0{,}4$.",
+            "4. $P(A \\mid \\overline{B}) = \\dfrac{2}{3}$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "solution": "$P(AB)=0{,}6+0{,}7-0{,}9=0{,}4 \\Rightarrow P(\\overline{AB})=0{,}6$, $P(\\overline{A})=0{,}4$, $P(A\\overline{B})=0{,}2$, $P(A\\mid\\overline{B})=\\dfrac{0{,}2}{0{,}3}=\\dfrac{2}{3}$."
+        },
+        {
+          "num": 6,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Một kho hạt giống có hai loại hạt: loại I chiếm $70\\%$ và loại II chiếm $30\\%$. Khả năng nảy mầm của hạt loại I là $80\\%$ và hạt loại II là $90\\%$. Lấy ngẫu nhiên một hạt giống từ kho.",
+          "statements": [
+            "1. Xác suất để hạt giống được chọn là hạt loại I và nảy mầm là $0{,}56$.",
+            "2. Xác suất để hạt giống được chọn nảy mầm là $0{,}85$.",
+            "3. Biết hạt giống được chọn nảy mầm, xác suất nó là hạt loại I là $\\dfrac{56}{83}$.",
+            "4. Biết hạt giống được chọn không nảy mầm, xác suất nó là hạt loại II là $\\dfrac{3}{17}$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "solution": "$P(I\\cap N)=0{,}7\\cdot 0{,}8=0{,}56$. $P(N)=0{,}56+0{,}27=0{,}83$. $P(I\\mid N)=\\dfrac{56}{83}$. $P(II\\mid\\overline{N})=\\dfrac{0{,}03}{0{,}17}=\\dfrac{3}{17}$."
+        },
+        {
+          "num": 7,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Trong một giải bóng đá, thống kê $40$ bàn thắng. Có $25$ bàn được ghi bằng chân phải, $16$ bàn được ghi từ ngoài vòng cấm, và có $12$ bàn vừa được ghi bằng chân phải vừa từ ngoài vòng cấm. Chọn ngẫu nhiên một bàn thắng. Gọi $A$ là biến cố ``Bàn thắng được ghi bằng chân phải'' và $B$ là biến cố ``Bàn thắng được ghi từ ngoài vòng cấm''.",
+          "statements": [
+            "1. $P(A) = 0{,}4$.",
+            "2. $P(B) = 0{,}625$.",
+            "3. $P(A \\mid B) = 0{,}75$.",
+            "4. $P(B \\mid A) = 0{,}48$."
+          ],
+          "answer": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "solution": "$P(A)=\\dfrac{25}{40}=0{,}625$, $P(B)=\\dfrac{16}{40}=0{,}4$, $P(A\\mid B)=\\dfrac{12}{16}=0{,}75$, $P(B\\mid A)=\\dfrac{12}{25}=0{,}48$."
+        },
+        {
+          "num": 8,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Trong một lớp học có $3$ học sinh nam và $7$ học sinh nữ. Cô giáo chọn ngẫu nhiên $3$ học sinh. Gọi $A$ là biến cố ``ít nhất một nam'', $B$ là biến cố ``ba học sinh cùng giới tính''. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match{Xác suất biến cố có ít nhất một học sinh nam $P(A)$ bằng|Xác suất ba học sinh được chọn cùng giới tính $P(B)$ bằng|Xác suất của biến cố $A \\setminus B$ bằng|Xác suất của biến cố $A \\setminus \\overline{B}$ bằng}{$17/24$|$3/10$|$5/8$|$1/120$|$7/24$|$1$}{A,B,C,D}",
+          "answer": "",
+          "solution": "$P(A)=17/24$, $P(B)=3/10$, $P(A\\setminus\\overline{B})=1/120$."
+        },
+        {
+          "num": 9,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Có hai đồng xu, một đồng chất và một không đồng chất (sấp gấp đôi ngửa). Lấy ngẫu nhiên một đồng xu rồi gieo. Gọi $A$ là biến cố lấy được đồng xu đồng chất và $B$ là biến cố gieo được mặt sấp. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match{Xác suất lấy được đồng xu đồng chất $P(A)$ bằng|Xác suất gieo được mặt sấp $P(B)$ bằng|Xác suất mặt sấp với điều kiện lấy được đồng xu đồng chất $P(B\\mid A)$ bằng|Xác suất mặt sấp với điều kiện lấy được đồng xu không đồng chất $P(B\\mid\\overline{A})$ bằng}{$1/2$|$7/12$|$2/3$|$1/3$|$3/4$|$5/12$}{A,B,A,C}",
+          "answer": "",
+          "solution": "$P(A)=1/2$, $P(B\\mid A)=1/2$, $P(B\\mid\\overline{A})=2/3$, $P(B)=\\dfrac{1}{2}\\cdot\\dfrac{1}{2}+\\dfrac{1}{2}\\cdot\\dfrac{2}{3}=\\dfrac{7}{12}$."
+        },
+        {
+          "num": 10,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Tỉ lệ người hút thuốc lá là $40\\%$. Trong số người hút thuốc có $30\\%$ chơi thể thao; trong số người không hút thuốc có $45\\%$ chơi thể thao. Gọi $H$ là ``hút thuốc'', $T$ là ``chơi thể thao''. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match{Xác suất chơi thể thao biết rằng người đó hút thuốc $P(T\\mid H)$ bằng|Xác suất chơi thể thao biết rằng người đó không hút thuốc $P(T\\mid\\overline{H})$ bằng|Xác suất hút thuốc biết rằng người đó chơi thể thao $P(H\\mid T)$ bằng|Xác suất hút thuốc biết rằng người đó không chơi thể thao $P(H\\mid\\overline{T})$ bằng}{$0{,}3$|$0{,}45$|$4/13$|$28/61$|$0{,}39$|$0{,}12$}{A,B,C,D}",
+          "answer": "",
+          "solution": "$P(T)=0{,}4\\cdot 0{,}3+0{,}6\\cdot 0{,}45=0{,}39$. $P(H\\mid T)=\\dfrac{0{,}12}{0{,}39}=\\dfrac{4}{13}$. $P(H\\mid\\overline{T})=\\dfrac{0{,}28}{0{,}61}=\\dfrac{28}{61}$."
+        },
+        {
+          "num": 11,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Lớp $35$ học sinh giỏi Toán hoặc Văn. Có $20$ em giỏi Văn, $23$ em giỏi Toán. Chọn ngẫu nhiên $1$ học sinh. Gọi $V$ là giỏi Văn, $T$ là giỏi Toán. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match{Xác suất học sinh được chọn giỏi cả hai môn bằng|Xác suất chọn được học sinh giỏi Toán, biết em đó giỏi Văn bằng|Xác suất chọn được học sinh giỏi Văn, biết em đó giỏi Toán bằng|Xác suất học sinh được chọn chỉ giỏi Văn bằng}{$8/35$|$2/5$|$8/23$|$12/35$|$15/35$|$20/35$}{A,B,C,D}",
+          "answer": "",
+          "solution": "Số em giỏi cả hai là $20+23-35=8$. Chỉ giỏi Văn là $20-8=12$."
+        },
+        {
+          "num": 12,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Hộp đựng $4$ bi xanh, $6$ bi đỏ. Lấy $1$ viên ghi màu rồi trả lại, lặp lại $3$ lần. Gọi $A, B, C$ lần lượt là lần $1$ đỏ, lần $2$ xanh, lần $3$ xanh. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match{Xác suất lần một lấy được bi đỏ $P(A)$ bằng|Xác suất lần hai lấy được bi xanh $P(B)$ bằng|Xác suất lần hai xanh biết lần một đỏ $P(B\\mid A)$ bằng|Xác suất lần hai và lần ba đều lấy được bi xanh $P(B\\cap C)$ bằng}{$0{,}6$|$0{,}4$|$0{,}16$|$0{,}24$|$0{,}36$|$1$}{A,B,B,C}",
+          "answer": "",
+          "solution": "$P(A)=0{,}6$, $P(B)=0{,}4$, $P(B\\mid A)=0{,}4$, $P(B\\cap C)=0{,}4\\cdot 0{,}4=0{,}16$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798305168081",
       "title": "Kho V-SAT (27/12 · 8 câu)",
       "category": "V-SAT",
