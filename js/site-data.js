@@ -14,6 +14,176 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798305168081",
+      "title": "Kho V-SAT (27/12 · 8 câu)",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": true,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT up bằng LaTeX (8 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Trong một lớp học có $3$ học sinh nam và $7$ học sinh nữ. Cô giáo chọn ngẫu nhiên $3$ học sinh để tham gia kì thi. Gọi $A$ là biến cố: ``Trong $3$ học sinh được chọn có ít nhất một học sinh nam'', $B$ là biến cố: ``Ba học sinh được chọn cùng giới tính''. Xét tính đúng sai của các mệnh đề sau:",
+          "statements": [
+            "1. Xác suất của biến cố $A$ là $P(A) = \\dfrac{17}{24}$.",
+            "2. Xác suất của biến cố $B$ là $P(B) = \\dfrac{3}{10}$.",
+            "3. Xác suất của biến cố hiệu $P(A \\setminus B)$ bằng $\\dfrac{5}{8}$.",
+            "4. Xác suất của biến cố $P(A \\setminus \\overline{B})$ bằng $\\dfrac{1}{120}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "$n(\\Omega) = C_{10}^3 = 120$. $P(A) = 1 - \\dfrac{C_7^3}{120} = \\dfrac{17}{24}$. $P(B) = \\dfrac{C_3^3 + C_7^3}{120} = \\dfrac{3}{10}$. $P(A \\setminus B) = \\dfrac{85-1}{120} = \\dfrac{7}{10}$. $A \\setminus \\overline{B} = A \\cap B$ (3 nam) nên xác suất là $\\dfrac{1}{120}$."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "$100$ người thực hiện bài trắc nghiệm để đo chỉ số IQ, kết quả thu được như sau:\n<table class=\"w-full mt-2 text-xs border border-slate-300 text-center\"><tr class=\"bg-slate-100\"><th class=\"border p-1\">Chỉ số IQ</th><th class=\"border p-1\">Dưới 70</th><th class=\"border p-1\">[70; 85)</th><th class=\"border p-1\">[85; 115)</th><th class=\"border p-1\">[115; 130)</th><th class=\"border p-1\">[130; 145)</th><th class=\"border p-1\">Từ 145 trở lên</th></tr><tr><th class=\"border p-1\">Số người</th><td class=\"border p-1\">2</td><td class=\"border p-1\">15</td><td class=\"border p-1\">45</td><td class=\"border p-1\">20</td><td class=\"border p-1\">15</td><td class=\"border p-1\">3</td></tr></table>\nXét tính đúng sai của các mệnh đề sau:",
+          "statements": [
+            "1. Tần số tích lũy của nhóm $[115; 130)$ bằng $20$.",
+            "2. Số người có chỉ số IQ từ $85$ đến dưới $115$ chiếm tỉ lệ cao nhất.",
+            "3. Biết rằng người có chỉ số IQ từ $85$ đến dưới $115$ là ở mức trung bình, tỉ lệ người có IQ cao hơn mức trung bình là $38\\%$.",
+            "4. Tỉ lệ người có IQ thấp hơn mức trung bình là $15\\%$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "solution": "Tần số tích lũy nhóm $[115;130)$ là $2+15+45+20 = 82$. Cao hơn trung bình có $20+15+3=38$ ($38\\%$). Thấp hơn trung bình có $2+15=17$ ($17\\%$)."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Gieo một con xúc sắc cân đối, đồng chất một lần. Gọi $A$ là biến cố xuất hiện mặt $5$ chấm và $B$ là biến cố xuất hiện mặt lẻ. Mỗi mệnh đề sau đây là đúng hay sai?",
+          "statements": [
+            "1. Xác suất của biến cố $A$ là $P(A) = \\dfrac{1}{2}$.",
+            "2. Xác suất của biến cố $B$ là $P(B) = \\dfrac{1}{2}$.",
+            "3. Xác suất có điều kiện $P(B \\mid A) = 1$.",
+            "4. Xác suất có điều kiện $P(A \\mid B) = \\dfrac{1}{3}$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "solution": "$P(A) = \\dfrac{1}{6}$, $P(B) = \\dfrac{3}{6} = \\dfrac{1}{2}$, $A \\subset B \\Rightarrow P(B\\mid A) = 1$, $P(A\\mid B) = \\dfrac{1}{3}$."
+        },
+        {
+          "num": 4,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Trong hộp có $3$ viên bi trắng, $7$ viên bi đỏ. Lấy lần lượt từng bi không hoàn lại. Mỗi mệnh đề sau đây là đúng hay sai?",
+          "statements": [
+            "1. Xác suất để viên bi lấy ra lần đầu có màu trắng bằng $\\dfrac{3}{10}$.",
+            "2. Xác suất để viên bi lấy ra lần thứ hai có màu đỏ là $\\dfrac{7}{10}$.",
+            "3. Biết rằng lần đầu lấy được bi trắng, xác suất lần hai lấy được bi đỏ là $\\dfrac{7}{30}$.",
+            "4. Xác suất để viên bi lấy ra ở lần một có màu trắng và viên bi lấy ra lần hai có màu đỏ là $\\dfrac{7}{9}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "solution": "$P(\\text{lần 2 đỏ}) = \\dfrac{3}{10}\\cdot\\dfrac{7}{9} + \\dfrac{7}{10}\\cdot\\dfrac{6}{9} = \\dfrac{7}{10}$. Nếu lần 1 trắng thì lần 2 đỏ là $\\dfrac{7}{9}$. Xác suất cả hai là $\\dfrac{3}{10}\\cdot\\dfrac{7}{9} = \\dfrac{7}{30}$."
+        },
+        {
+          "num": 5,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Trong hộp thứ nhất có $5$ bi xanh và $5$ bi đỏ, trong hộp thứ hai có $6$ bi xanh và $4$ bi đỏ. Lấy ngẫu nhiên một viên bi từ hộp thứ nhất chuyển sang hộp thứ hai, rồi lấy ngẫu nhiên một viên bi từ hộp thứ hai.",
+          "statements": [
+            "1. Xác suất để viên bi lấy ra từ hộp thứ nhất có màu đỏ là $\\dfrac{1}{2}$.",
+            "2. Xác suất lấy được bi xanh từ hộp thứ hai là $\\dfrac{7}{22}$.",
+            "3. Xác suất để lần một lấy được bi đỏ và lần hai lấy được bi xanh là $\\dfrac{3}{11}$.",
+            "4. Xác suất lần hai lấy được bi xanh biết lần đầu lấy được bi đỏ là $\\dfrac{7}{11}$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "solution": "$P(\\text{hộp 2 xanh}) = \\dfrac{1}{2}\\cdot\\dfrac{7}{11} + \\dfrac{1}{2}\\cdot\\dfrac{6}{11} = \\dfrac{13}{22}$. $P(\\text{lần 1 đỏ, lần 2 xanh}) = \\dfrac{1}{2}\\cdot\\dfrac{6}{11} = \\dfrac{3}{11}$. $P(\\text{lần 2 xanh} \\mid \\text{lần 1 đỏ}) = \\dfrac{6}{11}$."
+        },
+        {
+          "num": 6,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho một hộp gồm $4$ bi đỏ và $6$ bi đen. Chọn ngẫu nhiên một viên bi từ hộp rồi bỏ lại, lần hai chọn ngẫu nhiên một viên bi nữa. Gọi $A$ là biến cố lần đầu chọn được bi đỏ và $B$ là biến cố lần hai chọn được bi đen.",
+          "statements": [
+            "1. Xác suất biến cố $A$ là $P(A) = 0{,}4$.",
+            "2. Xác suất biến cố $B$ là $P(B) = 0{,}6$.",
+            "3. Xác suất có điều kiện $P(B \\mid A) = \\dfrac{2}{3}$.",
+            "4. Xác suất có điều kiện $P(\\overline{B} \\mid A) = \\dfrac{1}{3}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "solution": "Vì có bỏ lại nên $A, B$ độc lập: $P(B\\mid A) = P(B) = 0{,}6 = \\dfrac{3}{5}$, $P(\\overline{B}\\mid A) = 0{,}4 = \\dfrac{2}{5}$."
+        },
+        {
+          "num": 7,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Trong một trò chơi có $5$ bạn $A, B, C, D, E$ đứng thành vòng tròn. Bạn $A$ tung đồng xu: nếu ngửa thì $A$ ngồi xuống, nếu sấp thì $A$ tiếp tục đứng; sau đó chuyển lượt cho các bạn tiếp theo. Trò chơi kết thúc khi tất cả đều ngồi.",
+          "statements": [
+            "1. Nếu ngay ở vòng đầu tiên cả $5$ bạn đều tung được mặt ngửa thì không có người thua.",
+            "2. Xác suất để trò chơi kết thúc ở vòng thứ hai bằng $0{,}2$.",
+            "3. Biết rằng sau $3$ vòng chơi chỉ còn hai bạn $A$ và $B$ vẫn đứng, thì xác suất để $A$ là người thua bằng $\\dfrac{1}{2}$.",
+            "4. Biết rằng ở vòng thứ nhất cả ba bạn $E, A, B$ đều đứng và đến vòng thứ hai thì cả ba đều ngồi, thì xác suất để $E$ là người thua bằng $\\dfrac{1}{3}$."
+          ],
+          "answer": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "solution": "Theo thứ tự $A\\to B\\to C\\to D\\to E$: ở vòng 1 nếu cả 5 đều ngửa thì $E$ ngồi cuối cùng. Xác suất kết thúc đúng ở vòng 2 là $(3/4)^5 - (1/2)^5 = \\dfrac{235}{1024} \\approx 0{,}229$. Khi chỉ còn $A, B$ thì $P(A\\text{ thua}) = \\dfrac{1}{3}$. Ở vòng 2 theo thứ tự $A, B, E$ thì $E$ ngồi cuối nên $P(E\\text{ thua}) = 1$."
+        },
+        {
+          "num": 8,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Một căn bệnh có $1\\%$ dân số mắc phải. Một phương pháp chẩn đoán được phát triển có tỷ lệ chính xác là $99\\%$. Với những người bị bệnh, phương pháp này sẽ đưa ra kết quả dương tính $99\\%$ số trường hợp. Với người không mắc bệnh, phương pháp này cũng chẩn đoán đúng $99/100$ trường hợp.",
+          "statements": [
+            "1. Xác suất để người đó mắc bệnh khi chưa kiểm tra là $0{,}01$.",
+            "2. Xác suất để người đó không mắc bệnh khi chưa kiểm tra là $0{,}95$.",
+            "3. Xác suất kết quả dương tính nếu người đó mắc bệnh là $0{,}98$.",
+            "4. Xác suất để người đó mắc bệnh nếu kết quả kiểm tra người đó là dương tính là $0{,}5$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "solution": "$P(B)=0{,}01$, $P(\\overline{B})=0{,}99$, $P(+\\mid B)=0{,}99$. Theo công thức Bayes: $P(B\\mid +) = \\dfrac{0{,}01\\cdot 0{,}99}{0{,}01\\cdot 0{,}99 + 0{,}99\\cdot 0{,}01} = 0{,}5$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798305136944",
       "title": "Kho V-SAT (27/12 · 8 câu)",
       "category": "V-SAT",
