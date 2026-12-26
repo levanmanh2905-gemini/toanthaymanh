@@ -19,7 +19,8 @@ window.TTM_PUBLISHED_DATA = {
       "pass": "123456",
       "packages": [
         "pkg-docs",
-        "pkg-thpt"
+        "pkg-thpt",
+        "pkg-vsat"
       ],
       "expiry": ""
     }
