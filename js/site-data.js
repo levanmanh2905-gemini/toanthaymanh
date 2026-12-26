@@ -2,7 +2,7 @@
 window.TTM_PUBLISHED_DATA = {
   "students": [
     {
-      "name": "Mạnh",
+      "name": "chau",
       "email": "1@gmail.com",
       "pass": "123456",
       "packages": [
