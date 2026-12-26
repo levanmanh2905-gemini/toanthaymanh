@@ -12,18 +12,6 @@ window.TTM_PUBLISHED_DATA = {
         "pkg-vact"
       ],
       "expiry": ""
-    },
-    {
-      "name": "Trang",
-      "email": "2@gmail.com",
-      "pass": "123456",
-      "packages": [
-        "pkg-docs",
-        "pkg-thpt",
-        "pkg-vsat",
-        "pkg-vact"
-      ],
-      "expiry": ""
     }
   ],
   "docs": [
