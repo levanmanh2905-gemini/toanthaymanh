@@ -1,19 +1,6 @@
 // Dữ liệu đồng bộ lên GitHub Pages cho mọi học sinh trên mọi thiết bị
 window.TTM_PUBLISHED_DATA = {
-  "students": [
-    {
-      "name": "chau",
-      "email": "1@gmail.com",
-      "pass": "123456",
-      "packages": [
-        "pkg-docs",
-        "pkg-thpt",
-        "pkg-vsat",
-        "pkg-vact"
-      ],
-      "expiry": ""
-    }
-  ],
+  "students": [],
   "docs": [
     {
       "id": "d-1798213208764",
