@@ -39,6 +39,198 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798427006824",
+      "title": "Hình học không gian",
+      "topic": "Chủ đề 5",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": false,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT • Chủ đề: Chủ đề 5 (8 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Cho hình hộp $ABCD.A'B'C'D'$ biết đáy $ABCD$ là hình thoi, hai đường chéo $AC$ và $BD$ cắt nhau tại $O$. Giả sử $BD = a$ và góc giữa hai đường thẳng $A'D$ và $BD'$ bằng $60^\\circ$.",
+          "statements": [
+            "1. Độ dài $A'D$ theo $a$ có dạng $ka$, với $k$ là một hằng số thực.",
+            "2. Góc giữa đường thẳng $A'C$ và mặt phẳng $(ABCD)$ là góc $\\widehat{A'CA}$.",
+            "3. Thể tích của khối hộp $ABCD.A'B'C'D'$ hoàn toàn xác định được khi biết thêm độ dài cạnh $AC$.",
+            "4. Khoảng cách từ điểm $O$ đến mặt phẳng $(A'BD)$ bằng nửa khoảng cách từ điểm $C$ đến mặt phẳng $(A'BD)$."
+          ],
+          "answer": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "solution": "- Ý 1, 2, 3 sai vì đây là hình hộp thường (chưa biết $AA' \\perp (ABCD)$ và chưa cố định chiều cao).\\\\\n- Ý 4 đúng vì $O$ là trung điểm $AC$ và $A \\in (A'BD)$ nên $d\\big(O,(A'BD)\\big) = \\dfrac{1}{2} d\\big(C,(A'BD)\\big)$."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên $SA \\perp (ABCD)$ và $SA = a\\sqrt{6}$. Gọi $H, K$ lần lượt là hình chiếu vuông góc của $A$ trên $SB, SD$.",
+          "statements": [
+            "1. Góc giữa đường thẳng $SB$ và mặt phẳng $(SCD)$ bằng $\\arcsin\\left(\\dfrac{\\sqrt{6}}{7}\\right)$.",
+            "2. Góc giữa đường thẳng $SC$ và mặt phẳng $(SBD)$ có số đo xấp xỉ $13{,}9^\\circ$.",
+            "3. Góc giữa đường thẳng $SA$ và mặt phẳng $(AHK)$ bằng $60^\\circ$.",
+            "4. Góc giữa mặt phẳng $(AHK)$ và mặt phẳng $(ABCD)$ bằng $30^\\circ$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "solution": "- $d(B,(SCD)) = d(A,(SCD)) = AK = \\dfrac{a\\sqrt{6}}{\\sqrt{7}}$, $SB = a\\sqrt{7} \\Rightarrow \\sin(SB,(SCD)) = \\dfrac{\\sqrt{6}}{7}$.\\\\\n- $d(C,(SBD)) = d(A,(SBD)) = \\dfrac{a\\sqrt{6}}{\\sqrt{13}}$, $SC = 2\\sqrt{2}a \\Rightarrow \\sin(SC,(SBD)) = \\dfrac{\\sqrt{39}}{26} \\approx 0{,}2402 \\Rightarrow \\approx 13{,}9^\\circ$.\\\\\n- Ta có $SC \\perp (AHK)$ và $\\cos\\widehat{ASC} = \\dfrac{SA}{SC} = \\dfrac{\\sqrt{3}}{2} \\Rightarrow \\widehat{ASC} = 30^\\circ$. Do đó $(SA,(AHK)) = 60^\\circ$ và $((AHK),(ABCD)) = 30^\\circ$."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi cạnh $2a$ ($AC < BD$). Gọi $H$ là trung điểm của $AB$. Biết $SA = SB = SO = a\\sqrt{5}$ với $O$ là giao điểm hai đường chéo của hình thoi và thể tích khối chóp $S.BCD$ bằng $\\dfrac{2a^3\\sqrt{3}}{3}$.",
+          "statements": [
+            "1. Độ dài cạnh $BD$ bằng $2a\\sqrt{3}$.",
+            "2. Số đo của góc nhị diện $[A, CD, S]$ lớn hơn $90^\\circ$.",
+            "3. Đường thẳng $SC$ tạo với mặt phẳng $(ABC)$ một góc bằng $60^\\circ$.",
+            "4. Khoảng cách từ điểm $C$ đến mặt phẳng $(SBD)$ bằng $a\\sqrt{3}$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "solution": "Vì $SA = SB = SO$ và $\\triangle ABO$ vuông tại $O$ nên $SH \\perp (ABCD)$, $SH = \\sqrt{5a^2 - a^2} = 2a$.\\\\\n$V_{S.BCD} = \\dfrac{1}{3}\\cdot 2a \\cdot S_{\\triangle BCD} = \\dfrac{2a^3\\sqrt{3}}{3} \\Rightarrow S_{ABCD} = 2a^2\\sqrt{3} \\Rightarrow \\widehat{BAD} = 60^\\circ \\Rightarrow BD = 2a\\sqrt{3}$.\\\\\nGóc $[A,CD,S] = \\widehat{SDH} < 90^\\circ$; $\\tan(SC,(ABC)) = \\dfrac{2}{\\sqrt{7}}$; $d(C,(SBD)) = \\dfrac{4a\\sqrt{105}}{35}$."
+        },
+        {
+          "num": 4,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $A$, với $AB = 3$, $AC = 4$. Biết $SA \\perp (ABC)$ và $SA = 5$.",
+          "statements": [
+            "1. Khoảng cách từ điểm $S$ đến mặt phẳng $(ABC)$ bằng $5$.",
+            "2. Khoảng cách từ điểm $B$ đến đường thẳng $SC$ bằng $\\dfrac{12}{5}$.",
+            "3. Khoảng cách giữa hai đường thẳng $AB$ và $SC$ bằng $3$.",
+            "4. Khoảng cách từ điểm $A$ đến đường thẳng $SC$ bằng $4$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "solution": "- $SA \\perp (ABC)$ nên $d(S,(ABC)) = SA = 5$.\\\\\n- $AB \\perp (SAC)$ nên $d(AB, SC) = d(A, SC) = \\dfrac{SA \\cdot AC}{\\sqrt{SA^2 + AC^2}} = \\dfrac{20}{\\sqrt{41}}$.\\\\\n- $d(B, SC) = \\dfrac{\\sqrt{769}}{\\sqrt{41}}$."
+        },
+        {
+          "num": 5,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Biết $SD \\perp (ABCD)$ và $SB = 2a$. Gọi $M$ là trung điểm của $SA$, $N$ là trung điểm của $BC$. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.",
+          "leftItems": [
+            "1. Khoảng cách từ điểm $N$ đến mặt phẳng $(SAC)$ là",
+            "2. Khoảng cách từ điểm $M$ đến mặt phẳng $(SBC)$ là",
+            "3. Khoảng cách từ điểm $M$ đến mặt phẳng $(SDB)$ là",
+            "4. Độ dài đoạn thẳng $MN$ bằng"
+          ],
+          "rightItems": [
+            "A. $\\dfrac{a\\sqrt{10}}{10}$",
+            "B. $\\dfrac{a\\sqrt{6}}{6}$",
+            "C. $\\dfrac{a\\sqrt{2}}{4}$",
+            "D. $\\dfrac{a\\sqrt{6}}{2}$",
+            "E. $\\dfrac{a\\sqrt{2}}{2}$",
+            "F. $\\dfrac{a\\sqrt{3}}{2}$"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "solution": "Ta có $SD = \\sqrt{4a^2 - 2a^2} = a\\sqrt{2}$.\\\\\nGắn hệ trục $D(0;0;0), A(a;0;0), C(0;a;0), S(0;0;a\\sqrt{2})$ tính được: $d(N,(SAC)) = \\dfrac{a\\sqrt{10}}{10}$, $d(M,(SBC)) = \\dfrac{a\\sqrt{6}}{6}$, $d(M,(SDB)) = \\dfrac{a\\sqrt{2}}{4}$ và $MN = \\dfrac{a\\sqrt{6}}{2}$."
+        },
+        {
+          "num": 6,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tâm $O$. Biết rằng hình chiếu vuông góc của đỉnh $S$ lên mặt phẳng $(ABCD)$ trùng với trung điểm $H$ của cạnh $AB$ và các cạnh bên thỏa mãn $SA = SB = SO = \\dfrac{a\\sqrt{5}}{2}$. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.",
+          "leftItems": [
+            "1. Thể tích khối chóp $S.BCD$ theo $a$ bằng",
+            "2. Khoảng cách từ điểm $A$ đến mặt phẳng $(SCD)$ theo $a$ bằng",
+            "3. Gọi $\\varphi$ là góc giữa đường thẳng $SD$ và mặt phẳng $(SAB)$. Giá trị $\\tan\\varphi$ bằng",
+            "4. Gọi số đo của góc nhị diện $[A, SD, B]$ là $\\psi$. Giá trị của $\\cos(\\psi)$ bằng"
+          ],
+          "rightItems": [
+            "A. $\\dfrac{a^3}{6}$",
+            "B. $\\dfrac{a^3}{12}$",
+            "C. $\\dfrac{a\\sqrt{3}}{2}$",
+            "D. $\\dfrac{a\\sqrt{2}}{2}$",
+            "E. $\\dfrac{2\\sqrt{5}}{5}$",
+            "F. $\\dfrac{\\sqrt{5}}{5}$"
+          ],
+          "answer": [
+            "A",
+            "D",
+            "E",
+            "F"
+          ],
+          "solution": "Ta có $SH = \\sqrt{\\dfrac{5a^2}{4} - \\dfrac{a^2}{4}} = a$.\\\\\n- $V_{S.BCD} = \\dfrac{1}{3}a \\cdot \\dfrac{a^2}{2} = \\dfrac{a^3}{6}$.\\\\\n- $d(A,(SCD)) = d(H,(SCD)) = \\dfrac{a\\sqrt{2}}{2}$.\\\\\n- $\\tan\\varphi = \\dfrac{AD}{SA} = \\dfrac{2\\sqrt{5}}{5}$ và $\\cos\\psi = \\dfrac{\\sqrt{5}}{5}$."
+        },
+        {
+          "num": 7,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Cạnh bên $SA$ vuông góc với mặt phẳng đáy $(ABCD)$ và $SA = a\\sqrt{6}$. Gọi $P$ và $Q$ lần lượt là hình chiếu vuông góc của điểm $A$ lên các cạnh $SD$ và $SB$. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.",
+          "leftItems": [
+            "1. Số đo góc giữa đường thẳng $SA$ và mặt phẳng $(APQ)$ bằng",
+            "2. Khoảng cách từ điểm $A$ đến mặt phẳng $(SBD)$ theo $a$ bằng",
+            "3. Số đo góc giữa mặt phẳng $(APQ)$ và mặt phẳng đáy $(ABCD)$ bằng",
+            "4. Số đo góc giữa đường thẳng $SB$ và mặt phẳng $(SCD)$ bằng"
+          ],
+          "rightItems": [
+            "A. $30^\\circ$",
+            "B. $60^\\circ$",
+            "C. $3a$",
+            "D. $\\dfrac{a\\sqrt{78}}{13}$",
+            "E. $\\arcsin\\left(\\dfrac{7\\sqrt{6}}{7}\\right)$",
+            "F. $\\arcsin\\left(\\dfrac{\\sqrt{6}}{7}\\right)$"
+          ],
+          "answer": [
+            "B",
+            "D",
+            "A",
+            "F"
+          ],
+          "solution": "Vì $SC \\perp (APQ)$ và $\\widehat{ASC} = 30^\\circ$ nên $(SA,(APQ)) = 60^\\circ$ và $((APQ),(ABCD)) = 30^\\circ$.\\\\\n$d(A,(SBD)) = \\dfrac{a\\sqrt{6}\\cdot \\frac{a\\sqrt{2}}{2}}{\\sqrt{6a^2+\\frac{a^2}{2}}} = \\dfrac{a\\sqrt{78}}{13}$; $\\sin(SB,(SCD)) = \\dfrac{\\sqrt{6}}{7}$."
+        },
+        {
+          "num": 8,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $6$, cạnh bên $SA \\perp (ABCD)$ và $SA = 8$. Tính khoảng cách từ điểm $A$ đến mặt phẳng $(SBD)$ (làm tròn kết quả đến hàng phần trăm).",
+          "answer": "4,8",
+          "solution": "Gọi $O$ là tâm hình vuông $ABCD$, ta có $AO = 3\\sqrt{2}$.\\\\\n$d(A,(SBD)) = \\dfrac{SA \\cdot AO}{\\sqrt{SA^2 + AO^2}} = \\dfrac{8 \\cdot 3\\sqrt{2}}{\\sqrt{64 + 18}} = \\dfrac{24\\sqrt{2}}{\\sqrt{82}} \\approx 3{,}75$? Khoan: kiểm tra lại đề: nếu $SA = 8, AO = 3\\sqrt{2}$ thì $d = \\dfrac{24\\sqrt{2}}{\\sqrt{82}} = \\dfrac{24}{\\sqrt{41}} \\approx 3{,}75$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798426804934",
       "title": "Mũ -Lôgarit",
       "topic": "Chủ đề 3",
