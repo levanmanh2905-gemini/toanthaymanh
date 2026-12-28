@@ -39,6 +39,299 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798427620245",
+      "title": "Xác suất có điều kiện",
+      "topic": "Chủ đề 8",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": false,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT • Chủ đề: Chủ đề 8 (16 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Có hai hộp đựng bi. Hộp một chứa $5$ đỏ, $5$ xanh. Hộp hai chứa $6$ đỏ, $4$ xanh. Chuyển $1$ bi từ hộp một sang hộp hai, rồi lấy $1$ bi từ hộp hai. Gọi $A$ là biến cố ``Bi lấy từ hộp hai là đỏ'', $B$ là biến cố ``Bi chuyển từ hộp một là đỏ''.",
+          "statements": [
+            "1. Xác suất của biến cố $B$ là $P(B) = 0{,}5$.",
+            "2. Biết bi chuyển sang là đỏ, xác suất bi lấy ra từ hộp hai là đỏ bằng $\\dfrac{5}{7}$.",
+            "3. Biết bi chuyển sang là xanh, xác suất bi lấy ra từ hộp hai là đỏ bằng $\\dfrac{7}{11}$.",
+            "4. Xác suất để viên bi được lấy ra từ hộp thứ hai là viên bi đỏ là $P(A) = \\dfrac{13}{21}$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "solution": "$P(B) = 0{,}5$. $P(A|B) = \\dfrac{7}{11}$, $P(A|\\overline{B}) = \\dfrac{6}{11}$.\\\\\n$P(A) = 0{,}5\\cdot\\dfrac{7}{11} + 0{,}5\\cdot\\dfrac{6}{11} = \\dfrac{13}{22}$."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Thống kê tại một bệnh viện phụ sản cho thấy trong số các cặp sinh đôi, có $34\\%$ là cặp cùng là con trai, $30\\%$ là cặp cùng là con gái, còn lại là các cặp khác giới tính. Biết rằng các cặp sinh đôi cùng trứng luôn có cùng giới tính; còn các cặp sinh đôi khác trứng, xác suất sinh con trai hay con gái là như nhau và giới tính của mỗi đứa trẻ là độc lập. Gọi $C$ là biến cố ``Cặp sinh đôi cùng trứng'' và $G$ là biến cố ``Cặp sinh đôi cùng giới tính''.",
+          "statements": [
+            "1. Xác suất để chọn được một cặp sinh đôi cùng giới tính là $0{,}64$.",
+            "2. Xác suất để một cặp sinh đôi là khác trứng là $0{,}72$.",
+            "3. Nếu biết cặp sinh đôi đó khác trứng, xác suất để chúng khác giới tính là $0{,}25$.",
+            "4. Nếu biết cặp sinh đôi được chọn có cùng giới tính, xác suất để cặp đó là song sinh cùng trứng khoảng $0{,}44$ (làm tròn đến hàng phần trăm)."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "$P(G) = 0{,}34 + 0{,}30 = 0{,}64$.\\\\\n$P(\\overline{C})\\cdot 0{,}5 = 0{,}36 \\Rightarrow P(\\overline{C}) = 0{,}72 \\Rightarrow P(C) = 0{,}28$.\\\\\n$P(C|G) = \\dfrac{0{,}28}{0{,}64} = 0{,}4375 \\approx 0{,}44$."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Một hộp đựng $7$ viên bi đỏ và $2$ viên bi xanh. Lấy lần lượt $2$ viên bi từ túi và không hoàn lại. Gọi $A$ là biến cố ``lần thứ nhất lấy được viên bi đỏ'' và $B$ là biến cố ``lần thứ hai lấy được viên bi đỏ''.",
+          "statements": [
+            "1. Xác suất để lần thứ nhất lấy được bi đỏ, biết lần thứ hai đã lấy được bi đỏ là $\\dfrac{3}{4}$.",
+            "2. Xác suất để lần thứ nhất lấy được bi đỏ, biết lần thứ hai lấy được bi xanh là $\\dfrac{7}{8}$.",
+            "3. Xác suất để lần thứ nhất lấy được bi xanh, biết lần thứ hai lấy được bi xanh là $\\dfrac{1}{9}$.",
+            "4. Xác suất để lần thứ hai lấy được bi đỏ, biết lần thứ nhất lấy được bi xanh là $\\dfrac{7}{8}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "$P(A|B) = \\dfrac{\\frac{7}{9}\\cdot\\frac{6}{8}}{\\frac{7}{9}} = \\dfrac{3}{4}$; $P(A|\\overline{B}) = \\dfrac{\\frac{7}{9}\\cdot\\frac{2}{8}}{\\frac{2}{9}} = \\dfrac{7}{8}$; $P(\\overline{A}|\\overline{B}) = \\dfrac{1}{8}$; $P(B|\\overline{A}) = \\dfrac{7}{8}$."
+        },
+        {
+          "num": 4,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Thống kê tại tỉnh X cho bảng số liệu: Nhóm hút thuốc có $140$ người bị bệnh phổi và $60$ người không bị bệnh phổi; nhóm không hút thuốc có $120$ người bị bệnh phổi và $680$ người không bị bệnh phổi. Chọn ngẫu nhiên một người dân của tỉnh X.",
+          "statements": [
+            "1. Xác suất để người được chọn bị bệnh phổi bằng $0{,}26$.",
+            "2. Xác suất để người được chọn hút thuốc lá lớn hơn xác suất để người đó bị bệnh phổi.",
+            "3. Biết người được chọn bị bệnh phổi, xác suất để người đó hút thuốc lá lớn hơn $0{,}6$.",
+            "4. Biết người được chọn không hút thuốc lá, xác suất để người đó không bị bệnh phổi bằng $0{,}85$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "solution": "Tổng số người: $1000$. $P(\\text{bệnh}) = \\dfrac{260}{1000} = 0{,}26 > P(\\text{hút}) = 0{,}20$.\\\\\n$P(\\text{hút}|\\text{bệnh}) = \\dfrac{140}{260} \\approx 0{,}54 < 0{,}6$. $P(\\text{không bệnh}|\\text{không hút}) = \\dfrac{680}{800} = 0{,}85$."
+        },
+        {
+          "num": 5,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Một kho hạt giống có hai loại hạt: loại I chiếm $70\\%$ và loại II chiếm $30\\%$. Khả năng nảy mầm của hạt loại I là $80\\%$ và hạt loại II là $90\\%$. Lấy ngẫu nhiên một hạt giống từ kho.",
+          "statements": [
+            "1. Xác suất để hạt giống được chọn là hạt loại I và nảy mầm là $0{,}56$.",
+            "2. Xác suất để hạt giống được chọn nảy mầm là $0{,}85$.",
+            "3. Biết hạt giống được chọn nảy mầm, xác suất nó là hạt loại I là $\\dfrac{56}{83}$.",
+            "4. Biết hạt giống được chọn không nảy mầm, xác suất nó là hạt loại II là $\\dfrac{3}{17}$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "solution": "$P(\\text{I}\\cap\\text{NM}) = 0{,}7\\cdot 0{,}8 = 0{,}56$; $P(\\text{NM}) = 0{,}56 + 0{,}3\\cdot 0{,}9 = 0{,}83$.\\\\\n$P(\\text{I}|\\text{NM}) = \\dfrac{56}{83}$; $P(\\text{II}|\\overline{\\text{NM}}) = \\dfrac{0{,}3\\cdot 0{,}1}{1-0{,}83} = \\dfrac{3}{17}$."
+        },
+        {
+          "num": 6,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "context": "Một hộp chứa $5$ quả cầu màu đỏ và $7$ quả cầu màu xanh (các quả cầu cùng màu là khác nhau). Một người thực hiện lấy ngẫu nhiên lần lượt $3$ quả cầu từ hộp theo phương thức lấy xong không hoàn lại.",
+          "content": "Số phần tử của không gian mẫu $\\Omega$ cho phép thử lấy lần lượt là $3$ quả cầu này là:",
+          "options": [
+            "A. $C_{12}^3$.",
+            "B. $A_{12}^3$.",
+            "C. $12^3$.",
+            "D. $220$."
+          ],
+          "answer": 1,
+          "solution": "Lấy lần lượt $3$ quả cầu không hoàn lại (có kể thứ tự) từ $12$ quả nên $n(\\Omega) = A_{12}^3$."
+        },
+        {
+          "num": 7,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "context": "Một hộp chứa $5$ quả cầu màu đỏ và $7$ quả cầu màu xanh (các quả cầu cùng màu là khác nhau). Một người thực hiện lấy ngẫu nhiên lần lượt $3$ quả cầu từ hộp theo phương thức lấy xong không hoàn lại.",
+          "content": "Xác suất để trong $3$ quả cầu được lấy ra, quả cầu thứ nhất và quả cầu thứ ba cùng màu đỏ, quả cầu thứ hai màu xanh là:",
+          "options": [
+            "A. $\\dfrac{7}{66}$.",
+            "B. $\\dfrac{5}{33}$.",
+            "C. $\\dfrac{1}{22}$.",
+            "D. $\\dfrac{7}{132}$."
+          ],
+          "answer": 0,
+          "solution": "$P = \\dfrac{5}{12}\\cdot\\dfrac{7}{11}\\cdot\\dfrac{4}{10} = \\dfrac{7}{66}$."
+        },
+        {
+          "num": 8,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "context": "Một hộp chứa $5$ quả cầu màu đỏ và $7$ quả cầu màu xanh (các quả cầu cùng màu là khác nhau). Một người thực hiện lấy ngẫu nhiên lần lượt $3$ quả cầu từ hộp theo phương thức lấy xong không hoàn lại.",
+          "content": "Xác suất để trong $3$ quả cầu lấy ra có đúng $2$ quả cầu màu đỏ, biết rằng quả cầu thứ nhất được lấy ra chắc chắn là màu đỏ là:",
+          "options": [
+            "A. $\\dfrac{21}{22}$.",
+            "B. $\\dfrac{14}{33}$.",
+            "C. $\\dfrac{28}{55}$.",
+            "D. $\\dfrac{7}{11}$."
+          ],
+          "answer": 2,
+          "solution": "Quả 1 đã là đỏ, còn lại $4$ đỏ và $7$ xanh. Xác suất lấy được $1$ đỏ và $1$ xanh trong $2$ quả sau là $\\dfrac{C_4^1 \\cdot C_7^1}{C_{11}^2} = \\dfrac{28}{55}$."
+        },
+        {
+          "num": 9,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Có hai đồng xu, một đồng chất và một không đồng chất (sấp gấp đôi ngửa). Lấy ngẫu nhiên một đồng xu rồi gieo. Gọi $A$ là biến cố lấy được đồng xu đồng chất và $B$ là biến cố gieo được mặt sấp. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.",
+          "leftItems": [
+            "1. Xác suất lấy được đồng xu đồng chất $P(A)$ bằng",
+            "2. Xác suất gieo được mặt sấp $P(B)$ bằng",
+            "3. Xác suất mặt sấp với điều kiện lấy được đồng xu đồng chất $P(B|A)$ bằng",
+            "4. Xác suất mặt sấp với điều kiện lấy được đồng xu không đồng chất $P(B|\\overline{A})$ bằng"
+          ],
+          "rightItems": [
+            "A. $\\dfrac{1}{2}$",
+            "B. $\\dfrac{7}{12}$",
+            "C. $\\dfrac{2}{3}$",
+            "D. $\\dfrac{1}{3}$",
+            "E. $\\dfrac{3}{4}$",
+            "F. $\\dfrac{5}{12}$"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "A",
+            "C"
+          ],
+          "solution": "$P(A) = \\dfrac{1}{2}$, $P(B|A) = \\dfrac{1}{2}$, $P(B|\\overline{A}) = \\dfrac{2}{3}$, $P(B) = \\dfrac{1}{2}\\cdot\\dfrac{1}{2} + \\dfrac{1}{2}\\cdot\\dfrac{2}{3} = \\dfrac{7}{12}$."
+        },
+        {
+          "num": 10,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Tỉ lệ người hút thuốc lá là $40\\%$. Trong số người hút thuốc có $30\\%$ chơi thể thao; trong số người không hút thuốc có $45\\%$ chơi thể thao. Gọi $H$ là ``hút thuốc'', $T$ là ``chơi thể thao''. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.",
+          "leftItems": [
+            "1. Xác suất chơi thể thao biết rằng người đó hút thuốc $P(T|H)$ bằng",
+            "2. Xác suất chơi thể thao biết rằng người đó không hút thuốc $P(T|\\overline{H})$ bằng",
+            "3. Xác suất hút thuốc biết rằng người đó chơi thể thao $P(H|T)$ bằng",
+            "4. Xác suất hút thuốc biết rằng người đó không chơi thể thao $P(H|\\overline{T})$ bằng"
+          ],
+          "rightItems": [
+            "A. $0{,}3$",
+            "B. $0{,}45$",
+            "C. $\\dfrac{4}{13}$",
+            "D. $\\dfrac{28}{61}$",
+            "E. $0{,}39$",
+            "F. $0{,}12$"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "solution": "$P(T) = 0{,}4\\cdot 0{,}3 + 0{,}6\\cdot 0{,}45 = 0{,}39$. $P(H|T) = \\dfrac{0{,}12}{0{,}39} = \\dfrac{4}{13}$. $P(H|\\overline{T}) = \\dfrac{0{,}4\\cdot 0{,}7}{1 - 0{,}39} = \\dfrac{28}{61}$."
+        },
+        {
+          "num": 11,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Lớp có $35$ học sinh giỏi Toán hoặc Văn. Có $20$ em giỏi Văn, $23$ em giỏi Toán. Chọn ngẫu nhiên $1$ học sinh. Gọi $V$ là giỏi Văn, $T$ là giỏi Toán. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.",
+          "leftItems": [
+            "1. Xác suất học sinh được chọn giỏi cả hai môn bằng",
+            "2. Xác suất chọn được học sinh giỏi Toán, biết em đó giỏi Văn bằng",
+            "3. Xác suất chọn được học sinh giỏi Văn, biết em đó giỏi Toán bằng",
+            "4. Xác suất học sinh được chọn chỉ giỏi Văn bằng"
+          ],
+          "rightItems": [
+            "A. $\\dfrac{8}{35}$",
+            "B. $\\dfrac{2}{5}$",
+            "C. $\\dfrac{8}{23}$",
+            "D. $\\dfrac{12}{35}$",
+            "E. $\\dfrac{15}{35}$",
+            "F. $\\dfrac{20}{35}$"
+          ],
+          "answer": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "solution": "Số HS giỏi cả hai môn là $20 + 23 - 35 = 8$. Suy ra $P(V\\cap T) = \\dfrac{8}{35}$, $P(T|V) = \\dfrac{8}{20} = \\dfrac{2}{5}$, $P(V|T) = \\dfrac{8}{23}$ và chỉ giỏi Văn là $\\dfrac{12}{35}$."
+        },
+        {
+          "num": 12,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Một thư viện có hai phòng lưu trữ sách riêng biệt là phòng A và phòng B. Khi chọn ngẫu nhiên một cuốn sách từ phòng A, xác suất để chọn được một cuốn sách thuộc chủ đề Khoa học tự nhiên là $0{,}25$ và từ phòng B là $0{,}5$. Một bạn học sinh chọn ngẫu nhiên một phòng rồi lấy một cuốn sách thì thấy đó là cuốn sách Khoa học tự nhiên. Biết xác suất để cuốn sách đó thuộc về phòng A viết dưới dạng phân số tối giản là $\\dfrac{a}{b}$ ($a,b \\in \\mathbb{N}^*$). Tính tổng $a + b$.",
+          "answer": "4",
+          "solution": "$P(A|\\text{KHTN}) = \\dfrac{0{,}5\\cdot 0{,}25}{0{,}5\\cdot 0{,}25 + 0{,}5\\cdot 0{,}5} = \\dfrac{1}{3} \\Rightarrow a + b = 1 + 3 = 4$."
+        },
+        {
+          "num": 13,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Thực hiện khảo sát tại một địa phương mà ở đó số trẻ em nam gấp $1{,}5$ lần số trẻ em nữ, có $8\\%$ số trẻ em nam bị hen phế quản, $5\\%$ số trẻ em nữ bị hen phế quản. Chọn ngẫu nhiên một trẻ em. Giả sử trẻ em được chọn bị hen phế quản. Xác suất chọn được trẻ em nam là bao nhiêu? (Làm tròn kết quả đến hàng phần mười).",
+          "answer": "0,7",
+          "solution": "$P(\\text{Nam}) = 0{,}6$, $P(\\text{Nữ}) = 0{,}4$. $P(\\text{Nam}|\\text{Hen}) = \\dfrac{0{,}6\\cdot 0{,}08}{0{,}6\\cdot 0{,}08 + 0{,}4\\cdot 0{,}05} = \\dfrac{12}{17} \\approx 0{,}7$."
+        },
+        {
+          "num": 14,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Trong một túi có một số viên kẹo cùng loại, chỉ khác màu, trong đó có $6$ viên kẹo màu cam, còn lại là kẹo màu vàng. Hà lấy ngẫu nhiên $1$ viên kẹo trong túi, không trả lại. Sau đó, Hà lại lấy ngẫu nhiên thêm một viên kẹo khác từ trong túi. Biết rằng xác suất để Hà lấy được cả hai viên kẹo màu cam là $\\dfrac{1}{3}$. Hỏi ban đầu trong túi có bao nhiêu viên kẹo?",
+          "answer": "10",
+          "solution": "Gọi tổng số viên kẹo là $n$. Ta có $\\dfrac{6}{n}\\cdot\\dfrac{5}{n-1} = \\dfrac{1}{3} \\Leftrightarrow n(n-1) = 90 \\Rightarrow n = 10$."
+        },
+        {
+          "num": 15,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Một hộp có $5$ viên bi đỏ đánh số từ $1$ đến $5$, $6$ viên bi xanh đánh số từ $1$ đến $6$. Lấy $1$ viên ngẫu nhiên. Tính xác suất lấy được viên màu xanh biết rằng viên đó có số chẵn.",
+          "answer": "0,6",
+          "solution": "Các viên số chẵn gồm $2$ viên đỏ ($2, 4$) và $3$ viên xanh ($2, 4, 6$). Xác suất cần tìm là $\\dfrac{3}{5} = 0{,}6$."
+        },
+        {
+          "num": 16,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Một nhà máy sản xuất bóng đèn có tỉ lệ bóng đèn đạt tiêu chuẩn là $80\\%$. Trước khi xuất ra thị trường, mỗi bóng đèn đều được kiểm tra chất lượng. Tỉ lệ công nhận một bóng đèn đạt tiêu chuẩn là $0{,}9$ và tỉ lệ loại bỏ một bóng hỏng là $0{,}95$. Chọn ngẫu nhiên một bóng đèn đã được công nhận đạt sau kiểm tra. Biết tỉ lệ bóng đạt tiêu chuẩn sau khi qua khâu kiểm tra chất lượng có dạng $\\dfrac{a}{b}$ tối giản ($a, b \\in \\mathbb{N}^*$). Tính tổng $a + b$.",
+          "answer": "145",
+          "solution": "$P(\\text{TC}|\\text{Công nhận}) = \\dfrac{0{,}8\\cdot 0{,}9}{0{,}8\\cdot 0{,}9 + 0{,}2\\cdot 0{,}05} = \\dfrac{0{,}72}{0{,}73} = \\dfrac{72}{73} \\Rightarrow a + b = 72 + 73 = 145$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798427476898",
       "title": "Nguyên hàm - tích phân",
       "topic": "Chủ  đề 7",
