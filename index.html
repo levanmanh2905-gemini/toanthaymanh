@@ -2261,24 +2261,38 @@
           return shuffleArray(clusters);
         });
         const picked = [];
+        const singles = [];
+        const multiClusters = [];
+        topicClusters.forEach(tc => tc.forEach(cl => {
+          if (cl.items.length > 1) multiClusters.push(cl);
+          else singles.push(cl);
+        }));
+        // Ưu tiên bốc nguyên cụm 3 câu (không cắt lẻ cụm) và bù phần còn lại bằng câu đơn
         let round = 0;
         while (picked.length < need) {
           let addedInRound = false;
           for (let i = 0; i < topicClusters.length && picked.length < need; i++) {
             const cl = topicClusters[i][round];
-            if (cl) {
-              if (picked.length + cl.items.length <= need || cl.items.length === 1) {
-                picked.push(...cl.items);
-              } else {
-                picked.push(...cl.items.slice(0, need - picked.length));
-              }
+            if (!cl) continue;
+            if (cl.items.length === 1) {
+              picked.push(cl.items[0]);
+              addedInRound = true;
+            } else if (picked.length + cl.items.length <= need) {
+              picked.push(...cl.items);
               addedInRound = true;
             }
           }
           if (!addedInRound) break;
           round++;
         }
-        return picked;
+        // Nếu vẫn thiếu (ví dụ chỉ có cụm nhiều câu), mới lấy thêm từ câu đơn còn dư hoặc cắt cụm
+        if (picked.length < need) {
+          for (const cl of singles) {
+            if (picked.length >= need) break;
+            if (!picked.includes(cl.items[0])) picked.push(cl.items[0]);
+          }
+        }
+        return picked.slice(0, need);
       }
       const picked = [];
       let round = 0;
@@ -3069,6 +3083,20 @@
       return `Từ câu hỏi ${s} đến ${e}, thí sinh nhập đáp số ngắn vào ô trả lời.`;
     };
 
+    // Tự động tách \dulieu{...} / \context{...} nếu câu hỏi cũ lưu trước đây vẫn còn dính trong content
+    qs.forEach(q => {
+      if (!q.context && typeof q.content === 'string') {
+        const m = q.content.match(/\\(?:dulieu|context)\b/);
+        if (m && m.index !== undefined) {
+          const res = extractBalancedArgs(q.content, m.index + m[0].length, 1);
+          if (res.args.length) {
+            q.context = res.args[0].trim();
+            q.content = (q.content.slice(0, m.index) + q.content.slice(res.endPos)).trim();
+          }
+        }
+      }
+    });
+
     // Nhóm các câu có chung context/dữ liệu để chỉ hiển thị hộp dữ liệu 1 lần ở đầu cụm
     const contextHeaderAt = {};
     let i = 0;
@@ -3252,6 +3280,16 @@
     document.getElementById('q-number-badge').textContent = 'Câu ' + localNum;
     document.getElementById('q-point-badge').textContent = qPt + ' điểm';
 
+    if (!q.context && typeof q.content === 'string') {
+      const m = q.content.match(/\\(?:dulieu|context)\b/);
+      if (m && m.index !== undefined) {
+        const res = extractBalancedArgs(q.content, m.index + m[0].length, 1);
+        if (res.args.length) {
+          q.context = res.args[0].trim();
+          q.content = (q.content.slice(0, m.index) + q.content.slice(res.endPos)).trim();
+        }
+      }
+    }
     const ctxBox = document.getElementById('q-context-box');
     if (q.context) { ctxBox.innerHTML = q.context; ctxBox.classList.remove('hidden'); }
     else { ctxBox.innerHTML = ''; ctxBox.classList.add('hidden'); }
