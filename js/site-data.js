@@ -39,6 +39,282 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798426804934",
+      "title": "Mũ -Lôgarit",
+      "topic": "Chủ đề 3",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": false,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT • Chủ đề: Chủ đề 3 (17 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Một người gửi vào ngân hàng số tiền $30$ triệu đồng với lãi suất $0{,}48\\%$/tháng. Sau đúng một tháng kể từ ngày gửi, người này gửi đều đặn thêm vào $1$ triệu đồng; hai lần gửi liên tiếp cách nhau đúng $1$ tháng. Giả định rằng lãi suất không thay đổi và người này không rút tiền ra.",
+          "statements": [
+            "1. Sau khi gửi thêm $1$ triệu đồng lần đầu tiên thì số tiền người đó có được là $31\\,144\\,000$ đồng.",
+            "2. Sau đó $18$ tháng thì người đó đủ tiền mua chiếc xe trị giá $50$ triệu đồng.",
+            "3. Số tiền người đó có được sau $12$ tháng kể từ lần gửi đầu tiên là $40$ triệu đồng (làm tròn đến phần đơn vị).",
+            "4. Sau $2$ năm người đó có được số tiền $59$ triệu đồng (làm tròn đến phần đơn vị)."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "Sau $n$ tháng, số tiền có được là $T_n = 30(1{,}0048)^n + \\dfrac{(1{,}0048)^n - 1}{0{,}0048}$ (triệu đồng).\\\\\n- $T_1 = 30(1{,}0048) + 1 = 31{,}144$ triệu đồng ($31\\,144\\,000$ đồng).\\\\\n- $T_{12} \\approx 44{,}09$ triệu; $T_{18} \\approx 51{,}46 > 50$ triệu; $T_{24} \\approx 59{,}02 \\approx 59$ triệu."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Thầy Kiên gửi $100$ triệu đồng vào ngân hàng lãi kép, kì hạn $12$ tháng, lãi suất $6\\%$/năm. Số tiền $x$ (triệu) sau $y$ (năm) được tính theo công thức $y = \\log_{1{,}06}\\left(\\dfrac{x}{100}\\right)$.",
+          "statements": [
+            "1. Hàm số $y = \\log_{1{,}06}\\left(\\dfrac{x}{100}\\right)$ đồng biến trên tập xác định.",
+            "2. Sau ít nhất $12$ năm thì thầy Kiên có thể rút ra được số tiền gấp đôi số tiền đã gửi.",
+            "3. Đầu tư dự án $100$ triệu thu về $150$ triệu sau $5$ năm sẽ có lợi nhuận nhiều hơn gửi ngân hàng.",
+            "4. Nếu hằng năm rút $20$ triệu để đóng bảo hiểm, thầy Kiên sẽ đóng được tối đa $6$ năm."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "solution": "- Cơ số $1{,}06 > 1$ nên hàm số đồng biến trên $(0;+\\infty)$.\\\\\n- $y = \\log_{1{,}06}(2) \\approx 11{,}9 \\Rightarrow$ ít nhất $12$ năm.\\\\\n- Sau 5 năm gửi ngân hàng thu $100(1{,}06)^5 \\approx 133{,}82 < 150$ triệu.\\\\\n- Giải $100(1{,}06)^n - 20\\dfrac{1{,}06^n - 1}{0{,}06} \\ge 0 \\Rightarrow n \\le 6{,}12$, tối đa $6$ năm."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Cường độ rung chấn được cho bởi $M = \\log(A) - \\log(A_0)$ (độ Richter). Trận động đất ở Nhật Bản mạnh $9$ độ Richter, trận ở Trung Quốc mạnh $7$ độ Richter.",
+          "statements": [
+            "1. Trận ở Nhật Bản có biên độ rung chấn tối đa gấp $100$ lần trận ở Trung Quốc.",
+            "2. Trận ở Trung Quốc có biên độ rung chấn tối đa gấp $7$ lần trận ở Nhật Bản.",
+            "3. Biên độ rung chấn tối đa của trận động đất ở Nhật Bản là $A_0 \\cdot 10^8$.",
+            "4. Biên độ rung chấn tối đa của trận động đất ở Nhật Bản là $A_0 \\cdot 10^9$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "solution": "$A_{\\text{NB}} = A_0 \\cdot 10^9$, $A_{\\text{TQ}} = A_0 \\cdot 10^7 \\Rightarrow \\dfrac{A_{\\text{NB}}}{A_{\\text{TQ}}} = 10^2 = 100$."
+        },
+        {
+          "num": 4,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Vào ngày $31$ tháng $12$ hằng năm, người ta thực hiện thống kê số lượng chuột túi xám trên một hòn đảo. Năm $2018$ thống kê được $400$ con, năm $2022$ là $600$ con, theo hàm số mũ $P = P_0 e^{kt}$. Tại cùng thời điểm $31/12/2018$, số lượng chuột túi đỏ là $1200$ con và giảm $5\\%$ mỗi năm.",
+          "statements": [
+            "1. Số lượng chuột túi xám tại thời điểm gốc năm $2018$ là $P_0 = 400$.",
+            "2. Hằng số $k$ của chuột túi xám (làm tròn đến bốn chữ số thập phân) là $0{,}1014$.",
+            "3. Số lượng chuột túi đỏ sau $t$ năm được tính theo công thức $P_{\\text{red}} = 1200 \\cdot (0{,}95)^t$.",
+            "4. Vào năm $2030$ thì số chuột túi xám sẽ gấp đôi số chuột túi đỏ."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "solution": "$600 = 400 e^{4k} \\Rightarrow k = \\dfrac{\\ln(1{,}5)}{4} \\approx 0{,}1014$.\\\\\nNăm $2030$ ($t=12$): $P_{\\text{xám}} = 400(1{,}5)^3 = 1350$, còn $2P_{\\text{red}} = 2400(0{,}95)^{12} \\approx 1296{,}86 \\ne 1350$."
+        },
+        {
+          "num": 5,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Số lượng của một loại vi khuẩn $X$ được biểu diễn theo công thức $S(t) = A e^{rt}$. Lúc $0$ giờ sáng, số lượng vi khuẩn $X$ là $150$ con. Sau $3$ giờ, số lượng vi khuẩn $X$ là $450$ con. Cùng thời điểm lúc $0$ giờ, số lượng vi khuẩn $Y$ là $300$ con và tăng $5\\%$ mỗi giờ.",
+          "statements": [
+            "1. Tỉ lệ tăng trưởng $r$ của vi khuẩn $X$ mỗi giờ là $\\dfrac{\\ln 3}{3}$.",
+            "2. Sau $6$ giờ, số lượng vi khuẩn $X$ đạt mức $1350$ con.",
+            "3. Sau $t$ giờ, số lượng vi khuẩn $Y$ được tính bởi công thức $300 \\cdot (1{,}05)^t$.",
+            "4. Vào lúc $2$ giờ sáng (làm tròn đến hàng đơn vị), số lượng vi khuẩn $X$ bằng số lượng vi khuẩn $Y$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "solution": "$450 = 150 e^{3r} \\Rightarrow r = \\dfrac{\\ln 3}{3}$. $S(6) = 150 \\cdot 3^2 = 1350$. Lúc $2$ giờ ($t=2$): $S(2) \\approx 312 \\ne Y(2) \\approx 331$."
+        },
+        {
+          "num": 6,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Cường độ của một trận động đất được tính theo công thức $M = \\log A - \\log A_0$, trong đó $A$ là biên độ rung chấn tối đa và $A_0$ là biên độ chuẩn. Người ta đo được cường độ động đất ở Nhật Bản là $8$ độ Richter và ở Trung Quốc là $6$ độ Richter.",
+          "statements": [
+            "1. Biên độ rung chấn tối đa của trận động đất tại Nhật Bản gấp $10^8$ lần biên độ chuẩn.",
+            "2. Biên độ rung chấn tối đa của trận động đất tại Trung Quốc gấp $10^6$ lần biên độ chuẩn.",
+            "3. Cường độ động đất tại Nhật Bản gấp $2$ lần cường độ động đất tại Trung Quốc.",
+            "4. Biên độ rung chấn tối đa của trận động đất tại Nhật Bản gấp $100$ lần biên độ rung chấn tối đa của trận động đất tại Trung Quốc."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "$A_{\\text{NB}} = 10^8 A_0$, $A_{\\text{TQ}} = 10^6 A_0 \\Rightarrow \\dfrac{A_{\\text{NB}}}{A_{\\text{TQ}}} = 100$."
+        },
+        {
+          "num": 7,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Một cái ao có diện tích $1000\\text{ m}^2$, ban đầu thả bèo phủ $4\\%$ mặt hồ. Biết rằng độ phủ của bèo tăng gấp $3$ sau $1$ tuần ($7$ ngày). Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.",
+          "leftItems": [
+            "1. Số ngày tối thiểu để bèo phủ hết mặt hồ",
+            "2. Diện tích mặt hồ được phủ bèo sau $7$ ngày",
+            "3. Diện tích bèo tăng thêm sau $14$ ngày kể từ ngày đầu tiên so với sau $7$ ngày",
+            "4. Nếu cứ sau $7$ ngày vớt ra $60\\%$ lượng bèo thì bèo phủ kín hồ sau"
+          ],
+          "rightItems": [
+            "A. $120\\text{ m}^2$",
+            "B. $18$ tuần",
+            "C. $21$ ngày",
+            "D. $240\\text{ m}^2$",
+            "E. $15$ ngày",
+            "F. $360\\text{ m}^2$"
+          ],
+          "answer": [
+            "C",
+            "A",
+            "D",
+            "B"
+          ],
+          "solution": "Ban đầu bèo phủ $40\\text{ m}^2$. Sau 7 ngày: $40\\cdot 3 = 120\\text{ m}^2$. Sau 14 ngày: $360\\text{ m}^2$ (tăng thêm $240\\text{ m}^2$). Phủ hết hồ: $40\\cdot 3^{t/7} \\ge 1000 \\Rightarrow t \\ge 20{,}51 \\Rightarrow 21$ ngày. Nếu vớt $60\\%$ mỗi tuần: $40\\cdot(1{,}2)^w \\ge 1000 \\Rightarrow w \\ge 17{,}65 \\Rightarrow 18$ tuần."
+        },
+        {
+          "num": 8,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Cho các biểu thức logarit và các điều kiện đi kèm. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.",
+          "leftItems": [
+            "1. Giá trị của $a$ thỏa mãn $\\displaystyle\\sum_{i=1}^{10} \\log_2 x^i = a\\log_2 x$ ($x > 0, x \\ne 1$)",
+            "2. Giá trị của $P = 5\\log_2 a - 2\\log_2 b$ khi $a^5 = (4b)^2$",
+            "3. Giá trị biểu thức $P = 4\\log_2 a + \\log_2 b$ khi $a^4 b = 16$",
+            "4. Giá trị của $m \\cdot n$ khi $\\log_{42} 2 = 1 + m\\log_{42} 3 + n\\log_{42} 7$"
+          ],
+          "rightItems": [
+            "A. $4$",
+            "B. $55$",
+            "C. $1$",
+            "D. $9$",
+            "E. $0$",
+            "F. $10$"
+          ],
+          "answer": [
+            "B",
+            "A",
+            "A",
+            "C"
+          ],
+          "solution": "1. $1+2+\\dots+10 = 55$.\\\\\n2. $\\log_2(a^5/b^2) = \\log_2 16 = 4$.\\\\\n3. $\\log_2(a^4 b) = \\log_2 16 = 4$.\\\\\n4. $\\log_{42} 2 = 1 - \\log_{42} 3 - \\log_{42} 7 \\Rightarrow m = -1, n = -1 \\Rightarrow m\\cdot n = 1$."
+        },
+        {
+          "num": 9,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho $a, b, x > 0$, $a \\ne 1$, $b \\ne 1$, $\\log_a x = 2$ và $\\log_b x = 3$. Tính giá trị biểu thức $\\log_{\\frac{a}{b^2}} x$.",
+          "answer": "-6",
+          "solution": "$\\log_{\\frac{a}{b^2}} x = \\dfrac{1}{\\log_x a - 2\\log_x b} = \\dfrac{1}{\\frac{1}{2} - \\frac{2}{3}} = -6$."
+        },
+        {
+          "num": 10,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho các số thực $x, y$ thỏa mãn $\\log_{x^2+y^2+2}(4x+4y-4) = 1$. Tính giá trị của biểu thức $P = (x-2)^2 + (y-2)^2$.",
+          "answer": "2",
+          "solution": "$x^2 + y^2 + 2 = 4x + 4y - 4 \\Leftrightarrow (x-2)^2 + (y-2)^2 = 2$."
+        },
+        {
+          "num": 11,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Giả sử tỷ lệ lạm phát là $5\\%$ mỗi năm và không đổi. Hỏi sau $3$ năm, sức mua (giá trị thực) của số tiền $50$ triệu đồng hiện nay còn tương đương bao nhiêu triệu đồng (làm tròn đến hai chữ số thập phân)?",
+          "answer": "43,19",
+          "solution": "Giá trị thực sau 3 năm là $\\dfrac{50}{(1{,}05)^3} \\approx 43{,}19$ triệu đồng."
+        },
+        {
+          "num": 12,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho hai số thực dương $a, b$ thỏa mãn $4^{\\log_2(ab)} = 3b$. Tính giá trị của biểu thức $a^2 b$.",
+          "answer": "3",
+          "solution": "$4^{\\log_2(ab)} = (ab)^2 = 3b \\Rightarrow a^2 b = 3$ (do $b > 0$)."
+        },
+        {
+          "num": 13,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Hai căn hộ A, B được cho thuê với giá: Căn A năm $2025$ giá cho thuê là $220$ triệu, mỗi năm sau đó tăng thêm $11$ triệu. Căn B năm $2025$ giá cho thuê là $194$ triệu, mỗi năm sau đó tăng $6\\%$ so với năm liền trước. Hỏi kể từ năm nào thì giá thuê căn hộ B cao hơn căn hộ A?",
+          "answer": "2033",
+          "solution": "Sau $n$ năm kể từ $2025$: $A_n = 220 + 11n$, $B_n = 194(1{,}06)^n$. Với $n=7$ ($2032$): $291{,}7 < 297$; với $n=8$ ($2033$): $309{,}21 > 308$. Vậy kể từ năm $2033$."
+        },
+        {
+          "num": 14,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho $a, b, c$ là các số thực dương thỏa mãn $\\log_a b = 3$ và $\\log_a c = 4$. Tính giá trị biểu thức $P = \\log_a(cb\\sqrt{c})$.",
+          "answer": "9",
+          "solution": "$P = \\log_a b + \\dfrac{3}{2}\\log_a c = 3 + \\dfrac{3}{2}\\cdot 4 = 9$."
+        },
+        {
+          "num": 15,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho các số thực dương $a, b$ thỏa mãn $a^2 b^3 = 32$. Tính giá trị của biểu thức $2\\log_2 a + 3\\log_2 b$.",
+          "answer": "5",
+          "solution": "$2\\log_2 a + 3\\log_2 b = \\log_2(a^2 b^3) = \\log_2 32 = 5$."
+        },
+        {
+          "num": 16,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho $x, y$ là hai số thực dương khác $1$ thỏa mãn $x^2 + 9y^2 = 6xy$. Giá trị của biểu thức $T = \\dfrac{1 + \\log_{12} x + \\log_{12} y}{2\\log_{12}(x + 3y)}$ bằng bao nhiêu?",
+          "answer": "1",
+          "solution": "$(x - 3y)^2 = 0 \\Leftrightarrow x = 3y$. Tử số $= \\log_{12}(12xy) = \\log_{12}(36y^2) = 2\\log_{12}(6y)$; mẫu số $= 2\\log_{12}(6y) \\Rightarrow T = 1$."
+        },
+        {
+          "num": 17,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cường độ một trận động đất được cho bởi $M = \\log A - \\log A_0$. Một trận động đất ở San Francisco có cường độ $7$ độ Richter, một trận ở Nhật Bản có cường độ $9$ độ Richter. Hỏi trận động đất ở Nhật Bản có biên độ gấp bao nhiêu lần biên độ trận động đất ở San Francisco?",
+          "answer": "100",
+          "solution": "$\\log\\dfrac{A_{\\text{NB}}}{A_{\\text{SF}}} = 9 - 7 = 2 \\Rightarrow \\dfrac{A_{\\text{NB}}}{A_{\\text{SF}}} = 10^2 = 100$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798421914884",
       "title": "Mẫu số liệu ghép nhóm",
       "topic": "Chủ đề 4",
