@@ -39,6 +39,301 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798421503547",
+      "title": "Ứng dụng đạo hàm để khát hàm số",
+      "topic": "Chủ đề 2",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": false,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT • Chủ đề: Chủ đề 2 (24 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho hàm số $y = \\dfrac{2x-1}{x+1}$ có đồ thị là $(C)$.",
+          "statements": [
+            "1. Đồ thị hàm số $(C)$ không có đường tiệm cận ngang.",
+            "2. Đồ thị hàm số $(C)$ có đường tiệm cận đứng là $x = 1$.",
+            "3. Đồ thị hàm số $(C)$ có đường tiệm cận đứng là $x = -1$.",
+            "4. Đồ thị hàm số $(C)$ có đường tiệm cận ngang là $y = -1$."
+          ],
+          "answer": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "solution": "Tập xác định $D = \\mathbb{R}\\setminus\\{-1\\}$. TCĐ $x = -1$, TCN $y = 2$."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho hàm số $f(x) = \\dfrac{1}{3}x^3 - x^2 - 3x + 5$.",
+          "statements": [
+            "1. Điểm cực tiểu của hàm số là $x = -1$.",
+            "2. Hàm số đạt cực đại tại $x = 3$.",
+            "3. Giá trị cực tiểu của hàm số là $-4$.",
+            "4. Hàm số đồng biến trên khoảng $(-1;3)$."
+          ],
+          "answer": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "solution": "$f'(x) = x^2 - 2x - 3 = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$. Hàm số đạt cực đại tại $x = -1$ và cực tiểu tại $x = 3$ ($y_{\\text{CT}} = -4$)."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho hàm số $y = \\dfrac{x+1}{x-2}$ có đồ thị là $(C)$.",
+          "statements": [
+            "1. Đồ thị hàm số $(C)$ có đường tiệm cận đứng là $x = 2$.",
+            "2. Hàm số đồng biến trên từng khoảng xác định.",
+            "3. Tồn tại ít nhất một điểm có tọa độ nguyên thuộc đồ thị hàm số.",
+            "4. Không tồn tại một điểm thuộc đồ thị hàm số có tung độ bằng $1$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "solution": "TCĐ $x = 2$, $y' = \\dfrac{-3}{(x-2)^2} < 0$ nên nghịch biến. Với $x = 3 \\Rightarrow y = 4 \\in \\mathbb{Z}$. TCN $y = 1$ không cắt $(C)$."
+        },
+        {
+          "num": 4,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho hàm số $f(x) = x^3 - 3x^2 + 2$.",
+          "statements": [
+            "1. Đạo hàm của hàm số đã cho là $f'(x) = 3x^2 - 6x$.",
+            "2. Hàm số đạt cực tiểu tại $x = 0$.",
+            "3. Giá trị cực tiểu của hàm số là $y = -2$.",
+            "4. Phương trình $f(x) = m$ có đúng $3$ nghiệm phân biệt khi $m \\in (0; 2)$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "solution": "$f'(x) = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ (CĐ, $y = 2$) hoặc $x = 2$ (CT, $y = -2$). PT có 3 nghiệm khi $m \\in (-2; 2)$."
+        },
+        {
+          "num": 5,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho hàm số $y = f(x)$ có đồ thị $(C)$ và $\\lim\\limits_{x\\to 2^+} f(x) = 1$; $\\lim\\limits_{x\\to 2^-} f(x) = 1$; $\\lim\\limits_{x\\to -\\infty} f(x) = 2$; $\\lim\\limits_{x\\to +\\infty} f(x) = 2$.",
+          "statements": [
+            "1. Đường thẳng $y = 2$ là tiệm cận ngang của $(C)$.",
+            "2. Đường thẳng $y = 1$ là tiệm cận ngang của $(C)$.",
+            "3. Đường thẳng $x = 2$ là tiệm cận ngang của $(C)$.",
+            "4. Đường thẳng $x = 2$ là tiệm cận đứng của $(C)$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "solution": "$\\lim\\limits_{x\\to \\pm\\infty} f(x) = 2$ nên $y = 2$ là TCN. Giới hạn tại $x = 2$ hữu hạn nên không có TCĐ $x = 2$."
+        },
+        {
+          "num": 6,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "content": "Cho đường thẳng $d: y = -3x + m$ và đồ thị $(C): y = \\dfrac{2x+1}{x-1}$.",
+          "statements": [
+            "1. Phương trình hoành độ giao điểm của $d$ và $(C)$ là $3x^2 - (m+1)x + m + 1 = 0$ với $x \\ne 1$.",
+            "2. Đường thẳng $d$ cắt đồ thị $(C)$ tại hai điểm phân biệt khi và chỉ khi $m \\in (-\\infty; -1) \\cup (11; +\\infty)$.",
+            "3. Tồn tại giá trị của $m$ để hai giao điểm $A, B$ đối xứng nhau qua tâm đối xứng của đồ thị $(C)$.",
+            "4. Có đúng $1$ giá trị nguyên dương của $m$ để $d$ cắt $(C)$ tại hai điểm $A, B$ sao cho trọng tâm $\\triangle OAB$ thuộc $x - 2y - 2 = 0$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "solution": "$\\Delta = (m+1)(m-11) > 0 \\Leftrightarrow m \\in (-\\infty;-1)\\cup(11;+\\infty)$. Tâm đối xứng $I(1;2) \\Rightarrow m = 5$ (loại). Trọng tâm $G \\in d_0 \\Rightarrow m = -\\dfrac{11}{5} \\notin \\mathbb{Z}^+$."
+        },
+        {
+          "num": 7,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Một xí nghiệp sản xuất gạch men nhận thấy nếu sản xuất $x\\text{ (m}^3\\text{)}$ sản phẩm trong một ngày ($0 < x \\le 20$) thì chi phí cố định là $6$ triệu đồng/ngày, chi phí sản xuất là $3{,}5$ triệu đồng/$\\text{m}^3$ và chi phí vận hành máy móc là $\\dfrac{1}{6}x^2$ triệu đồng. Công thức xác định hàm chi phí trung bình $\\overline{C}(x)$ (triệu đồng) là:",
+          "options": [
+            "A. $\\overline{C}(x) = \\dfrac{1}{6}x + 3{,}5 + 6x$.",
+            "B. $\\overline{C}(x) = \\dfrac{x}{6} + \\dfrac{7}{2} + \\dfrac{6}{x}$.",
+            "C. $\\overline{C}(x) = \\dfrac{1}{6}x^2 + 3{,}5x + 6$.",
+            "D. $\\overline{C}(x) = \\dfrac{x}{6} + 3{,}5$."
+          ],
+          "answer": 1,
+          "solution": "$\\overline{C}(x) = \\dfrac{\\frac{1}{6}x^2 + 3{,}5x + 6}{x} = \\dfrac{x}{6} + \\dfrac{7}{2} + \\dfrac{6}{x}$."
+        },
+        {
+          "num": 8,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Một xí nghiệp sản xuất gạch men có hàm chi phí trung bình $\\overline{C}(x) = \\dfrac{x}{6} + \\dfrac{7}{2} + \\dfrac{6}{x}$ (triệu đồng) với $0 < x \\le 20$. Khi sản xuất $12\\text{ m}^3$ sản phẩm trong một ngày, chi phí trung bình mỗi mét khối là:",
+          "options": [
+            "A. $6$ triệu đồng.",
+            "B. $72$ triệu đồng.",
+            "C. $5{,}5$ triệu đồng.",
+            "D. $4{,}5$ triệu đồng."
+          ],
+          "answer": 0,
+          "solution": "$\\overline{C}(12) = \\dfrac{12}{6} + 3{,}5 + \\dfrac{6}{12} = 6$ triệu đồng."
+        },
+        {
+          "num": 9,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Một xí nghiệp sản xuất gạch men có hàm chi phí trung bình $\\overline{C}(x) = \\dfrac{x}{6} + \\dfrac{7}{2} + \\dfrac{6}{x}$ (triệu đồng) với $0 < x \\le 20$. Để chi phí trung bình đạt giá trị nhỏ nhất, mỗi ngày xí nghiệp nên sản xuất:",
+          "options": [
+            "A. $4\\text{ m}^3$.",
+            "B. $10\\text{ m}^3$.",
+            "C. $6\\text{ m}^3$.",
+            "D. $12\\text{ m}^3$."
+          ],
+          "answer": 2,
+          "solution": "$\\overline{C}'(x) = \\dfrac{1}{6} - \\dfrac{6}{x^2} = 0 \\Leftrightarrow x = 6\\text{ m}^3$."
+        },
+        {
+          "num": 10,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Một công ty sản xuất $x$ sản phẩm ($x > 0$) với chi phí trung bình $\\overline{C}(x) = \\dfrac{45000}{x} + 100 + x^2$ (nghìn đồng) và doanh thu $R(x) = 4600x$ (nghìn đồng). Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match\n{Chi phí để công ty sản xuất được $2$ sản phẩm}\n{Số lượng sản phẩm cần sản xuất để đạt lợi nhuận lớn nhất}\n{Mức lợi nhuận lớn nhất có thể đạt được (làm tròn hàng đơn vị)}\n{Số lượng sản phẩm tối thiểu để bắt đầu có lãi (điểm hòa vốn)}\n{$39$ sản phẩm}\n{$45.208$ nghìn đồng}\n{$11$ sản phẩm}\n{$71.181$ nghìn đồng}\n{$30$ sản phẩm}\n{$50.000$ nghìn đồng}\n{B}{A}{D}{C}",
+          "answer": "",
+          "solution": "$C(x) = x\\overline{C}(x) = x^3 + 100x + 45000 \\Rightarrow C(2) = 45208$. $L(x) = -x^3 + 4500x - 45000$ đạt cực đại nguyên tại $x = 39$ với $L(39) = 71181$. $L(10) < 0 < L(11)$."
+        },
+        {
+          "num": 11,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho hàm số $f: \\mathbb{R} \\to \\mathbb{R}$ có đạo hàm $f'(x) = x^2(x+2)(x-3),\\ \\forall x \\in \\mathbb{R}$. Đặt $g(x) = f(x^2 - 2x)$. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match\n{Số điểm cực trị của hàm số $f(x)$ là}\n{Số điểm cực trị của hàm số $g(x)$ là}\n{Hoành độ điểm cực đại của hàm số $g(x)$ là}\n{Hoành độ điểm cực tiểu của hàm số $f(x)$ là}\n{$2$}\n{$3$}\n{$x = 1$}\n{$x = 3$}\n{$x = -2$}\n{$5$}\n{A}{B}{C}{D}",
+          "answer": "",
+          "solution": "$f'(x)$ đổi dấu qua $x = -2$ (CĐ) và $x = 3$ (CT) nên $f(x)$ có 2 cực trị. $g'(x) = (2x-2)f'(x^2-2x) = 0$ đổi dấu qua $x \\in \\{-1; 1; 3\\}$, đạt cực đại tại $x = 1$."
+        },
+        {
+          "num": 12,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho hàm số $y = f(x) = \\dfrac{x-1}{x^2 - 2mx + 3m + 10}$ trong đó $m$ là tham số nguyên. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match\n{Tập hợp các giá trị của $m$ để đồ thị có đúng một tiệm cận đứng là}\n{Tập hợp các giá trị của $m$ để đồ thị không có tiệm cận đứng là}\n{Điều kiện của $m$ để đồ thị có đúng ba đường tiệm cận là}\n{Điều kiện của $m$ để đồ thị có hai tiệm cận đứng nằm bên phải $Oy$ là}\n{$m \\in \\{-1; 0; 1; 2; 3; 4\\}$}\n{$m \\in \\{5; -2; -11\\}$}\n{$m > 5$}\n{$m \\in (-\\infty; -2) \\cup (5; +\\infty) \\setminus \\{-11\\}$}\n{$m = 1$}\n{$m < -2$}\n{B}{A}{D}{C}",
+          "answer": "",
+          "solution": "Mẫu $h(x) = x^2 - 2mx + 3m + 10$ có $\\Delta' = (m-5)(m+2)$ và $h(1) = m + 11$. Từ đó suy ra từng điều kiện tương ứng."
+        },
+        {
+          "num": 13,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Qua thăm dò dư luận, nếu giá vé mỗi vé là $x$ (nghìn đồng) thì tại $x = 120$ bán được $320$ vé, cứ giảm $10$ nghìn đồng thì bán thêm $50$ vé (sức chứa tối đa $1000$ khán giả). Chi phí cố định là $5$ triệu đồng/ngày và chi phí khác $20$ nghìn đồng/vé. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match\n{Hệ số tự do của hàm cầu $p(x)$ là}\n{Hệ số góc của hàm chi phí $C(x)$ (triệu đồng) là}\n{Lợi nhuận tối đa $P(x)$ (triệu đồng) khi giá vé bán ra là}\n{Số lượng vé bán ra khi đạt lợi nhuận tối đa là}\n{$-\\dfrac{1}{10}$}\n{$920$}\n{$120$}\n{$410$}\n{$28{,}62$}\n{$-5$}\n{B}{A}{E}{D}",
+          "answer": "",
+          "solution": "$p(x) = -5x + 920$; $C(x) = 5 + 0{,}02p(x) = -0{,}1x + 23{,}4$; $P(x) = -0{,}005x^2 + 1{,}02x - 23{,}4$ đạt cực đại tại $x = 102 \\Rightarrow P_{\\max} = 28{,}62$, $p(102) = 410$."
+        },
+        {
+          "num": 14,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho hàm số $y = f(x)$ có bảng biến thiên: đạt cực tiểu bằng $1$ tại $x = -2$ và $x = 2$; đạt cực đại bằng $4$ tại $x = 0$ (và $\\lim\\limits_{x\\to\\pm\\infty} f(x) = +\\infty$). Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match\n{Điểm cực đại của hàm số thuộc khoảng}\n{Giá trị cực tiểu của hàm số thuộc khoảng}\n{Giá trị cực đại của hàm số thuộc khoảng}\n{Điểm cực tiểu của đồ thị hàm số là}\n{$(-2; 0)$}\n{$(-3; 1)$}\n{$(0; 4)$}\n{$(2; 1)$}\n{$(3; 6)$}\n{$(4; 0)$}\n{B}{C}{E}{D}",
+          "answer": "",
+          "solution": "Điểm CĐ là $x = 0 \\in (-3;1)$; giá trị CT là $1 \\in (0;4)$; giá trị CĐ là $4 \\in (3;6)$; điểm CT của đồ thị là $(2;1)$."
+        },
+        {
+          "num": 15,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho hàm số $y = \\dfrac{3x-1}{x-2}$ có đồ thị $(C)$. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải thành nội dung đúng.\n\\match\n{Khoảng cách $M(a; f(a))$ đến hai trục $Ox, Oy$ bằng nhau. Tích các giá trị $a$ bằng}\n{Khoảng cách $M(a; f(a))$ đến hai đường tiệm cận bằng nhau. Tổng các giá trị $a$ bằng}\n{Hai điểm $A, B$ thuộc 2 nhánh của đồ thị. Giá trị nhỏ nhất của $AB$ bằng}\n{Hai điểm $A, B$ thuộc 2 nhánh có $AB$ nhỏ nhất. Khi đó tổng tung độ của $A, B$ bằng}\n{$-1$}\n{$1$}\n{$2\\sqrt{10}$}\n{$4\\sqrt{10}$}\n{$6$}\n{$4$}\n{A}{F}{C}{E}",
+          "answer": "",
+          "solution": "1. $|f(a)| = |a| \\Rightarrow a^2-5a+1=0$ hoặc $a^2+a-1=0$, tích bằng $-1$.\\\\\n2. $(a-2)^2 = 5 \\Rightarrow a_1+a_2 = 4$.\\\\\n3, 4. $AB_{\\min} = 2\\sqrt{10}$ khi $A, B$ đối xứng qua tâm đối xứng $I(2;3)$, nên $y_A + y_B = 6$."
+        },
+        {
+          "num": 16,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Một doanh nghiệp sản xuất $x$ đơn vị sản phẩm ($x > 0$) với chi phí $C(x) = 500 + 0{,}01x^2$ (triệu đồng) và doanh thu $R(x) = 8x$ (triệu đồng). Tính giá trị lợi nhuận tối đa (triệu đồng).",
+          "answer": "1100",
+          "solution": "$L(x) = -0{,}01x^2 + 8x - 500$ đạt cực đại tại $x = 400 \\Rightarrow L_{\\max} = 1100$."
+        },
+        {
+          "num": 17,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho hàm số $f(x) = \\dfrac{2}{3}(x-1)^2(x-3)$. Đặt $g(x) = f(x + f(x))$. Tìm giá trị lớn nhất của hàm số $g(x)$ trên đoạn $[0; 1]$.",
+          "answer": "0",
+          "solution": "Trên $[0;1]$, $f'(x) = \\dfrac{2}{3}(x-1)(3x-7) \\ge 0$ nên $u(x) = x + f(x)$ đồng biến trên $[0;1]$ và nhận giá trị trong $[-2;1]$. Trên $[-2;1]$, $f(u)$ đồng biến nên $\\max g(x) = f(1) = 0$."
+        },
+        {
+          "num": 18,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho hàm số $y = \\dfrac{2x^2 - 4mx + 2}{x - 2}$. Đường thẳng đi qua hai điểm cực trị $A, B$ cắt $Ox, Oy$ tại $M, N$ sao cho $S_{\\Delta OMN} = 2$. Tính tích các giá trị của tham số $m$ thỏa mãn.",
+          "answer": "-1",
+          "solution": "Đường thẳng qua 2 cực trị là $y = 4x - 4m$. $S_{\\Delta OMN} = 2m^2 = 2 \\Leftrightarrow m = \\pm 1$ (thỏa $m < \\frac{5}{4}$). Tích bằng $-1$."
+        },
+        {
+          "num": 19,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Một nhà máy sản xuất $x$ chiếc máy với chi phí mỗi chiếc $C(x) = 1\\,000\\,000 + x$ (đồng) và giá bán mỗi chiếc $P(x) = 2\\,000\\,000 - x$ (đồng). Cần sản xuất và bán bao nhiêu chiếc máy để lợi nhuận lớn nhất?",
+          "answer": "250000",
+          "solution": "$L(x) = x(1\\,000\\,000 - 2x)$ đạt cực đại tại $x = 250\\,000$."
+        },
+        {
+          "num": 20,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho $f(x) = (x-1)(x+2)$ và $F(x)$ là một nguyên hàm của $f(x)$. Hàm số $g(x) = F(x^2)$ có bao nhiêu điểm cực trị?",
+          "answer": "3",
+          "solution": "$g'(x) = 2x(x^2-1)(x^2+2) = 0$ có 3 nghiệm đơn $x \\in \\{-1; 0; 1\\}$."
+        },
+        {
+          "num": 21,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho $f'(x) = x^2(x^2 - 3x + 2)(x^2 - x),\\ \\forall x \\in \\mathbb{R}$. Có bao nhiêu giá trị nguyên dương của $m$ để hàm số $y = f(x^2 - 16x + 2m)$ có đúng $5$ điểm cực trị?",
+          "answer": "31",
+          "solution": "$f(x)$ có 2 cực trị $x=0, x=2$. Yêu cầu $2m - 64 < 0 \\Leftrightarrow m < 32 \\Rightarrow m \\in \\{1;\\dots;31\\}$ (31 giá trị)."
+        },
+        {
+          "num": 22,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho hàm số $f(x) = x - m\\sqrt{2x+1}$ với $m$ là tham số thực. Biết rằng $\\max\\limits_{[0;4]} f(x) = -5$. Tìm giá trị của $m$.",
+          "answer": "5",
+          "solution": "Đặt $t = \\sqrt{2x+1} \\in [1;3]$, $h(t) = \\dfrac{t^2-1}{2} - mt$ đạt max tại biên: $\\max\\{-m; 4 - 3m\\} = -5 \\Rightarrow m = 5$."
+        },
+        {
+          "num": 23,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Gọi $M, m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của $f(x) = x + \\dfrac{9}{x}$ trên đoạn $[1;5]$. Tính $T = 4m - M$.",
+          "answer": "14",
+          "solution": "$M = f(1) = 10$, $m = f(3) = 6 \\Rightarrow T = 4\\cdot 6 - 10 = 14$."
+        },
+        {
+          "num": 24,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "content": "Cho hàm số $y = f(x)$ có $f'(x) = x(x+1)^2(x-1)^3$ xác định trên $\\mathbb{R}$. Số điểm cực trị của hàm số $y = f(x)$ là bao nhiêu?",
+          "answer": "2",
+          "solution": "$f'(x)$ đổi dấu qua $x = 0$ và $x = 1$ (bội lẻ) nên có $2$ điểm cực trị."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798421030996",
       "title": "Dãy số-cấp số cộng-cấp số nhân",
       "topic": "Chủ đề 1",
