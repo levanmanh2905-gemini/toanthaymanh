@@ -544,7 +544,7 @@
         <!-- ===== TAB: PHÒNG LÀM BÀI THI (2 CỘT NHƯ ẢNH MẪU) ===== -->
         <section id="tab-exam-room" class="hidden space-y-4">
           <!-- Thanh tiêu đề đề thi -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="sticky top-16 z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <button type="button" onclick="exitExamRoom()" title="Quay lại danh sách đề"
                 class="w-9 h-9 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">←</button>
@@ -643,7 +643,7 @@
             </div>
 
             <!-- Cột Phải: Danh sách câu hỏi / Phiếu trả lời PDF -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-20">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-36">
               <div class="flex items-center justify-between mb-3">
                 <h3 id="room-right-title" class="font-bold text-[#0f2342] text-sm">Danh sách câu hỏi</h3>
                 <span id="room-progress-text" class="text-xs font-bold text-[#1f6f54]">0/0</span>
@@ -3124,6 +3124,7 @@
     }
 
     let html = '';
+    let activeContextEnd = -1;
     for (let idx = 0; idx < qs.length; idx++) {
       const q = qs[idx];
       const ua = userAnswers[idx];
@@ -3137,16 +3138,19 @@
 
       if (contextHeaderAt[idx]) {
         const ch = contextHeaderAt[idx];
+        activeContextEnd = ch.end - 1;
         let ctxBody = cleanSvgMathText(ch.html)
           .replace(/<strong>\s*Đọc nội dung sau[^<]*<\/strong>\s*(?:<br\s*\/?>)?/i, '');
         const rangeLabel = ch.end > ch.start
           ? `Đọc nội dung sau và trả lời các câu hỏi ${ch.start} đến ${ch.end}`
           : `Đọc nội dung sau và trả lời câu hỏi ${ch.start}`;
         html += `
-          <div class="rounded-xl bg-sky-50 border border-sky-200 p-5 text-sm text-[#0f2342] space-y-2 leading-relaxed">
-            <div class="font-bold italic text-[#0f2342]">${rangeLabel}</div>
-            <div>${ctxBody}</div>
-          </div>`;
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-5 lg:sticky lg:top-36 lg:max-h-[calc(100vh-12rem)] lg:overflow-y-auto rounded-xl bg-sky-50 border border-sky-200 p-5 text-sm text-[#0f2342] space-y-2 leading-relaxed shadow-sm">
+              <div class="font-bold italic text-[#0f2342]">${rangeLabel}</div>
+              <div>${ctxBody}</div>
+            </div>
+            <div class="lg:col-span-7 space-y-5">`;
       }
 
       let statusBadge = '';
@@ -3242,7 +3246,7 @@
       }
 
       html += `
-        <div id="vsat-q-${idx}" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-20">
+        <div id="vsat-q-${idx}" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-36">
           <div class="bg-[#0ea5e9] text-white px-4 py-2 font-bold text-sm flex items-center justify-between">
             <span>Câu ${idx + 1}.</span>
             ${statusBadge}
@@ -3253,6 +3257,13 @@
             ${solHtml}
           </div>
         </div>`;
+
+      if (idx === activeContextEnd) {
+        html += `
+            </div>
+          </div>`;
+        activeContextEnd = -1;
+      }
     }
 
     container.innerHTML = html;
