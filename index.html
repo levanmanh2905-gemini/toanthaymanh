@@ -567,18 +567,6 @@
             </div>
           </div>
 
-          <!-- Bố cục 2 cột: Trái là câu hỏi, Phải là Danh sách câu hỏi -->
-          <div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5 items-start">
-
-            <!-- Cột Trái: Đề PDF (nếu có) + Thẻ câu hỏi -->
-            <div class="space-y-4">
-              <div id="exam-pdf-viewer-box" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-[#0f2342]">
-                  <span>Đề thi trực tuyến (Chỉ xem)</span>
-                  <span class="text-slate-500 font-normal">Chọn đáp án ở phiếu bên phải →</span>
-                </div>
-                <div id="exam-pdf-embed" class="w-full h-[72vh] min-h-[540px] bg-slate-100"></div>
-              </div>
               <!-- Banner kết quả (hiện sau khi nộp bài) -->
               <div id="exam-result-banner" class="hidden bg-white rounded-2xl border-2 border-emerald-400 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -590,6 +578,31 @@
                   <div id="exam-result-max-label" class="text-[11px] text-[#2e7d5b] font-bold uppercase">Điểm / 150</div>
                   <div id="exam-result-score" class="text-3xl font-extrabold text-[#2e7d5b]">0.00</div>
                 </div>
+              </div>
+
+          <!-- Giao diện V-SAT chuẩn (cuộn toàn bộ đề + thanh số câu dưới đáy) -->
+          <div id="vsat-full-view" class="hidden space-y-5 pb-20">
+            <div id="vsat-questions-container" class="space-y-5"></div>
+          </div>
+          <div id="vsat-bottom-nav" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0ea5e9] border-t border-sky-400 shadow-2xl px-3 py-2">
+            <div class="max-w-6xl mx-auto flex items-center justify-center gap-1.5 overflow-x-auto">
+              <button type="button" onclick="vsatNavStep(-1)" class="w-8 h-8 rounded-lg bg-white/90 hover:bg-white text-[#0f2342] font-bold text-sm shrink-0 flex items-center justify-center">‹</button>
+              <div id="vsat-bottom-pills" class="flex items-center gap-1.5"></div>
+              <button type="button" onclick="vsatNavStep(1)" class="w-8 h-8 rounded-lg bg-white/90 hover:bg-white text-[#0f2342] font-bold text-sm shrink-0 flex items-center justify-center">›</button>
+            </div>
+          </div>
+
+          <!-- Bố cục 2 cột: Trái là câu hỏi, Phải là Danh sách câu hỏi -->
+          <div id="exam-standard-layout" class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5 items-start">
+
+            <!-- Cột Trái: Đề PDF (nếu có) + Thẻ câu hỏi -->
+            <div class="space-y-4">
+              <div id="exam-pdf-viewer-box" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-[#0f2342]">
+                  <span>Đề thi trực tuyến (Chỉ xem)</span>
+                  <span class="text-slate-500 font-normal">Chọn đáp án ở phiếu bên phải →</span>
+                </div>
+                <div id="exam-pdf-embed" class="w-full h-[72vh] min-h-[540px] bg-slate-100"></div>
               </div>
 
               <div id="exam-standard-q-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-7 space-y-5">
@@ -1657,7 +1670,8 @@
     );
     out = out.replace(/\\textbf\{([^{}]*)\}/g, '<strong>$1</strong>')
              .replace(/\\(?:textit|emph)\{([^{}]*)\}/g, '<em>$1</em>')
-             .replace(/\\underline\{([^{}]*)\}/g, '<u>$1</u>');
+             .replace(/\\underline\{([^{}]*)\}/g, '<u>$1</u>')
+             .replace(/\\(?:dulieu|context)\{([\s\S]*)\}$/g, '$1');
     return out;
   }
 
@@ -2006,6 +2020,7 @@
       const sec = document.getElementById('tab-' + t);
       if (sec) sec.classList.add('hidden');
     });
+    document.getElementById('vsat-bottom-nav')?.classList.add('hidden');
     const target = document.getElementById('tab-' + tab);
     if (target) target.classList.remove('hidden');
     const navTarget = (tab === 'exam-room' || tab === 'scores') ? 'exams' : (tab === 'course-player' ? 'courses' : tab);
@@ -2228,8 +2243,43 @@
       };
     });
 
-    // Bốc đều theo vòng tròn qua tất cả các chủ đề
+    // Bốc đều theo vòng tròn qua tất cả các chủ đề (giữ nguyên cụm câu hỏi có chung context/dữ liệu)
     const pickEvenly = (type, need) => {
+      if (type === 'mcq') {
+        const topicClusters = perTopicBuckets.map(b => {
+          const clusters = [];
+          let cur = null;
+          b.mcq.forEach(q => {
+            const ctx = (q.context || '').trim();
+            if (ctx && cur && cur.ctx === ctx) {
+              cur.items.push(q);
+            } else {
+              cur = { ctx, items: [q] };
+              clusters.push(cur);
+            }
+          });
+          return shuffleArray(clusters);
+        });
+        const picked = [];
+        let round = 0;
+        while (picked.length < need) {
+          let addedInRound = false;
+          for (let i = 0; i < topicClusters.length && picked.length < need; i++) {
+            const cl = topicClusters[i][round];
+            if (cl) {
+              if (picked.length + cl.items.length <= need || cl.items.length === 1) {
+                picked.push(...cl.items);
+              } else {
+                picked.push(...cl.items.slice(0, need - picked.length));
+              }
+              addedInRound = true;
+            }
+          }
+          if (!addedInRound) break;
+          round++;
+        }
+        return picked;
+      }
       const picked = [];
       let round = 0;
       while (picked.length < need) {
@@ -2672,6 +2722,10 @@
 
   function renderMatrix() {
     if (!activeExam) return;
+    if (isVsatFullMode()) {
+      updateVsatBottomNav();
+      return;
+    }
     const total = activeExam.questions.length;
     let doneCount = 0;
     const groups = [];
@@ -2930,8 +2984,260 @@
     if (codes.length) setTimeout(next, 400);
   }
 
+  function isVsatFullMode() {
+    return !!(activeExam && activeExam.category === 'V-SAT' && !activeExam.pdfKey);
+  }
+
+  function vsatScrollToQ(idx) {
+    currentQIndex = idx;
+    const el = document.getElementById('vsat-q-' + idx);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateVsatBottomNav();
+  }
+
+  function vsatNavStep(delta) {
+    if (!activeExam || !activeExam.questions.length) return;
+    const next = Math.max(0, Math.min(activeExam.questions.length - 1, currentQIndex + delta));
+    vsatScrollToQ(next);
+  }
+
+  function updateVsatBottomNav() {
+    const pills = document.getElementById('vsat-bottom-pills');
+    if (!pills || !activeExam) return;
+    pills.innerHTML = activeExam.questions.map((q, i) => {
+      const ans = isAnswered(i);
+      let cls = 'bg-white text-[#0f2342] hover:bg-sky-50';
+      if (examSubmitted) {
+        if (!ans) cls = 'bg-amber-400 text-white';
+        else if (isQuestionCorrect(q, userAnswers[i])) cls = 'bg-emerald-500 text-white';
+        else cls = 'bg-rose-500 text-white';
+      } else if (ans) {
+        cls = 'bg-emerald-500 text-white';
+      }
+      if (i === currentQIndex) cls += ' ring-2 ring-[#0f2342]';
+      return `<button type="button" onclick="vsatScrollToQ(${i})" class="w-8 h-8 rounded-lg text-xs font-extrabold transition shrink-0 ${cls}">${i + 1}</button>`;
+    }).join('');
+  }
+
+  function selectVsatMcq(i, oi) {
+    userAnswers[i] = oi;
+    updateVsatBottomNav();
+  }
+  function selectVsatTf(i, si, val) {
+    if (!Array.isArray(userAnswers[i])) userAnswers[i] = [null, null, null, null];
+    userAnswers[i][si] = val;
+    updateVsatBottomNav();
+  }
+  function selectVsatMatch(i, li, val) {
+    if (!Array.isArray(userAnswers[i])) userAnswers[i] = ['', '', '', ''];
+    userAnswers[i][li] = val;
+    updateVsatBottomNav();
+  }
+  function setVsatShort(i, val) {
+    userAnswers[i] = val;
+    updateVsatBottomNav();
+  }
+
+  async function renderVsatFullExam() {
+    const container = document.getElementById('vsat-questions-container');
+    if (!container || !activeExam) return;
+    const qs = activeExam.questions || [];
+    const dis = examSubmitted ? 'disabled' : '';
+    const defCfg = loadJson('ttm_exam_defaults', { showSolutions: true });
+    const canShowSol = (currentUser && currentUser.role === 'admin') || defCfg.showSolutions !== false;
+
+    // Tính phạm vi câu cho từng phần để hiển thị hộp hướng dẫn giống giao diện V-SAT chuẩn
+    const partRanges = [];
+    let curPartType = null;
+    qs.forEach((q, idx) => {
+      if (q.type !== curPartType) {
+        curPartType = q.type;
+        partRanges.push({ start: idx, end: idx, type: q.type });
+      } else {
+        partRanges[partRanges.length - 1].end = idx;
+      }
+    });
+    const partStartMap = {};
+    partRanges.forEach(r => { partStartMap[r.start] = r; });
+
+    const partInstruction = r => {
+      const s = String(r.start + 1).padStart(2, '0');
+      const e = String(r.end + 1).padStart(2, '0');
+      if (r.type === 'tf') return `Từ câu hỏi ${s} đến ${e}, thí sinh chọn vào ô Đúng hoặc Sai tương ứng với nội dung ghi ở cột bên phải.`;
+      if (r.type === 'mcq') return `Từ câu hỏi ${s} đến ${e}, thí sinh chọn một phương án đúng nhất A, B, C hoặc D.`;
+      if (r.type === 'match') return `Từ câu hỏi ${s} đến ${e}, thí sinh ghép mỗi nội dung ở cột bên trái với một nội dung phù hợp ở cột bên phải.`;
+      return `Từ câu hỏi ${s} đến ${e}, thí sinh nhập đáp số ngắn vào ô trả lời.`;
+    };
+
+    // Nhóm các câu có chung context/dữ liệu để chỉ hiển thị hộp dữ liệu 1 lần ở đầu cụm
+    const contextHeaderAt = {};
+    let i = 0;
+    while (i < qs.length) {
+      const rawCtx = (qs[i].context || '').trim();
+      if (rawCtx) {
+        let j = i;
+        while (j + 1 < qs.length && (qs[j + 1].context || '').trim() === rawCtx) j++;
+        contextHeaderAt[i] = { start: i + 1, end: j + 1, html: rawCtx };
+        i = j + 1;
+      } else {
+        i++;
+      }
+    }
+
+    let html = '';
+    for (let idx = 0; idx < qs.length; idx++) {
+      const q = qs[idx];
+      const ua = userAnswers[idx];
+
+      if (partStartMap[idx]) {
+        html += `
+          <div class="rounded-xl bg-sky-50 border border-sky-200 px-5 py-3.5 text-sm font-bold italic text-[#0f2342]">
+            ${partInstruction(partStartMap[idx])}
+          </div>`;
+      }
+
+      if (contextHeaderAt[idx]) {
+        const ch = contextHeaderAt[idx];
+        let ctxBody = cleanSvgMathText(ch.html)
+          .replace(/<strong>\s*Đọc nội dung sau[^<]*<\/strong>\s*(?:<br\s*\/?>)?/i, '');
+        const rangeLabel = ch.end > ch.start
+          ? `Đọc nội dung sau và trả lời các câu hỏi ${ch.start} đến ${ch.end}`
+          : `Đọc nội dung sau và trả lời câu hỏi ${ch.start}`;
+        html += `
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-5 text-sm text-[#0f2342] space-y-2 leading-relaxed">
+            <div class="font-bold italic text-[#0f2342]">${rangeLabel}</div>
+            <div>${ctxBody}</div>
+          </div>`;
+      }
+
+      let statusBadge = '';
+      if (examSubmitted) {
+        const ans = isAnswered(idx);
+        if (!ans) statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#0f2342] text-[11px] font-extrabold">Chưa làm</span>';
+        else if (isQuestionCorrect(q, ua)) statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-[#0f2342] text-[11px] font-extrabold">✓ Đúng</span>';
+        else statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold">✕ Sai</span>';
+      }
+
+      let bodyHtml = '';
+      if (q.type === 'tf') {
+        const ansArr = Array.isArray(q.answer) ? q.answer : [false, false, false, false];
+        bodyHtml = `
+          <div class="overflow-x-auto rounded-lg border border-slate-200 mt-3">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-xs font-bold text-[#0f2342] border-b border-slate-200">
+                <tr>
+                  <th class="p-3 w-20 text-center">Đúng</th>
+                  <th class="p-3 w-20 text-center">Sai</th>
+                  <th class="p-3 text-left">Mệnh đề</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${(q.statements || []).map((st, si) => {
+                  const rowBg = examSubmitted
+                    ? (Array.isArray(ua) && ua[si] === ansArr[si] ? 'bg-emerald-50/70' : 'bg-rose-50/70')
+                    : (si % 2 === 1 ? 'bg-slate-50/60' : 'bg-white');
+                  return `<tr class="${rowBg}">
+                    <td class="p-3 text-center"><input type="radio" ${dis} name="vsat_tf_${idx}_${si}" ${Array.isArray(ua) && ua[si] === true ? 'checked' : ''} onchange="selectVsatTf(${idx}, ${si}, true)" class="w-4 h-4 accent-[#0ea5e9] cursor-pointer" /></td>
+                    <td class="p-3 text-center"><input type="radio" ${dis} name="vsat_tf_${idx}_${si}" ${Array.isArray(ua) && ua[si] === false ? 'checked' : ''} onchange="selectVsatTf(${idx}, ${si}, false)" class="w-4 h-4 accent-rose-500 cursor-pointer" /></td>
+                    <td class="p-3 text-[#0f2342]">${st}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      } else if (q.type === 'mcq') {
+        bodyHtml = `
+          <div class="mt-3 border border-slate-200 rounded-lg overflow-hidden divide-y divide-slate-200">
+            ${(q.options || []).map((opt, oi) => {
+              let rowBg = oi % 2 === 0 ? 'bg-slate-100/70 hover:bg-sky-50/60' : 'bg-white hover:bg-sky-50/60';
+              if (examSubmitted) {
+                if (oi === q.answer) rowBg = 'bg-emerald-50 font-semibold';
+                else if (ua === oi) rowBg = 'bg-rose-50';
+              }
+              return `<label class="flex items-center gap-3 px-4 py-3 text-sm text-[#0f2342] cursor-pointer transition ${rowBg}">
+                <input type="radio" ${dis} name="vsat_mcq_${idx}" ${ua === oi ? 'checked' : ''} onchange="selectVsatMcq(${idx}, ${oi})" class="w-4 h-4 accent-[#0ea5e9] shrink-0" />
+                <span>${opt}</span>
+              </label>`;
+            }).join('')}
+          </div>`;
+      } else if (q.type === 'match') {
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F'].slice(0, (q.rightItems || []).length || 6);
+        bodyHtml = `
+          <div class="mt-3 space-y-2.5">
+            ${(q.leftItems || []).map((left, li) => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg border border-slate-200 bg-slate-50/60">
+                <span class="text-sm font-medium text-[#0f2342]">${left}</span>
+                <select ${dis} onchange="selectVsatMatch(${idx}, ${li}, this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold min-w-[140px]">
+                  <option value="">-- Chọn --</option>
+                  ${letters.map(l => `<option value="${l}" ${Array.isArray(ua) && ua[li] === l ? 'selected' : ''}>Phương án ${l}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs text-[#0f2342]">
+              ${(q.rightItems || []).map(r => `<div class="px-2.5 py-1.5 rounded bg-white border border-slate-200">${r}</div>`).join('')}
+            </div>
+          </div>`;
+      } else {
+        const safeVal = String(ua ?? '').replace(/"/g, '&quot;');
+        bodyHtml = `
+          <div class="mt-3 max-w-sm">
+            <input type="text" ${dis} value="${safeVal}" oninput="setVsatShort(${idx}, this.value)" placeholder="Nhập đáp số ngắn..."
+              class="w-full px-4 py-2.5 rounded-lg border-2 border-slate-200 focus:border-[#0ea5e9] focus:outline-none text-sm font-semibold" />
+          </div>`;
+      }
+
+      let solHtml = '';
+      if (examSubmitted && canShowSol) {
+        let ansText = '';
+        if (q.type === 'mcq') ansText = (q.options || [])[q.answer] || '';
+        else if (q.type === 'tf') ansText = (q.answer || []).map((v, k) => `${k + 1}-${v ? 'Đúng' : 'Sai'}`).join(', ');
+        else if (q.type === 'match') ansText = (q.answer || []).map((v, k) => `${k + 1}-${v}`).join(', ');
+        else ansText = q.answer || '';
+        const solText = q.solution && !String(q.solution).startsWith('Đáp án đúng:')
+          ? `<div class="mt-1.5 text-slate-700">${cleanSvgMathText(formatSolutionHtml(q.solution))}</div>`
+          : '';
+        solHtml = `<div class="mt-3 p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs leading-relaxed">
+          <div class="font-bold text-[#1f6f54]">Đáp án đúng: ${ansText}</div>
+          ${solText}
+        </div>`;
+      }
+
+      html += `
+        <div id="vsat-q-${idx}" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-20">
+          <div class="bg-[#0ea5e9] text-white px-4 py-2 font-bold text-sm flex items-center justify-between">
+            <span>Câu ${idx + 1}.</span>
+            ${statusBadge}
+          </div>
+          <div class="p-4 md:p-5 space-y-2 text-[15px] text-[#0f2342] leading-relaxed">
+            <div>${cleanSvgMathText(q.content || '')}</div>
+            ${bodyHtml}
+            ${solHtml}
+          </div>
+        </div>`;
+    }
+
+    container.innerHTML = html;
+    renderTikzContainers(container);
+    renderMath(container);
+    updateVsatBottomNav();
+  }
+
   async function renderCurrentQuestion() {
     if (!activeExam) return;
+    if (isVsatFullMode()) {
+      document.getElementById('exam-standard-layout')?.classList.add('hidden');
+      document.getElementById('vsat-full-view')?.classList.remove('hidden');
+      document.getElementById('vsat-bottom-nav')?.classList.remove('hidden');
+      const tm = document.getElementById('room-timer');
+      if (tm && !examSubmitted) tm.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-amber-400 border border-amber-500 text-[#0f2342] font-mono font-extrabold text-sm shadow-sm';
+      await renderVsatFullExam();
+      return;
+    }
+    document.getElementById('exam-standard-layout')?.classList.remove('hidden');
+    document.getElementById('vsat-full-view')?.classList.add('hidden');
+    document.getElementById('vsat-bottom-nav')?.classList.add('hidden');
+    const tm = document.getElementById('room-timer');
+    if (tm) tm.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-[#0f2342] font-mono font-bold text-sm';
     const q = activeExam.questions[currentQIndex];
     const ua = userAnswers[currentQIndex];
     const sc = activeExam.scoring || { tf: 6, mcq: 6, match: 6, short: 6 };
@@ -3970,11 +4276,18 @@
     return blocks.map((raw, idx) => {
       let body = raw;
       let solution = '';
+      let context = '';
       const lgIdx = body.indexOf('\\loigiai');
       if (lgIdx !== -1) {
         const res = extractBalancedArgs(body, lgIdx + 8, 1);
         if (res.args.length) solution = cleanTexText(res.args[0]);
         body = body.slice(0, lgIdx) + body.slice(res.endPos);
+      }
+      const ctxMatch = body.match(/\\(?:context|dulieu)\b/);
+      if (ctxMatch && ctxMatch.index !== undefined) {
+        const res = extractBalancedArgs(body, ctxMatch.index + ctxMatch[0].length, 1);
+        if (res.args.length) context = cleanTexText(res.args[0]);
+        body = body.slice(0, ctxMatch.index) + body.slice(res.endPos);
       }
 
       const mtIdx = body.indexOf('\\match');
@@ -3996,7 +4309,7 @@
           .map(it => /^[A-F]\./.test(it.t) ? it.t : `${rLetters[it.k]}. ${it.t}`);
         const answer = res.args.slice(10, 14).map(a => cleanTexText(a).toUpperCase().replace(/[^A-F]/g, '') || 'A');
         while (answer.length < 4) answer.push('A');
-        return { num: idx + 1, type: 'match', part: 'Phần III • Ghép nối', content, leftItems, rightItems, answer: answer.slice(0, 4), solution };
+        return { num: idx + 1, type: 'match', part: 'Phần III • Ghép nối', context, content, leftItems, rightItems, answer: answer.slice(0, 4), solution };
       }
       if (tfIdx !== -1) {
         const res = extractBalancedArgs(body, tfIdx + 9, 4);
@@ -4004,7 +4317,7 @@
         const statements = res.args.map((a, k) => `${k + 1}. ${cleanTexText(a)}`);
         const answer = res.args.map(a => /\\True\b/.test(a));
         while (statements.length < 4) { statements.push(''); answer.push(false); }
-        return { num: idx + 1, type: 'tf', part: 'Phần II • Đúng/Sai', content, statements: statements.slice(0, 4), answer: answer.slice(0, 4), solution };
+        return { num: idx + 1, type: 'tf', part: 'Phần II • Đúng/Sai', context, content, statements: statements.slice(0, 4), answer: answer.slice(0, 4), solution };
       }
       if (chIdx !== -1) {
         const res = extractBalancedArgs(body, chIdx + 7, 4);
@@ -4014,15 +4327,15 @@
           if (/\\True\b/.test(a)) ansIdx = k;
           return `${letters[k]}. ${cleanTexText(a)}`;
         });
-        return { num: idx + 1, type: 'mcq', part: 'Phần I • Trắc nghiệm', content, options, answer: ansIdx, solution };
+        return { num: idx + 1, type: 'mcq', part: 'Phần I • Trắc nghiệm', context, content, options, answer: ansIdx, solution };
       }
       if (saIdx !== -1) {
         const res = extractBalancedArgs(body, saIdx + 9, 1);
         const content = cleanTexText(body.slice(0, saIdx));
         const ans = cleanTexText(res.args[0] || '').replace(/\$/g, '');
-        return { num: idx + 1, type: 'short', part: 'Phần III • Trả lời ngắn', content, answer: ans, solution };
+        return { num: idx + 1, type: 'short', part: 'Phần III • Trả lời ngắn', context, content, answer: ans, solution };
       }
-      return { num: idx + 1, type: 'short', part: 'Phần III • Trả lời ngắn', content: cleanTexText(body), answer: '', solution };
+      return { num: idx + 1, type: 'short', part: 'Phần III • Trả lời ngắn', context, content: cleanTexText(body), answer: '', solution };
     });
   }
 
