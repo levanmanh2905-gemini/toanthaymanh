@@ -2227,7 +2227,18 @@
       if (!topicGroupsMap[tKey]) topicGroupsMap[tKey] = { tf: [], mcq: [], match: [], short: [] };
       ex.questions.forEach(q => {
         if ((q.content || q.imgKey) && topicGroupsMap[tKey][q.type]) {
-          topicGroupsMap[tKey][q.type].push(JSON.parse(JSON.stringify(q)));
+          const cloneQ = JSON.parse(JSON.stringify(q));
+          if (!cloneQ.context && typeof cloneQ.content === 'string') {
+            const m = cloneQ.content.match(/\\(?:dulieu|context)\b/);
+            if (m && m.index !== undefined) {
+              const res = extractBalancedArgs(cloneQ.content, m.index + m[0].length, 1);
+              if (res.args.length) {
+                cloneQ.context = res.args[0].trim();
+                cloneQ.content = (cloneQ.content.slice(0, m.index) + cloneQ.content.slice(res.endPos)).trim();
+              }
+            }
+          }
+          topicGroupsMap[tKey][cloneQ.type].push(cloneQ);
         }
       });
     });
