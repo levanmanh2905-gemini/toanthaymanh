@@ -39,6 +39,130 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798427336624",
+      "title": "Hình học Oxyz",
+      "topic": "Chủ đề 6",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": false,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT • Chủ đề: Chủ đề 6 (8 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Trong không gian với hệ trục tọa độ $Oxyz$, cho mặt phẳng $(P): 3x + 2y + 2z - 6 = 0$ cắt các trục tọa độ $Ox, Oy, Oz$ lần lượt tại các điểm $A, B, C$.",
+          "statements": [
+            "1. Tọa độ điểm $B$ là $(0; 3; 0)$.",
+            "2. Tọa độ trọng tâm của tam giác $ABC$ là $G\\left(\\dfrac{2}{3}; 1; 1\\right)$.",
+            "3. Tọa độ trực tâm của tam giác $ABC$ là $H\\left(\\dfrac{18}{17}; \\dfrac{12}{17}; \\dfrac{12}{17}\\right)$.",
+            "4. Diện tích tam giác $ABC$ bằng $\\dfrac{3\\sqrt{17}}{2}$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "solution": "Ta có $A(2;0;0)$, $B(0;3;0)$, $C(0;0;3) \\Rightarrow G\\left(\\dfrac{2}{3}; 1; 1\\right)$.\\\\\nVì tứ diện $OABC$ vuông tại $O$ nên trực tâm $H$ là hình chiếu của $O$ lên $(P)$: $H\\left(\\dfrac{18}{17}; \\dfrac{12}{17}; \\dfrac{12}{17}\\right)$.\\\\\n$\\overrightarrow{AB} \\times \\overrightarrow{AC} = (9;6;6) \\Rightarrow S_{\\triangle ABC} = \\dfrac{1}{2}\\sqrt{9^2+6^2+6^2} = \\dfrac{3\\sqrt{17}}{2}$."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Trong không gian $Oxyz$, cho ba điểm $A(1;0;0)$, $B(0;1;0)$, $C(0;0;1)$ và đường thẳng $\\Delta$ có phương trình $\\dfrac{x-1}{1} = \\dfrac{y}{-1} = \\dfrac{z}{2}$.",
+          "statements": [
+            "1. Phương trình mặt phẳng $(ABC)$ là $x + y + z = 1$.",
+            "2. Khoảng cách giữa hai mặt phẳng $(ABC): x+y+z-1=0$ và $(Q): 2x+2y+2z+4=0$ bằng $\\dfrac{3}{\\sqrt{3}}$.",
+            "3. Nếu mặt phẳng $(R)$ tạo với đường thẳng $\\Delta$ một góc $30^\\circ$ thì với mọi vectơ pháp tuyến $\\vec{n}$ của $(R)$ ta có $\\dfrac{|\\vec{n}\\cdot\\vec{u}|}{|\\vec{n}|\\cdot|\\vec{u}|} = \\dfrac{\\sqrt{3}}{2}$, với $\\vec{u}$ là vectơ chỉ phương của $\\Delta$.",
+            "4. Có $2$ mặt phẳng đi qua hai điểm $A$ và $B$ và tạo với trục $Ox$ một góc $30^\\circ$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "solution": "- $(ABC): \\dfrac{x}{1} + \\dfrac{y}{1} + \\dfrac{z}{1} = 1 \\Leftrightarrow x + y + z = 1$.\\\\\n- $(Q): x + y + z + 2 = 0 \\Rightarrow d((ABC),(Q)) = \\dfrac{|2 - (-1)|}{\\sqrt{3}} = \\dfrac{3}{\\sqrt{3}}$.\\\\\n- Ý 3 sai vì $\\sin 30^\\circ = \\dfrac{1}{2} \\ne \\dfrac{\\sqrt{3}}{2}$.\\\\\n- Mặt phẳng qua $A, B$ có $\\vec{n} = (a; a; c)$ tạo với $Ox$ góc $30^\\circ \\Leftrightarrow \\dfrac{|a|}{\\sqrt{2a^2+c^2}} = \\dfrac{1}{2} \\Leftrightarrow c = \\pm a\\sqrt{2}$ (có 2 mặt phẳng)."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Trong không gian với hệ trục tọa độ $Oxyz$, cho $A(0;0;2)$, $B(1;1;0)$ và mặt cầu $(S): x^2 + y^2 + (z-1)^2 = \\dfrac{1}{4}$ có tâm $I$ và bán kính $R$.",
+          "statements": [
+            "1. Mặt cầu $(S)$ có tâm $I(0;0;1)$.",
+            "2. Điểm $A$ nằm trong mặt cầu.",
+            "3. Mặt cầu tâm $A$ và đi qua $B$ có bán kính bằng $\\sqrt{6}$.",
+            "4. Điểm $M$ thay đổi thuộc $(S)$, giá trị nhỏ nhất của biểu thức $MA^2 + 2MB^2$ bằng $5$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "solution": "- $I(0;0;1)$, $R = \\dfrac{1}{2}$. $IA = 1 > R$ nên $A$ nằm ngoài $(S)$. $AB = \\sqrt{6}$.\\\\\n- Gọi $K\\left(\\dfrac{2}{3}; \\dfrac{2}{3}; \\dfrac{2}{3}\\right)$ thỏa $\\overrightarrow{KA} + 2\\overrightarrow{KB} = \\vec{0}$. Ta có $MA^2 + 2MB^2 = 3MK^2 + 4$.\\\\\nVì $IK = 1 > R$ nên $MK_{\\min} = 1 - \\dfrac{1}{2} = \\dfrac{1}{2} \\Rightarrow (MA^2 + 2MB^2)_{\\min} = 3\\cdot\\dfrac{1}{4} + 4 = 4{,}75 \\ne 5$."
+        },
+        {
+          "num": 4,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Một khinh khí cầu nghiên cứu khí tượng đang bay ở độ cao $50\\text{ km}$ và nhận được tín hiệu từ ba vệ tinh có tọa độ trong không gian $Oxyz$ (đơn vị $\\text{km}$) là $A(103; 204; 62)$, $B(106; 208; 74)$, $C(105; 212; 134)$. Biết khoảng cách từ vị trí $M$ của khinh khí cầu đến các vệ tinh lần lượt là $MA = 13\\text{ km}$, $MB = 26\\text{ km}$, $MC = 85\\text{ km}$. Tính khoảng cách từ khinh khí cầu đến gốc tọa độ $O$ (làm tròn kết quả đến hàng đơn vị của $\\text{km}$).",
+          "answer": "229",
+          "solution": "Vì độ cao là $50\\text{ km}$ nên $M(x; y; 50)$. Thay vào $MA=13, MB=26, MC=85$ ta được $(x-103)^2+(y-204)^2=25$, $(x-106)^2+(y-208)^2=100$, $(x-105)^2+(y-212)^2=169$.\\\\\nGiải hệ được $M(100; 200; 50) \\Rightarrow OM = \\sqrt{100^2 + 200^2 + 50^2} = \\sqrt{52500} \\approx 229\\text{ km}$."
+        },
+        {
+          "num": 5,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Trong không gian $Oxyz$, một vệ tinh di chuyển trên quỹ đạo là mặt phẳng $(P): x - 2y + z - 1 = 0$. Có hai trạm phát tín hiệu cố định đặt tại $A(501; 500; 500)$ và $B(501; 0; 1000)$. Tìm vị trí $M$ trên $(P)$ sao cho $MA = MB$ và $MA + MB$ ngắn nhất. Khi đó, hãy tính độ cao của vệ tinh so với mặt đất (mặt phẳng $Oxy$), biết $1$ đơn vị đo tương ứng với $1\\text{ m}$.",
+          "answer": "1000",
+          "solution": "Tập hợp điểm cách đều $A, B$ là mặt phẳng trung trực $(Q): z - y - 500 = 0$.\\\\\nGiao tuyến $\\Delta = (P) \\cap (Q)$ có dạng $M(t - 499; t; t + 500)$.\\\\\nTrung điểm $I(501; 250; 750)$ của $AB$ có hình chiếu lên $\\Delta$ ứng với $t = 500$, cho $M(1; 500; 1000)$. Độ cao $z_M = 1000\\text{ m}$."
+        },
+        {
+          "num": 6,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Trong không gian với hệ tọa độ $Oxyz$, hệ thống định vị GPS xác định vị trí điểm $M(a;b;c)$ bằng 4 vệ tinh tại $A(3;-1;6)$, $B(1;4;8)$, $C(7;9;6)$, $D(7;-15;18)$ với khoảng cách lần lượt là $MA = 6$, $MB = 7$, $MC = 12$, $MD = 24$. Tính giá trị biểu thức $T = a + b + c$.",
+          "answer": "2",
+          "solution": "Trừ từng vế các phương trình mặt cầu $(x-3)^2+(y+1)^2+(z-6)^2=36$, $(x-1)^2+(y-4)^2+(z-8)^2=49$, $(x-7)^2+(y-9)^2+(z-6)^2=144$ ta giải được $M(-1; 1; 2)$ (thỏa $MD = 24$). Vậy $T = -1 + 1 + 2 = 2$."
+        },
+        {
+          "num": 7,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Trong hệ trục $Oxyz$ cho trước, đơn vị trên trục là mét, cho một trạm thu phát sóng 5G có bán kính vùng phủ sóng ở ngưỡng $600\\text{ m}$, được đặt ở vị trí $I(200; 450; 60)$. Tìm giá trị lớn nhất của $m$ (làm tròn đến hàng đơn vị) để một người dùng điện thoại ở vị trí $A(m+100; m+370; 0)$ có thể sử dụng dịch vụ của trạm nói trên.",
+          "answer": "512",
+          "solution": "Điều kiện $IA \\le 600 \\Leftrightarrow (m-100)^2 + (m-80)^2 + 60^2 \\le 600^2 \\Leftrightarrow m^2 - 180m - 170000 \\le 0 \\Leftrightarrow m \\le 90 + \\sqrt{178100} \\approx 512{,}02$. Vậy $m_{\\max} = 512$."
+        },
+        {
+          "num": 8,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Trong không gian với hệ tọa độ $Oxyz$ cho hình lăng trụ tam giác đều $ABC.A_1B_1C_1$ có điểm $A_1(\\sqrt{3}; -1; 1)$, hai đỉnh $B, C$ thuộc trục $Oz$ và $AA_1 = 1$ ($C$ không trùng với $O$). Biết $\\vec{u} = (a; b; 2)$ là một vectơ chỉ phương của đường thẳng $A_1 C$. Tính $T = a^2 + b^2$.",
+          "answer": "16",
+          "solution": "Vì $ABC.A_1B_1C_1$ là lăng trụ đều và $B, C \\in Oz$ nên $AA_1 \\perp (ABC)$.\\\\\nGọi $H(0;0;1)$ là hình chiếu của $A_1$ lên $Oz$, ta có $HA_1 = 2 \\Rightarrow HA = \\sqrt{HA_1^2 - AA_1^2} = \\sqrt{3}$.\\\\\nSuy ra cạnh đáy $BC = 2$, $H$ là trung điểm $BC$, nên $C(0;0;2)$.\\\\\n$\\overrightarrow{A_1 C} = (-\\sqrt{3}; 1; 1) \\parallel (-2\\sqrt{3}; 2; 2) \\Rightarrow a = -2\\sqrt{3}, b = 2 \\Rightarrow T = a^2 + b^2 = 16$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798427006824",
       "title": "Hình học không gian",
       "topic": "Chủ đề 5",
