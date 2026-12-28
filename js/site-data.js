@@ -39,6 +39,212 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798427476898",
+      "title": "Nguyên hàm - tích phân",
+      "topic": "Chủ  đề 7",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": false,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT • Chủ đề: Chủ  đề 7 (13 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Cho hàm số $f(x) = 2\\cos x$ và $g(x) = 2\\sin^2\\dfrac{x}{2}$.",
+          "statements": [
+            "1. $\\displaystyle\\int f(x)\\,\\mathrm{d}x = 2\\sin x + C$.",
+            "2. $\\displaystyle\\int g(x)\\,\\mathrm{d}x = -\\cos x + C$.",
+            "3. $\\displaystyle\\int [f(x) + g(x)]\\,\\mathrm{d}x = x + \\sin x + C$.",
+            "4. $\\displaystyle\\int \\dfrac{f(x)}{g(x) - 1}\\,\\mathrm{d}x = 2x + C$ (biết $x$ thỏa mãn $g(x) \\ne 1$)."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "solution": "Ta có $g(x) = 1 - \\cos x$.\\\\\n- $\\int 2\\cos x\\,\\mathrm{d}x = 2\\sin x + C$; $\\int (1-\\cos x)\\,\\mathrm{d}x = x - \\sin x + C$.\\\\\n- $\\int (1 + \\cos x)\\,\\mathrm{d}x = x + \\sin x + C$.\\\\\n- $\\int \\dfrac{2\\cos x}{-\\cos x}\\,\\mathrm{d}x = \\int (-2)\\,\\mathrm{d}x = -2x + C$."
+        },
+        {
+          "num": 2,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Gọi $F(x)$ là một nguyên hàm của hàm số $f(x) = 2^x$, thỏa mãn $F(0) = \\dfrac{1}{\\ln 2}$.",
+          "statements": [
+            "1. $F'(x) = f(x)$.",
+            "2. $\\displaystyle\\int f(x)\\,\\mathrm{d}x = \\displaystyle\\int 2^x\\,\\mathrm{d}x = 2^x\\cdot\\ln 2 + C$.",
+            "3. $F(x) = \\dfrac{2^x}{\\ln 2} + 1$.",
+            "4. $T = F(0) + F(1) + \\dots + F(2025) = \\dfrac{2^{2026} - 1}{\\ln 2}$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "solution": "$F(x) = \\dfrac{2^x}{\\ln 2} + C$. Vì $F(0) = \\dfrac{1}{\\ln 2} \\Rightarrow C = 0 \\Rightarrow F(x) = \\dfrac{2^x}{\\ln 2}$.\\\\\n$T = \\dfrac{1 + 2 + \\dots + 2^{2025}}{\\ln 2} = \\dfrac{2^{2026} - 1}{\\ln 2}$."
+        },
+        {
+          "num": 3,
+          "type": "tf",
+          "part": "Phần I • Đúng/Sai",
+          "context": "",
+          "content": "Cho hàm số $f(x) = \\cos 3x$.",
+          "statements": [
+            "1. Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì $F(x) = -\\dfrac{1}{3}\\sin(3x) + C$.",
+            "2. Nếu $F(x)$ là một nguyên hàm của $f(x)$ và $F(\\pi) = 1$ thì $F(0) = 1$.",
+            "3. Nếu $F(x)$ là một nguyên hàm của $f(x)$ và $F(0) = 0$ thì $F(\\pi) = 0$.",
+            "4. Nếu $G(x)$ là một nguyên hàm của $f(x)$ thì $G(x) = -\\dfrac{1}{3}\\sin(3x)$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "solution": "Mọi nguyên hàm của $f(x) = \\cos 3x$ đều có dạng $F(x) = \\dfrac{1}{3}\\sin(3x) + C$. Vì $\\sin(3\\pi) = \\sin 0 = 0$ nên $F(\\pi) = F(0) = C$."
+        },
+        {
+          "num": 4,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "context": "Một chất điểm chuyển động thẳng trên một trục số. Tính từ lúc bắt đầu chuyển động, chất điểm chuyển động với gia tốc biến thiên theo thời gian $t$ là $a(t) = 4 - 0{,}2t\\text{ (m/s}^2\\text{)}$.",
+          "content": "Vận tốc cực tiểu của chất điểm trong khoảng thời gian từ giây thứ $2$ đến giây thứ $6$ là bao nhiêu?",
+          "options": [
+            "A. $7{,}2\\text{ m/s}$.",
+            "B. $7{,}6\\text{ m/s}$.",
+            "C. $20{,}4\\text{ m/s}$.",
+            "D. $40\\text{ m/s}$."
+          ],
+          "answer": 1,
+          "solution": "$v(t) = \\int (4 - 0{,}2t)\\,\\mathrm{d}t = 4t - 0{,}1t^2$ (vì $v(0) = 0$). Trên $[2;6]$, $v'(t) = a(t) > 0$ nên $v_{\\min} = v(2) = 7{,}6\\text{ m/s}$."
+        },
+        {
+          "num": 5,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "context": "Một chất điểm chuyển động thẳng trên một trục số. Tính từ lúc bắt đầu chuyển động, chất điểm chuyển động với gia tốc biến thiên theo thời gian $t$ là $a(t) = 4 - 0{,}2t\\text{ (m/s}^2\\text{)}$.",
+          "content": "Quãng đường vật đi được trong khoảng thời gian từ giây thứ $10$ đến giây thứ $12$ là bao nhiêu?",
+          "options": [
+            "A. $54{,}4\\text{ m}$.",
+            "B. $58{,}2\\text{ m}$.",
+            "C. $63{,}7\\text{ m}$.",
+            "D. $65{,}1\\text{ m}$."
+          ],
+          "answer": 2,
+          "solution": "$S = \\displaystyle\\int_{10}^{12} (4t - 0{,}1t^2)\\,\\mathrm{d}t = \\left(2t^2 - \\dfrac{0{,}1}{3}t^3\\right)\\Big|_{10}^{12} \\approx 63{,}7\\text{ m}$."
+        },
+        {
+          "num": 6,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "context": "Một chất điểm chuyển động thẳng trên một trục số. Tính từ lúc bắt đầu chuyển động, chất điểm chuyển động với gia tốc biến thiên theo thời gian $t$ là $a(t) = 4 - 0{,}2t\\text{ (m/s}^2\\text{)}$.",
+          "content": "Gia tốc của chất điểm tại thời điểm mà vận tốc của nó bị triệt tiêu (không tính lúc xuất phát) là bao nhiêu?",
+          "options": [
+            "A. $4\\text{ m/s}^2$.",
+            "B. $0\\text{ m/s}^2$.",
+            "C. $-2\\text{ m/s}^2$.",
+            "D. $-4\\text{ m/s}^2$."
+          ],
+          "answer": 3,
+          "solution": "$v(t) = 4t - 0{,}1t^2 = 0 \\Leftrightarrow t = 40\\text{ s}$ ($t > 0$). Khi đó $a(40) = 4 - 0{,}2\\cdot 40 = -4\\text{ m/s}^2$."
+        },
+        {
+          "num": 7,
+          "type": "match",
+          "part": "Phần III • Ghép nối",
+          "context": "",
+          "content": "Cho hai hàm số $f(x) = 2^x$ và $g(x) = 3^x$. Hãy ghép mỗi nội dung ở cột bên trái với một nội dung ở cột bên phải để được khẳng định đúng.",
+          "leftItems": [
+            "1. $\\displaystyle\\int [f(x) + g(x)]\\,\\mathrm{d}x$ là",
+            "2. $\\displaystyle\\int [f(x) - g(x)]\\,\\mathrm{d}x$ là",
+            "3. $\\displaystyle\\int [f(x)\\cdot g(x)]\\,\\mathrm{d}x$ là",
+            "4. $\\displaystyle\\int \\dfrac{f(x)}{g(x)}\\,\\mathrm{d}x$ là"
+          ],
+          "rightItems": [
+            "A. $2^x\\ln 2 + 3^x\\ln 3 + C$.",
+            "B. $\\dfrac{2^x}{\\ln 2} + \\dfrac{3^x}{\\ln 3} + C$.",
+            "C. $\\left(\\dfrac{2}{3}\\right)^x \\cdot \\dfrac{1}{\\ln 2 - \\ln 3} + C$.",
+            "D. $6^x \\cdot \\dfrac{1}{\\ln 2 + \\ln 3} + C$.",
+            "E. $\\dfrac{2^x}{\\ln 2} - \\dfrac{3^x}{\\ln 3} + C$.",
+            "F. $\\dfrac{6^x}{\\ln 2 \\cdot \\ln 3} + C$."
+          ],
+          "answer": [
+            "B",
+            "E",
+            "D",
+            "C"
+          ],
+          "solution": "Áp dụng công thức $\\displaystyle\\int a^x\\,\\mathrm{d}x = \\dfrac{a^x}{\\ln a} + C$ với $a = 2, 3, 6, \\dfrac{2}{3}$."
+        },
+        {
+          "num": 8,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho hàm số $f(x)$ liên tục trên đoạn $[-1;0]$ thỏa mãn $f(0) = -1$ và $\\displaystyle\\int_{-1}^0 f'(x)\\,\\mathrm{d}x = 6$. Tính giá trị của $f(-1)$.",
+          "answer": "-7",
+          "solution": "$\\displaystyle\\int_{-1}^0 f'(x)\\,\\mathrm{d}x = f(0) - f(-1) = 6 \\Rightarrow f(-1) = -1 - 6 = -7$."
+        },
+        {
+          "num": 9,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho $\\displaystyle\\int_{-3}^0 f(x)\\,\\mathrm{d}x = -1$ và $\\displaystyle\\int_0^1 f(x)\\,\\mathrm{d}x = 3$. Tính $\\displaystyle\\int_{-3}^1 f(x)\\,\\mathrm{d}x$.",
+          "answer": "2",
+          "solution": "$\\displaystyle\\int_{-3}^1 f(x)\\,\\mathrm{d}x = \\displaystyle\\int_{-3}^0 f(x)\\,\\mathrm{d}x + \\displaystyle\\int_0^1 f(x)\\,\\mathrm{d}x = -1 + 3 = 2$."
+        },
+        {
+          "num": 10,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho $\\displaystyle\\int_{-1}^2 f(x)\\,\\mathrm{d}x = -1$ và $\\displaystyle\\int_2^5 f(x)\\,\\mathrm{d}x = 4$. Tính $\\displaystyle\\int_{-1}^5 f(x)\\,\\mathrm{d}x$.",
+          "answer": "3",
+          "solution": "$\\displaystyle\\int_{-1}^5 f(x)\\,\\mathrm{d}x = -1 + 4 = 3$."
+        },
+        {
+          "num": 11,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho $\\displaystyle\\int_0^2 f(x)\\,\\mathrm{d}x = -1$ và $\\displaystyle\\int_7^2 f(x)\\,\\mathrm{d}x = 4$. Tính $\\displaystyle\\int_0^7 f(x)\\,\\mathrm{d}x$.",
+          "answer": "-5",
+          "solution": "$\\displaystyle\\int_2^7 f(x)\\,\\mathrm{d}x = -4 \\Rightarrow \\displaystyle\\int_0^7 f(x)\\,\\mathrm{d}x = -1 + (-4) = -5$."
+        },
+        {
+          "num": 12,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Cho $\\displaystyle\\int_2^0 f(x)\\,\\mathrm{d}x = -3$ và $\\displaystyle\\int_7^2 f(x)\\,\\mathrm{d}x = 4$. Tính $\\displaystyle\\int_0^7 f(x)\\,\\mathrm{d}x$.",
+          "answer": "-1",
+          "solution": "$\\displaystyle\\int_0^2 f(x)\\,\\mathrm{d}x = 3$ và $\\displaystyle\\int_2^7 f(x)\\,\\mathrm{d}x = -4 \\Rightarrow \\displaystyle\\int_0^7 f(x)\\,\\mathrm{d}x = 3 - 4 = -1$."
+        },
+        {
+          "num": 13,
+          "type": "short",
+          "part": "Phần IV • Trả lời ngắn",
+          "context": "",
+          "content": "Một vật chuyển động trong $7$ giờ với vận tốc $v\\text{ (km/h)}$ phụ thuộc vào thời gian $t\\text{ (h)}$. Trong $3$ giờ đầu ($0 \\le t \\le 3$), đồ thị $v(t)$ là một phần Parabol có đỉnh $I(2;8)$, trục đối xứng song song với trục tung và đi qua điểm $(0;1)$; trong $4$ giờ còn lại ($3 \\le t \\le 7$), đồ thị là đoạn thẳng song song trục hoành. Tính quãng đường $S$ mà vật di chuyển trong $7$ giờ đó.",
+          "answer": "43,75",
+          "solution": "Trên $[0;3]$: $v(t) = -\\dfrac{7}{4}(t-2)^2 + 8 \\Rightarrow v(3) = 6{,}25$.\\\\\n$S = \\displaystyle\\int_0^3 \\left(-\\dfrac{7}{4}(t-2)^2 + 8\\right)\\mathrm{d}t + 4\\cdot 6{,}25 = 18{,}75 + 25 = 43{,}75\\text{ km}$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798427336624",
       "title": "Hình học Oxyz",
       "topic": "Chủ đề 6",
