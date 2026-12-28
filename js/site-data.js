@@ -12,6 +12,18 @@ window.TTM_PUBLISHED_DATA = {
         "pkg-vact"
       ],
       "expiry": ""
+    },
+    {
+      "name": "Huỳnh Xuân Châu",
+      "email": "chau1@gmail.com",
+      "pass": "123456",
+      "packages": [
+        "pkg-docs",
+        "pkg-thpt",
+        "pkg-vsat",
+        "pkg-vact"
+      ],
+      "expiry": ""
     }
   ],
   "docs": [
