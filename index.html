@@ -765,19 +765,33 @@
               </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <input id="vsat-latex-title" placeholder="Tên gói/đề V-SAT (để trống tự đặt theo ngày)" class="md:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
-              <div class="px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-xs text-slate-600 flex items-center justify-between">
-                <span>Cấu trúc trộn chuẩn:</span>
-                <strong class="text-[#1f6f54]">9 Đ/S · 6 TN · 5 GN · 5 TLN</strong>
-              </div>
+              <select id="vsat-latex-target-id" onchange="loadVsatTargetPack()" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-sm font-semibold text-[#0f2342]">
+                <option value="">+ Tạo gói chủ đề mới</option>
+              </select>
+              <input id="vsat-latex-topic" list="vsat-topic-presets" placeholder="Chủ đề (VD: Hàm số, Tích phân, Oxyz...)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
+              <datalist id="vsat-topic-presets">
+                <option value="Hàm số &amp; Đồ thị"></option>
+                <option value="Mũ - Logarit"></option>
+                <option value="Nguyên hàm - Tích phân"></option>
+                <option value="Hình học Oxyz"></option>
+                <option value="Xác suất &amp; Thống kê"></option>
+                <option value="Dãy số - Cấp số"></option>
+                <option value="Lượng giác"></option>
+                <option value="Hình học không gian"></option>
+                <option value="Tổng hợp nhiều chủ đề"></option>
+              </datalist>
+              <input id="vsat-latex-title" placeholder="Tên gói/đề V-SAT (để trống tự đặt theo chủ đề)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
             </div>
-            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-              <input id="vsat-latex-bank-only" type="checkbox" checked class="accent-[#1f6f54] rounded" />
-              Chỉ dùng làm Ngân hàng trộn đề V-SAT (ẩn đề gốc này khỏi danh sách đề lẻ của học sinh, giữ riêng Đề minh họa)
-            </label>
-            <textarea id="vsat-latex-input" rows="8" placeholder="\begin{ex}&#10;Cho dãy số $(u_n)$ biết $u_n = 2n + 3$.&#10;\choiceTF{\True Dãy số là cấp số cộng}{\True Dãy số tăng}{\True Bị chặn dưới}{Bị chặn trên}&#10;\loigiai{Công sai $d = 2 > 0$.}&#10;\end{ex}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-[#1f6f54]"></textarea>
-            <div id="vsat-latex-status" class="text-xs text-slate-500">Hỗ trợ `\choiceTF` (Đúng/Sai), `\choice` (Trắc nghiệm 4 lựa chọn), `\shortans` (Trả lời ngắn), `\loigiai` và `tikzpicture`.</div>
-            <div id="vsat-latex-preview" class="hidden rounded-xl border border-emerald-200 bg-white p-4 space-y-2 text-xs"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <label class="inline-flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+                <input id="vsat-latex-bank-only" type="checkbox" checked class="accent-[#1f6f54] rounded" />
+                Chỉ dùng làm Ngân hàng trộn đề V-SAT (ẩn đề gốc này khỏi danh sách đề lẻ của học sinh, giữ riêng Đề minh họa)
+              </label>
+              <span class="px-3 py-1 rounded-lg border border-emerald-200 bg-white text-slate-600">Cấu trúc trộn chuẩn: <strong class="text-[#1f6f54]">9 Đ/S · 6 TN · 5 GN · 5 TLN</strong></span>
+            </div>
+            <textarea id="vsat-latex-input" rows="7" placeholder="\begin{ex}&#10;Cho dãy số $(u_n)$ biết $u_n = 2n + 3$.&#10;\choiceTF{\True Dãy số là cấp số cộng}{\True Dãy số tăng}{\True Bị chặn dưới}{Bị chặn trên}&#10;\loigiai{Công sai $d = 2 > 0$.}&#10;\end{ex}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-[#1f6f54]"></textarea>
+            <div id="vsat-latex-status" class="text-xs text-slate-500">Chọn chủ đề/gói cần cập nhật hoặc dán LaTeX (`\begin{ex}...\end{ex}`) rồi bấm <strong>Kiểm tra &amp; Tách câu</strong> để thêm/xóa từng câu trước khi lưu.</div>
+            <div id="vsat-latex-preview" class="hidden rounded-xl border border-emerald-200 bg-white p-4 space-y-3 text-xs"></div>
           </div>
 
           <!-- Form tạo đề thi mới (Đưa lên đầu cho dễ thao tác) -->
@@ -3239,6 +3253,7 @@
     }
 
     const box = document.getElementById('scoring-config-list');
+    if (typeof refreshVsatTargetDropdown === 'function') refreshVsatTargetDropdown();
     if (!box) return;
     const filtered = exams
       .map((ex, idx) => ({ ex, idx }))
@@ -3258,11 +3273,13 @@
             <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls}">${ex.category}</span>
+                ${ex.topic ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(ex.topic)}</span>` : ''}
                 <h4 class="font-semibold text-[#0f2342] text-sm truncate">${ex.title}</h4>
               </div>
               <p class="text-xs text-slate-500 mt-1">${ex.questions.length} câu · <strong class="text-[#1f6f54]">${maxPt} điểm</strong> · ${attLabel}${timeLabel} · <span class="font-semibold text-[#0f2342]">${subCount} lượt nộp</span></p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+              ${ex.category === 'V-SAT' && !ex.pdfKey ? `<button type="button" onclick="loadVsatPackForEdit('${ex.id}')" class="px-2.5 py-1.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold transition">Sửa/Xóa câu</button>` : ''}
               <button type="button" onclick="openExamScores('${ex.title.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#1f6f54] text-xs font-semibold transition">Bảng điểm (${subCount})</button>
               <button type="button" onclick="document.getElementById('sc-panel-${idx}').classList.toggle('hidden')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">Cấu hình</button>
               <button type="button" onclick="deleteExam(${idx})" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 transition">Xóa</button>
@@ -3456,39 +3473,87 @@
     }));
   }
 
-  function previewVsatLatex() {
-    const raw = (document.getElementById('vsat-latex-input')?.value || '').trim();
+  let vsatWorkingQuestions = [];
+
+  function refreshVsatTargetDropdown() {
+    const sel = document.getElementById('vsat-latex-target-id');
+    if (!sel) return;
+    const curVal = sel.value;
+    const vsatPacks = getExams().filter(e => e.category === 'V-SAT' && !e.pdfKey && e.id !== 'exam-vsat-2025-ctu');
+    sel.innerHTML = `<option value="">+ Tạo gói chủ đề mới</option>` + vsatPacks.map(e => {
+      const tp = e.topic ? `[${e.topic}] ` : '';
+      return `<option value="${e.id}">${escapeHtml(tp + e.title)} (${(e.questions || []).length} câu)</option>`;
+    }).join('');
+    if (curVal && vsatPacks.some(e => e.id === curVal)) sel.value = curVal;
+  }
+
+  function loadVsatTargetPack() {
+    const sel = document.getElementById('vsat-latex-target-id');
+    const id = sel ? sel.value : '';
+    const titleEl = document.getElementById('vsat-latex-title');
+    const topicEl = document.getElementById('vsat-latex-topic');
+    const bankEl = document.getElementById('vsat-latex-bank-only');
+    if (!id) {
+      vsatWorkingQuestions = [];
+      if (titleEl) titleEl.value = '';
+      if (topicEl) topicEl.value = '';
+      renderVsatWorkingPreview();
+      return;
+    }
+    const ex = getExams().find(e => e.id === id);
+    if (!ex) return;
+    if (titleEl) titleEl.value = ex.title || '';
+    if (topicEl) topicEl.value = ex.topic || '';
+    if (bankEl) bankEl.checked = ex.bankOnly !== false;
+    vsatWorkingQuestions = JSON.parse(JSON.stringify(ex.questions || []));
+    renderVsatWorkingPreview();
+  }
+
+  function loadVsatPackForEdit(examId) {
+    switchTab('manage-exams');
+    refreshVsatTargetDropdown();
+    const sel = document.getElementById('vsat-latex-target-id');
+    if (sel) sel.value = examId;
+    loadVsatTargetPack();
+    const card = document.getElementById('vsat-latex-card');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderVsatWorkingPreview() {
     const statusEl = document.getElementById('vsat-latex-status');
     const previewBox = document.getElementById('vsat-latex-preview');
-    if (!raw) {
-      alert('Thầy dán mã nguồn LaTeX vào ô trống trước nhé.');
-      return [];
-    }
-    const qs = parseVsatLatexQuestions(raw);
+    const qs = vsatWorkingQuestions;
     if (!qs.length) {
-      if (statusEl) statusEl.textContent = '❌ Không tìm thấy câu hỏi nào. Kiểm tra lại cấu trúc \\begin{ex}...\\end{ex}.';
-      if (previewBox) previewBox.classList.add('hidden');
-      alert('Không tách được câu hỏi nào từ mã LaTeX này. Thầy kiểm tra lại \\begin{ex}...\\end{ex} nhé.');
-      return [];
+      if (statusEl) statusEl.textContent = 'Chưa có câu hỏi nào trong danh sách đang sửa.';
+      if (previewBox) { previewBox.innerHTML = ''; previewBox.classList.add('hidden'); }
+      return;
     }
     const tf = qs.filter(q => q.type === 'tf').length;
     const mcq = qs.filter(q => q.type === 'mcq').length;
     const match = qs.filter(q => q.type === 'match').length;
     const sh = qs.filter(q => q.type === 'short').length;
-    if (statusEl) statusEl.textContent = `✓ Đã tách ${qs.length} câu: ${tf} Đúng/Sai · ${mcq} Trắc nghiệm · ${match} Ghép nối · ${sh} Trả lời ngắn.`;
+    const typeLabel = t => t === 'tf' ? 'Đ/S' : (t === 'mcq' ? 'TN' : (t === 'match' ? 'GN' : 'TLN'));
+    if (statusEl) statusEl.textContent = `✓ Danh sách hiện có ${qs.length} câu: ${tf} Đúng/Sai · ${mcq} Trắc nghiệm · ${match} Ghép nối · ${sh} Trả lời ngắn.`;
     if (previewBox) {
-      const sample = qs.slice(0, 2).map(q => `
-        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
-          <div class="font-bold text-[#0f2342]">Câu ${q.num} <span class="text-[10px] font-normal text-slate-400">(${q.type.toUpperCase()})</span></div>
-          <div class="text-slate-700 mt-0.5 line-clamp-2">${escapeHtml(q.content || '').slice(0, 180)}</div>
-        </div>
-      `).join('');
       previewBox.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-bold text-[#1f6f54]">✓ Sẵn sàng lưu ${qs.length} câu vào kho trộn V-SAT (${tf} Đ/S · ${mcq} TN · ${match} GN · ${sh} TLN)</span>
-          <span class="text-[11px] text-slate-400">Đã tự chuẩn hoá LaTeX</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+          <span class="font-bold text-[#1f6f54]">📋 Danh sách kiểm soát (${qs.length} câu: ${tf} Đ/S · ${mcq} TN · ${match} GN · ${sh} TLN)</span>
+          <button type="button" onclick="clearVsatWorkingQuestions()" class="text-[11px] font-bold text-rose-600 hover:underline">🗑 Xóa hết danh sách</button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${sample}</div>
+        <div class="max-h-80 overflow-y-auto space-y-2 pr-1">
+          ${qs.map((q, idx) => `
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="font-bold text-[#0f2342]">Câu ${idx + 1}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-[#1f6f54] text-[10px] font-bold">${typeLabel(q.type)}</span>
+                </div>
+                <div class="text-slate-700 line-clamp-2">${escapeHtml(q.content || '').slice(0, 200)}</div>
+              </div>
+              <button type="button" onclick="removeVsatWorkingQuestion(${idx})" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-bold transition">✕ Xóa câu</button>
+            </div>
+          `).join('')}
+        </div>
       `;
       previewBox.classList.remove('hidden');
       if (window.renderMathInElement) {
@@ -3501,39 +3566,109 @@
         } catch (_) {}
       }
     }
-    return qs;
+  }
+
+  function removeVsatWorkingQuestion(idx) {
+    vsatWorkingQuestions.splice(idx, 1);
+    renderVsatWorkingPreview();
+  }
+
+  function clearVsatWorkingQuestions() {
+    if (!confirm('Xóa toàn bộ câu hỏi khỏi danh sách đang chỉnh sửa?')) return;
+    vsatWorkingQuestions = [];
+    renderVsatWorkingPreview();
+  }
+
+  function previewVsatLatex() {
+    const raw = (document.getElementById('vsat-latex-input')?.value || '').trim();
+    const statusEl = document.getElementById('vsat-latex-status');
+    if (!raw) {
+      if (vsatWorkingQuestions.length) {
+        renderVsatWorkingPreview();
+        return vsatWorkingQuestions;
+      }
+      alert('Thầy dán mã nguồn LaTeX vào ô trống trước nhé.');
+      return [];
+    }
+    const qs = parseVsatLatexQuestions(raw);
+    if (!qs.length) {
+      if (statusEl) statusEl.textContent = '❌ Không tìm thấy câu hỏi nào. Kiểm tra lại cấu trúc \\begin{ex}...\\end{ex}.';
+      alert('Không tách được câu hỏi nào từ mã LaTeX này. Thầy kiểm tra lại \\begin{ex}...\\end{ex} nhé.');
+      return [];
+    }
+    const targetId = document.getElementById('vsat-latex-target-id')?.value || '';
+    if (targetId && vsatWorkingQuestions.length) {
+      vsatWorkingQuestions = vsatWorkingQuestions.concat(qs);
+    } else {
+      vsatWorkingQuestions = qs;
+    }
+    const inputEl = document.getElementById('vsat-latex-input');
+    if (inputEl && targetId) inputEl.value = '';
+    renderVsatWorkingPreview();
+    return vsatWorkingQuestions;
   }
 
   function saveVsatLatexExam() {
-    const qs = previewVsatLatex();
-    if (!qs.length) return;
+    const raw = (document.getElementById('vsat-latex-input')?.value || '').trim();
+    if (raw) {
+      const parsed = parseVsatLatexQuestions(raw);
+      if (parsed.length) {
+        vsatWorkingQuestions = vsatWorkingQuestions.length ? vsatWorkingQuestions.concat(parsed) : parsed;
+        document.getElementById('vsat-latex-input').value = '';
+      }
+    }
+    const qs = vsatWorkingQuestions.map((q, idx) => ({ ...q, num: idx + 1 }));
+    if (!qs.length) {
+      alert('Chưa có câu hỏi nào để lưu. Thầy dán LaTeX rồi bấm "Kiểm tra & Tách câu" trước nhé.');
+      return;
+    }
+    const targetId = document.getElementById('vsat-latex-target-id')?.value || '';
     const titleInput = document.getElementById('vsat-latex-title');
+    const topicInput = document.getElementById('vsat-latex-topic');
+    const topic = (topicInput?.value || '').trim();
     const d = new Date();
     const customTitle = (titleInput?.value || '').trim();
-    const title = customTitle || `Kho V-SAT (${d.getDate()}/${d.getMonth() + 1} · ${qs.length} câu)`;
+    const title = customTitle || (topic ? `Kho V-SAT: ${topic}` : `Kho V-SAT (${d.getDate()}/${d.getMonth() + 1} · ${qs.length} câu)`);
     const bankOnly = document.getElementById('vsat-latex-bank-only')?.checked !== false;
-    const newExam = {
-      id: 'exam-vsat-bank-' + Date.now(),
-      title,
-      category: 'V-SAT',
-      duration: 90,
-      maxAttempts: 0,
-      shuffle: true,
-      bankOnly,
-      scoring: { tf: 6, mcq: 6, match: 6, short: 6 },
-      description: `Kho đề V-SAT up bằng LaTeX (${qs.length} câu) — tham gia trộn đề tự động.`,
-      questions: qs
-    };
+
     const exams = getExams();
-    exams.unshift(newExam);
+    const existingIdx = targetId ? exams.findIndex(e => e.id === targetId) : -1;
+    if (existingIdx >= 0) {
+      exams[existingIdx] = {
+        ...exams[existingIdx],
+        title,
+        topic,
+        bankOnly,
+        description: `Kho đề V-SAT${topic ? ' • Chủ đề: ' + topic : ''} (${qs.length} câu) — tham gia trộn đề tự động.`,
+        questions: qs
+      };
+    } else {
+      exams.unshift({
+        id: 'exam-vsat-bank-' + Date.now(),
+        title,
+        topic,
+        category: 'V-SAT',
+        duration: 90,
+        maxAttempts: 0,
+        shuffle: true,
+        bankOnly,
+        scoring: { tf: 6, mcq: 6, match: 6, short: 6 },
+        description: `Kho đề V-SAT${topic ? ' • Chủ đề: ' + topic : ''} (${qs.length} câu) — tham gia trộn đề tự động.`,
+        questions: qs
+      });
+    }
     saveExams(exams);
+    vsatWorkingQuestions = [];
+    if (document.getElementById('vsat-latex-target-id')) document.getElementById('vsat-latex-target-id').value = '';
     if (titleInput) titleInput.value = '';
+    if (topicInput) topicInput.value = '';
     const inputEl = document.getElementById('vsat-latex-input');
     if (inputEl) inputEl.value = '';
+    renderVsatWorkingPreview();
     renderScoringConfigList();
     renderExams();
     autoSyncIfEnabled();
-    alert(`Đã lưu "${title}" (${qs.length} câu) ngang hàng vào kho trộn V-SAT! Đề minh họa vẫn được giữ riêng.`);
+    alert(`Đã ${existingIdx >= 0 ? 'cập nhật' : 'lưu'} "${title}" (${qs.length} câu) vào kho trộn V-SAT!`);
   }
 
   function escapeHtml(s) {
