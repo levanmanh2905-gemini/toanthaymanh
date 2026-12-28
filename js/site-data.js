@@ -39,6 +39,151 @@ window.TTM_PUBLISHED_DATA = {
   ],
   "exams": [
     {
+      "id": "exam-vsat-bank-1798421914884",
+      "title": "Mẫu số liệu ghép nhóm",
+      "topic": "Chủ đề 4",
+      "category": "V-SAT",
+      "duration": 90,
+      "maxAttempts": 0,
+      "shuffle": true,
+      "bankOnly": false,
+      "scoring": {
+        "tf": 6,
+        "mcq": 6,
+        "match": 6,
+        "short": 6
+      },
+      "description": "Kho đề V-SAT • Chủ đề: Chủ đề 4 (9 câu) — tham gia trộn đề tự động.",
+      "questions": [
+        {
+          "num": 1,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Kết quả kiểm tra giữa kì môn Toán của một lớp 11 được trình bày trong bảng mẫu số liệu ghép nhóm sau:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Điểm số</th><th class=\"border border-slate-300 p-1.5\">$[0; 2{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[2{,}5; 5)$</th><th class=\"border border-slate-300 p-1.5\">$[5; 7{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[7{,}5; 10)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số học sinh</td><td class=\"border border-slate-300 p-1.5\">$4$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$18$</td><td class=\"border border-slate-300 p-1.5\">$10$</td></tr></tbody></table>\nChọn ngẫu nhiên một bạn học sinh trong lớp. Xác suất để chọn được học sinh có điểm số dưới $5$ điểm là:",
+          "options": [
+            "A. $0{,}1$.",
+            "B. $0{,}2$.",
+            "C. $0{,}3$.",
+            "D. $0{,}4$."
+          ],
+          "answer": 2,
+          "solution": "Tổng số học sinh là $n = 4 + 8 + 18 + 10 = 40$. Số học sinh có điểm dưới $5$ là $4 + 8 = 12$.\\\\\nXác suất cần tìm là $\\dfrac{12}{40} = 0{,}3$."
+        },
+        {
+          "num": 2,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Kết quả kiểm tra giữa kì môn Toán của một lớp 11 được trình bày trong bảng mẫu số liệu ghép nhóm sau:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Điểm số</th><th class=\"border border-slate-300 p-1.5\">$[0; 2{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[2{,}5; 5)$</th><th class=\"border border-slate-300 p-1.5\">$[5; 7{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[7{,}5; 10)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số học sinh</td><td class=\"border border-slate-300 p-1.5\">$4$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$18$</td><td class=\"border border-slate-300 p-1.5\">$10$</td></tr></tbody></table>\nKhoảng biến thiên của mẫu số liệu ghép nhóm trên là:",
+          "options": [
+            "A. $2{,}5$.",
+            "B. $5{,}0$.",
+            "C. $7{,}5$.",
+            "D. $10$."
+          ],
+          "answer": 3,
+          "solution": "Khoảng biến thiên $R = 10 - 0 = 10$."
+        },
+        {
+          "num": 3,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Kết quả kiểm tra giữa kì môn Toán của một lớp 11 được trình bày trong bảng mẫu số liệu ghép nhóm sau:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Điểm số</th><th class=\"border border-slate-300 p-1.5\">$[0; 2{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[2{,}5; 5)$</th><th class=\"border border-slate-300 p-1.5\">$[5; 7{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[7{,}5; 10)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số học sinh</td><td class=\"border border-slate-300 p-1.5\">$4$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$18$</td><td class=\"border border-slate-300 p-1.5\">$10$</td></tr></tbody></table>\nGiả sử tất cả học sinh trong lớp đều được cộng thêm $0{,}5$ điểm vào bài kiểm tra do có sai sót trong đề thi. Phát biểu nào sau đây là \\textbf{đúng} về độ lệch chuẩn trước ($s_1$) và sau ($s_2$) khi điều chỉnh?",
+          "options": [
+            "A. $s_2 = s_1 + 0{,}5$.",
+            "B. $s_2 = s_1$.",
+            "C. $s_2 > s_1$.",
+            "D. $s_2 < s_1$."
+          ],
+          "answer": 1,
+          "solution": "Khi cộng cùng một hằng số vào tất cả các giá trị của mẫu số liệu thì độ phân tán (phương sai và độ lệch chuẩn) không thay đổi, tức $s_2 = s_1$."
+        },
+        {
+          "num": 4,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Để đánh giá chất lượng một loại pin điện thoại mới, người ta ghi lại thời gian nghe nhạc liên tục của điện thoại được sạc đầy pin cho đến khi hết pin cho kết quả sau:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Thời gian (giờ)</th><th class=\"border border-slate-300 p-1.5\">$[5; 5{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[5{,}5; 6)$</th><th class=\"border border-slate-300 p-1.5\">$[6; 6{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[6{,}5; 7)$</th><th class=\"border border-slate-300 p-1.5\">$[7; 7{,}5)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số điện thoại (tần số)</td><td class=\"border border-slate-300 p-1.5\">$2$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$15$</td><td class=\"border border-slate-300 p-1.5\">$10$</td><td class=\"border border-slate-300 p-1.5\">$5$</td></tr></tbody></table>\nNhóm chứa mốt của mẫu số liệu ghép là:",
+          "options": [
+            "A. $[5; 5{,}5)$.",
+            "B. $[5{,}5; 6)$.",
+            "C. $[6; 6{,}5)$.",
+            "D. $[6{,}5; 7)$."
+          ],
+          "answer": 2,
+          "solution": "Nhóm có tần số lớn nhất là $[6; 6{,}5)$ với tần số bằng $15$."
+        },
+        {
+          "num": 5,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Để đánh giá chất lượng một loại pin điện thoại mới, người ta ghi lại thời gian nghe nhạc liên tục của điện thoại được sạc đầy pin cho đến khi hết pin cho kết quả sau:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Thời gian (giờ)</th><th class=\"border border-slate-300 p-1.5\">$[5; 5{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[5{,}5; 6)$</th><th class=\"border border-slate-300 p-1.5\">$[6; 6{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[6{,}5; 7)$</th><th class=\"border border-slate-300 p-1.5\">$[7; 7{,}5)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số điện thoại (tần số)</td><td class=\"border border-slate-300 p-1.5\">$2$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$15$</td><td class=\"border border-slate-300 p-1.5\">$10$</td><td class=\"border border-slate-300 p-1.5\">$5$</td></tr></tbody></table>\nKhoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu là:",
+          "options": [
+            "A. $1$.",
+            "B. $0{,}5$.",
+            "C. $1{,}25$.",
+            "D. $0{,}75$."
+          ],
+          "answer": 3,
+          "solution": "Cỡ mẫu $n = 40$.\\\\\n$Q_1 = 5{,}5 + \\dfrac{10 - 2}{8}\\cdot 0{,}5 = 6$.\\\\\n$Q_3 = 6{,}5 + \\dfrac{30 - 25}{10}\\cdot 0{,}5 = 6{,}75$.\\\\\nKhoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 6{,}75 - 6 = 0{,}75$."
+        },
+        {
+          "num": 6,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Khảo sát thời gian nghe nhạc liên tục (giờ) của dòng điện thoại A:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Thời gian (giờ)</th><th class=\"border border-slate-300 p-1.5\">$[5; 5{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[5{,}5; 6)$</th><th class=\"border border-slate-300 p-1.5\">$[6; 6{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[6{,}5; 7)$</th><th class=\"border border-slate-300 p-1.5\">$[7; 7{,}5)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số điện thoại (tần số)</td><td class=\"border border-slate-300 p-1.5\">$2$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$15$</td><td class=\"border border-slate-300 p-1.5\">$10$</td><td class=\"border border-slate-300 p-1.5\">$5$</td></tr></tbody></table>\nGiả sử một dòng điện thoại khác (gọi là dòng B) có thời gian nghe nhạc trung bình cũng là $6{,}35$ giờ nhưng có độ lệch chuẩn $s = 0{,}25$. So sánh độ ổn định về thời gian pin giữa dòng A và dòng B:",
+          "options": [
+            "A. Dòng A có thời gian sử dụng pin ổn định hơn dòng B.",
+            "B. Dòng B có thời gian sử dụng pin ổn định hơn dòng A.",
+            "C. Hai dòng điện thoại có độ ổn định pin như nhau.",
+            "D. Không đủ dữ liệu để so sánh độ ổn định."
+          ],
+          "answer": 1,
+          "solution": "Độ lệch chuẩn của dòng A là $s_A \\approx 0{,}53 > s_B = 0{,}25$. Độ lệch chuẩn nhỏ hơn nên dòng B có thời gian sử dụng pin ổn định hơn dòng A."
+        },
+        {
+          "num": 7,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Để đánh giá chất lượng một loại pin điện thoại mới, người ta ghi lại thời gian nghe nhạc liên tục của điện thoại được sạc đầy pin cho đến khi hết pin cho kết quả sau:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Thời gian (giờ)</th><th class=\"border border-slate-300 p-1.5\">$[5; 5{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[5{,}5; 6)$</th><th class=\"border border-slate-300 p-1.5\">$[6; 6{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[6{,}5; 7)$</th><th class=\"border border-slate-300 p-1.5\">$[7; 7{,}5)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số điện thoại (tần số)</td><td class=\"border border-slate-300 p-1.5\">$2$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$15$</td><td class=\"border border-slate-300 p-1.5\">$10$</td><td class=\"border border-slate-300 p-1.5\">$5$</td></tr></tbody></table>\nSố trung bình của mẫu số liệu là:",
+          "options": [
+            "A. $6{,}25$.",
+            "B. $6{,}35$.",
+            "C. $6{,}45$.",
+            "D. $6{,}55$."
+          ],
+          "answer": 1,
+          "solution": "$\\overline{x} = \\dfrac{2\\cdot 5{,}25 + 8\\cdot 5{,}75 + 15\\cdot 6{,}25 + 10\\cdot 6{,}75 + 5\\cdot 7{,}25}{40} = \\dfrac{254}{40} = 6{,}35$."
+        },
+        {
+          "num": 8,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Để đánh giá chất lượng một loại pin điện thoại mới, người ta ghi lại thời gian nghe nhạc liên tục của điện thoại được sạc đầy pin cho đến khi hết pin cho kết quả sau:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Thời gian (giờ)</th><th class=\"border border-slate-300 p-1.5\">$[5; 5{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[5{,}5; 6)$</th><th class=\"border border-slate-300 p-1.5\">$[6; 6{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[6{,}5; 7)$</th><th class=\"border border-slate-300 p-1.5\">$[7; 7{,}5)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số điện thoại (tần số)</td><td class=\"border border-slate-300 p-1.5\">$2$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$15$</td><td class=\"border border-slate-300 p-1.5\">$10$</td><td class=\"border border-slate-300 p-1.5\">$5$</td></tr></tbody></table>\nKhoảng biến thiên của mẫu số liệu là:",
+          "options": [
+            "A. $2{,}5$.",
+            "B. $0{,}5$.",
+            "C. $12{,}5$.",
+            "D. $0{,}75$."
+          ],
+          "answer": 0,
+          "solution": "Khoảng biến thiên $R = 7{,}5 - 5 = 2{,}5$."
+        },
+        {
+          "num": 9,
+          "type": "mcq",
+          "part": "Phần II • Trắc nghiệm",
+          "content": "Để đánh giá chất lượng một loại pin điện thoại mới, người ta ghi lại thời gian nghe nhạc liên tục của điện thoại được sạc đầy pin cho đến khi hết pin cho kết quả sau:\n<table class=\"w-full mt-2 mb-2 text-xs border-collapse border border-slate-300 text-center\"><thead><tr class=\"bg-slate-100\"><th class=\"border border-slate-300 p-1.5\">Thời gian (giờ)</th><th class=\"border border-slate-300 p-1.5\">$[5; 5{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[5{,}5; 6)$</th><th class=\"border border-slate-300 p-1.5\">$[6; 6{,}5)$</th><th class=\"border border-slate-300 p-1.5\">$[6{,}5; 7)$</th><th class=\"border border-slate-300 p-1.5\">$[7; 7{,}5)$</th></tr></thead><tbody><tr><td class=\"border border-slate-300 p-1.5 font-semibold\">Số điện thoại (tần số)</td><td class=\"border border-slate-300 p-1.5\">$2$</td><td class=\"border border-slate-300 p-1.5\">$8$</td><td class=\"border border-slate-300 p-1.5\">$15$</td><td class=\"border border-slate-300 p-1.5\">$10$</td><td class=\"border border-slate-300 p-1.5\">$5$</td></tr></tbody></table>\nĐộ lệch chuẩn của mẫu số liệu ghép nhóm (làm tròn đến hàng phần trăm) là:",
+          "options": [
+            "A. $0{,}28$.",
+            "B. $0{,}53$.",
+            "C. $0{,}62$.",
+            "D. $0{,}72$."
+          ],
+          "answer": 1,
+          "solution": "Với $\\overline{x} = 6{,}35$, phương sai $s^2 = \\dfrac{2(5{,}25-6{,}35)^2 + 8(5{,}75-6{,}35)^2 + 15(6{,}25-6{,}35)^2 + 10(6{,}75-6{,}35)^2 + 5(7{,}25-6{,}35)^2}{40} = 0{,}2775$.\\\\\nĐộ lệch chuẩn $s = \\sqrt{0{,}2775} \\approx 0{,}53$."
+        }
+      ]
+    },
+    {
       "id": "exam-vsat-bank-1798421503547",
       "title": "Ứng dụng đạo hàm để khát hàm số",
       "topic": "Chủ đề 2",
