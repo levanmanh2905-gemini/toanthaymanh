@@ -1498,6 +1498,25 @@
     } catch (e) {}
   }
 
+  (function syncPublishedSiteData() {
+    const pub = window.TTM_PUBLISHED_DATA;
+    if (!pub || typeof pub !== 'object') return;
+    try {
+      const raw = JSON.stringify(pub);
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        h ^= raw.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const sig = `${raw.length}:${h >>> 0}`;
+      if (localStorage.getItem('ttm_published_sig') === sig) return;
+      if (Array.isArray(pub.exams)) saveJson('ttm_exams_v2', pub.exams);
+      if (Array.isArray(pub.docs)) saveJson('ttm_docs', pub.docs);
+      if (Array.isArray(pub.students)) saveJson('ttm_students', pub.students);
+      localStorage.setItem('ttm_published_sig', sig);
+    } catch (_) {}
+  })();
+
   function getExams() {
     return loadJson('ttm_exams_v2', (window.TTM_PUBLISHED_DATA && window.TTM_PUBLISHED_DATA.exams) || DEFAULT_EXAMS);
   }
